@@ -64,6 +64,7 @@
     "railcraft:tunnel_bore",
     "railcraft:steam_locomotive",
     "railcraft:electric_locomotive",
+    "railcraft:diesel_locomotive",
     "railcraft:creative_locomotive"
   ]
 }

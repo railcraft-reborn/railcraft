@@ -246,6 +246,7 @@ public class RailcraftLanguageProvider extends LanguageProvider {
     this.addItem(RailcraftItems.CREATIVE_LOCOMOTIVE, "Creative Locomotive");
     this.addItem(RailcraftItems.STEAM_LOCOMOTIVE, "Steam Locomotive");
     this.addItem(RailcraftItems.ELECTRIC_LOCOMOTIVE, "Electric Locomotive");
+    this.addItem(RailcraftItems.DIESEL_LOCOMOTIVE, "Diesel Locomotive");
     this.addItem(RailcraftItems.IRON_CROWBAR, "Iron Crowbar");
     this.addItem(RailcraftItems.STEEL_CROWBAR, "Steel Crowbar");
     this.addItem(RailcraftItems.DIAMOND_CROWBAR, "Diamond Crowbar");
@@ -401,6 +402,7 @@ public class RailcraftLanguageProvider extends LanguageProvider {
     this.addEntityType(RailcraftEntityTypes.CREATIVE_LOCOMOTIVE, "Creative Locomotive");
     this.addEntityType(RailcraftEntityTypes.STEAM_LOCOMOTIVE, "Steam Locomotive");
     this.addEntityType(RailcraftEntityTypes.ELECTRIC_LOCOMOTIVE, "Electric Locomotive");
+    this.addEntityType(RailcraftEntityTypes.DIESEL_LOCOMOTIVE, "Diesel Locomotive");
     this.addEntityType(RailcraftEntityTypes.TUNNEL_BORE, "Tunnel Bore");
     this.addEntityType(RailcraftEntityTypes.TRACK_LAYER, "Track Layer Cart");
     this.addEntityType(RailcraftEntityTypes.TRACK_RELAYER, "Track Relayer Cart");
@@ -690,6 +692,11 @@ public class RailcraftLanguageProvider extends LanguageProvider {
         "Shuts off the locomotive. Halts all movement and begins the cool-down process.");
     this.add(Translations.Screen.ELECTRIC_MODE_DESC_RUNNING, "Makes the locomotive move.");
     this.add(Translations.Screen.ELECTRIC_MODE_DESC_SHUTDOWN, "Stops the locomotive.");
+    this.add(Translations.Screen.DIESEL_MODE_DESC_IDLE,
+        "Keeps the engine running at idle, burning less fuel while staying warm.");
+    this.add(Translations.Screen.DIESEL_MODE_DESC_RUNNING, "Makes the locomotive move.");
+    this.add(Translations.Screen.DIESEL_MODE_DESC_SHUTDOWN,
+        "Turns off the engine. Halts all movement and lets the engine cool down.");
     this.add(Translations.Screen.CREATIVE_MODE_DESC_RUNNING, "Makes the locomotive move.");
     this.add(Translations.Screen.CREATIVE_MODE_DESC_SHUTDOWN, "Stops the locomotive.");
     this.add(Translations.Screen.LOCOMOTIVE_LOCK_LOCKED,
@@ -1315,7 +1322,7 @@ public class RailcraftLanguageProvider extends LanguageProvider {
             True if locomotive matches
             parameter string.
             Accepted strings: electric, steam,
-            creative, none.
+            diesel, creative, none.
             Using parameter none will only return
             true if there is no locomotive.
         """);

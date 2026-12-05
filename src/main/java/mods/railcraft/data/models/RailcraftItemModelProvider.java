@@ -210,6 +210,7 @@ public class RailcraftItemModelProvider extends ItemModelProvider {
 
     this.locomotiveItem(RailcraftItems.STEAM_LOCOMOTIVE.get());
     this.locomotiveItem(RailcraftItems.ELECTRIC_LOCOMOTIVE.get());
+    this.locomotiveItem(RailcraftItems.DIESEL_LOCOMOTIVE.get());
     this.locomotiveItem(RailcraftItems.CREATIVE_LOCOMOTIVE.get());
 
     if (ForestryIntegration.isLoaded()) {

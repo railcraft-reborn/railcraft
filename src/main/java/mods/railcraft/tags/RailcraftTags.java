@@ -271,6 +271,15 @@ public class RailcraftTags {
 
     public static final TagKey<Fluid> STEAM = commonTag("steam");
     public static final TagKey<Fluid> CREOSOTE = commonTag("creosote");
+    public static final TagKey<Fluid> DIESEL = commonTag("diesel");
+    public static final TagKey<Fluid> BIODIESEL = commonTag("biodiesel");
+    public static final TagKey<Fluid> ETHENE = commonTag("ethene");
+
+    public static final TagKey<Fluid> DIESEL_LOCOMOTIVE_FUEL = tag("diesel_locomotive_fuel");
+
+    private static TagKey<Fluid> tag(String name) {
+      return FluidTags.create(RailcraftConstants.rl(name));
+    }
 
     private static TagKey<Fluid> commonTag(String name) {
       return FluidTags.create(ResourceLocation.fromNamespaceAndPath("c", name));

@@ -10,6 +10,7 @@ import mods.railcraft.world.entity.vehicle.EnergyMinecart;
 import mods.railcraft.world.entity.vehicle.TankMinecart;
 import mods.railcraft.world.entity.vehicle.VoidChestMinecart;
 import mods.railcraft.world.entity.vehicle.locomotive.CreativeLocomotive;
+import mods.railcraft.world.entity.vehicle.locomotive.DieselLocomotive;
 import mods.railcraft.world.entity.vehicle.locomotive.ElectricLocomotive;
 import mods.railcraft.world.entity.vehicle.locomotive.SteamLocomotive;
 import mods.railcraft.world.item.component.AuraComponent;
@@ -546,6 +547,15 @@ public class RailcraftItems {
               properties.stacksTo(1)
                   .component(RailcraftDataComponents.LOCOMOTIVE_COLOR,
                       new LocomotiveColorComponent(DyeColor.YELLOW, DyeColor.BLACK))
+                  .component(RailcraftDataComponents.LOCOMOTIVE_WHISTLE_PITCH,
+                      LocomotiveWhistlePitchComponent.NO_WHISTLE)));
+
+  public static final DeferredItem<LocomotiveItem> DIESEL_LOCOMOTIVE =
+      deferredRegister.registerItem("diesel_locomotive", properties ->
+          new LocomotiveItem(DieselLocomotive::new,
+              properties.stacksTo(1)
+                  .component(RailcraftDataComponents.LOCOMOTIVE_COLOR,
+                      new LocomotiveColorComponent(DyeColor.RED, DyeColor.BLACK))
                   .component(RailcraftDataComponents.LOCOMOTIVE_WHISTLE_PITCH,
                       LocomotiveWhistlePitchComponent.NO_WHISTLE)));
 

@@ -271,6 +271,7 @@ public class RailcraftVillagerTrades {
       // CHEAP.add(RailcraftCarts.WORK);
       EXPENSIVE.add(RailcraftEntityTypes.ELECTRIC_LOCOMOTIVE.get());
       EXPENSIVE.add(RailcraftEntityTypes.STEAM_LOCOMOTIVE.get());
+      EXPENSIVE.add(RailcraftEntityTypes.DIESEL_LOCOMOTIVE.get());
       EXPENSIVE.add(RailcraftEntityTypes.WORLD_SPIKE.get());
       // EXPENSIVE.add(RailcraftCarts.CHEST_METALS);
       EXPENSIVE.add(RailcraftEntityTypes.VOID_CHEST_MINECART.get());

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "b": {
+      "tag": "c:plates/steel"
+    },
+    "c": {
+      "item": "minecraft:piston"
+    },
+    "d": {
+      "item": "railcraft:fluid_fueled_firebox"
+    },
+    "e": {
+      "tag": "c:gears/steel"
+    },
+    "f": {
+      "item": "railcraft:tank_minecart"
+    }
+  },
+  "pattern": [
+    "abb",
+    "cdc",
+    "efe"
+  ],
+  "result": {
+    "count": 1,
+    "id": "railcraft:diesel_locomotive"
+  }
+}

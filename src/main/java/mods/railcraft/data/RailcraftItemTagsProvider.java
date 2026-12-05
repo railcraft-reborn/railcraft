@@ -454,6 +454,7 @@ public class RailcraftItemTagsProvider extends ItemTagsProvider {
             RailcraftItems.TUNNEL_BORE.get(),
             RailcraftItems.STEAM_LOCOMOTIVE.get(),
             RailcraftItems.ELECTRIC_LOCOMOTIVE.get(),
+            RailcraftItems.DIESEL_LOCOMOTIVE.get(),
             RailcraftItems.CREATIVE_LOCOMOTIVE.get());
     this.tag(RailcraftTags.Items.TRACKMAN_BACKPACK_REJECT);
 

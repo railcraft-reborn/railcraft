@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:diesel",
+      "required": false
+    },
+    {
+      "id": "#c:biodiesel",
+      "required": false
+    },
+    {
+      "id": "#c:ethene",
+      "required": false
+    }
+  ]
+}

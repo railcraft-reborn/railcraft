@@ -526,7 +526,7 @@ public abstract class Locomotive extends RailcraftMinecart implements
 
     var speed = this.getSpeed();
     if (this.isRunning()) {
-      double force = RailcraftConfig.SERVER.locomotiveHorsepower.get() * 0.01F;
+      double force = this.getHorsepower() * 0.01F;
       if (isReverse()) {
         force = -force;
       }
@@ -555,6 +555,13 @@ public abstract class Locomotive extends RailcraftMinecart implements
           motion.y(),
           Math.copySign(Math.min(Math.abs(motion.z()), limit), motion.z()));
     }
+  }
+
+  /**
+   * The pulling power of this locomotive, used to compute the force applied when running.
+   */
+  protected double getHorsepower() {
+    return RailcraftConfig.SERVER.locomotiveHorsepower.get();
   }
 
   private int getFuelUse() {

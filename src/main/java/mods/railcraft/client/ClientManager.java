@@ -16,6 +16,7 @@ import mods.railcraft.client.gui.screen.inventory.CartDispenserScreen;
 import mods.railcraft.client.gui.screen.inventory.CokeOvenScreen;
 import mods.railcraft.client.gui.screen.inventory.CreativeLocomotiveScreen;
 import mods.railcraft.client.gui.screen.inventory.CrusherScreen;
+import mods.railcraft.client.gui.screen.inventory.DieselLocomotiveScreen;
 import mods.railcraft.client.gui.screen.inventory.DumpingTrackScreen;
 import mods.railcraft.client.gui.screen.inventory.ElectricLocomotiveScreen;
 import mods.railcraft.client.gui.screen.inventory.EnergyMinecartScreen;
@@ -170,6 +171,7 @@ public class ClientManager {
     event.register(RailcraftMenuTypes.FEED_STATION.get(), FeedStationScreen::new);
     event.register(RailcraftMenuTypes.CREATIVE_LOCOMOTIVE.get(), CreativeLocomotiveScreen::new);
     event.register(RailcraftMenuTypes.ELECTRIC_LOCOMOTIVE.get(), ElectricLocomotiveScreen::new);
+    event.register(RailcraftMenuTypes.DIESEL_LOCOMOTIVE.get(), DieselLocomotiveScreen::new);
     event.register(RailcraftMenuTypes.STEAM_LOCOMOTIVE.get(), SteamLocomotiveScreen::new);
     event.register(RailcraftMenuTypes.MANUAL_ROLLING_MACHINE.get(),
         ManualRollingMachineScreen::new);
@@ -206,6 +208,8 @@ public class ClientManager {
           loco -> loco.isRunning() ? 12 : 0);
       DynamicLightHandlers.registerDynamicLightHandler(RailcraftEntityTypes.ELECTRIC_LOCOMOTIVE.get(),
           loco -> loco.isRunning() ? Math.round(loco.getLightLevel()) : 0);
+      DynamicLightHandlers.registerDynamicLightHandler(RailcraftEntityTypes.DIESEL_LOCOMOTIVE.get(),
+          loco -> loco.isRunning() ? 12 : 0);
     }
   }
 
@@ -217,7 +221,8 @@ public class ClientManager {
     }),
         RailcraftItems.CREATIVE_LOCOMOTIVE.get(),
         RailcraftItems.STEAM_LOCOMOTIVE.get(),
-        RailcraftItems.ELECTRIC_LOCOMOTIVE.get());
+        RailcraftItems.ELECTRIC_LOCOMOTIVE.get(),
+        RailcraftItems.DIESEL_LOCOMOTIVE.get());
   }
 
   private static void handleBlockColors(RegisterColorHandlersEvent.Block event) {

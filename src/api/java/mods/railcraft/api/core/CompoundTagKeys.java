@@ -41,6 +41,7 @@ public final class CompoundTagKeys {
   public static final String ELEVATOR_REMAINING_TICKS = "elevatorRemainingTicks";
   public static final String EMITTER_POS = "emitterPos";
   public static final String ENERGY = "energy";
+  public static final String ENGINE = "engine";
   public static final String ENERGY_STAGE = "energyStage";
   public static final String ENTRIES = "entries";
   public static final String EXPLOSION_PENDING = "explosionPending";
@@ -105,6 +106,7 @@ public final class CompoundTagKeys {
   public static final String REFINED = "refined";
   public static final String REVERSE = "reverse";
   public static final String ROTOR_CONTAINER = "rotorContainer";
+  public static final String RUNNING = "running";
   public static final String SEASON = "season";
   public static final String SECONDARY_COLOR = "secondaryColor";
   public static final String SECONDARY_SIGNAL_CLIENT = "secondarySignalClient";

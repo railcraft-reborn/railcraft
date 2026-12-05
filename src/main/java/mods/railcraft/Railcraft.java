@@ -228,6 +228,8 @@ public class Railcraft {
         RailcraftEntityTypes.ELECTRIC_LOCOMOTIVE.get(), (e, side) -> e.getBatteryCart());
     event.registerEntity(Capabilities.FluidHandler.ENTITY,
         RailcraftEntityTypes.STEAM_LOCOMOTIVE.get(), (e, side) -> e.getTankManager());
+    event.registerEntity(Capabilities.FluidHandler.ENTITY,
+        RailcraftEntityTypes.DIESEL_LOCOMOTIVE.get(), (e, side) -> e.getTankManager());
     event.registerEntity(Capabilities.ItemHandler.ENTITY,
         RailcraftEntityTypes.STEAM_LOCOMOTIVE.get(), (e, side) -> e.getFuelContainer());
     event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION,
