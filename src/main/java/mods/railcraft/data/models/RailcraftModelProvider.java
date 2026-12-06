@@ -337,6 +337,7 @@ public class RailcraftModelProvider extends ModelProvider {
 
     this.generateLocomotive(itemModels, RailcraftItems.STEAM_LOCOMOTIVE.get());
     this.generateLocomotive(itemModels, RailcraftItems.ELECTRIC_LOCOMOTIVE.get());
+    this.generateLocomotive(itemModels, RailcraftItems.DIESEL_LOCOMOTIVE.get());
     this.generateLocomotive(itemModels, RailcraftItems.CREATIVE_LOCOMOTIVE.get());
 
     /// BLOCKS

@@ -91,6 +91,8 @@ public class RailcraftConfig {
     public final BooleanValue boreMinesAllBlocks;
     public final BooleanValue cartsBreakOnDrop;
     public final DoubleValue steamLocomotiveEfficiency;
+    public final IntValue dieselLocomotiveTankCapacity;
+    public final DoubleValue dieselLocomotiveFuelConsumption;
     public final IntValue tankCartFluidTransferRate;
     public final IntValue tankCartFluidCapacity;
     public final BooleanValue tankStackingEnabled;
@@ -199,6 +201,14 @@ public class RailcraftConfig {
       this.steamLocomotiveEfficiency = builder
           .comment("Adjust the multiplier used when calculating fuel use.")
           .defineInRange("steamLocomotiveEfficiency", 3.0F, 0.2F, 12F);
+
+      this.dieselLocomotiveTankCapacity = builder
+          .comment("Diesel locomotive fuel tank capacity in buckets, min=4, default=16, max=64")
+          .defineInRange("dieselLocomotiveTankCapacity", 16, 4, 64);
+
+      this.dieselLocomotiveFuelConsumption = builder
+          .comment("Adjust the multiplier used when calculating diesel locomotive fuel use.")
+          .defineInRange("dieselLocomotiveFuelConsumption", 1.0D, 0.1D, 10.0D);
 
       this.tankCartFluidTransferRate = builder
           .comment(

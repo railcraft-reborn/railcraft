@@ -30,6 +30,12 @@ public class Translations {
         makeKey("screen", "locomotive.electric.mode.description.running");
     public static final String ELECTRIC_MODE_DESC_SHUTDOWN =
         makeKey("screen", "locomotive.electric.mode.description.shutdown");
+    public static final String DIESEL_MODE_DESC_IDLE =
+        makeKey("screen", "locomotive.diesel.mode.description.idle");
+    public static final String DIESEL_MODE_DESC_RUNNING =
+        makeKey("screen", "locomotive.diesel.mode.description.running");
+    public static final String DIESEL_MODE_DESC_SHUTDOWN =
+        makeKey("screen", "locomotive.diesel.mode.description.shutdown");
     public static final String CREATIVE_MODE_DESC_RUNNING =
         makeKey("screen", "locomotive.creative.mode.description.running");
     public static final String CREATIVE_MODE_DESC_SHUTDOWN =

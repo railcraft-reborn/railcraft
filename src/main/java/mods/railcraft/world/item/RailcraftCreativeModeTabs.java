@@ -502,6 +502,7 @@ public class RailcraftCreativeModeTabs {
         RailcraftItems.TUNNEL_BORE.get(),
         RailcraftItems.STEAM_LOCOMOTIVE.get(),
         RailcraftItems.ELECTRIC_LOCOMOTIVE.get(),
+        RailcraftItems.DIESEL_LOCOMOTIVE.get(),
         RailcraftItems.CREATIVE_LOCOMOTIVE.get());
     var addAfterActivatorRail = List.of(
         Items.ACTIVATOR_RAIL,

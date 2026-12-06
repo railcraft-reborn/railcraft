@@ -17,6 +17,11 @@ public class RailcraftLayerDefinitions {
     consumer.accept(RailcraftModelLayers.ELECTRIC_LOCOMOTIVE_SNOW,
         () -> ElectricLocomotiveModel.createBodyLayer(SNOW_DEFORMATION));
 
+    consumer.accept(RailcraftModelLayers.DIESEL_LOCOMOTIVE,
+        () -> DieselLocomotiveModel.createBodyLayer(CubeDeformation.NONE));
+    consumer.accept(RailcraftModelLayers.DIESEL_LOCOMOTIVE_SNOW,
+        () -> DieselLocomotiveModel.createBodyLayer(SNOW_DEFORMATION));
+
     consumer.accept(RailcraftModelLayers.STEAM_LOCOMOTIVE,
         () -> SteamLocomotiveModel.createBodyLayer(CubeDeformation.NONE));
     consumer.accept(RailcraftModelLayers.STEAM_LOCOMOTIVE_SNOW,
@@ -28,7 +33,10 @@ public class RailcraftLayerDefinitions {
         () -> LowSidesMinecartModel.createBodyLayer(SNOW_DEFORMATION));
 
     consumer.accept(RailcraftModelLayers.ELECTRIC_LOCOMOTIVE_LAMP,
-        ElectricLocomotiveLampModel::createBodyLayer);
+        LocomotiveLampModel::createBodyLayer);
+
+    consumer.accept(RailcraftModelLayers.DIESEL_LOCOMOTIVE_LAMP,
+        () -> LocomotiveLampModel.createBodyLayer(-19F));
 
     consumer.accept(RailcraftModelLayers.MAINTENANCE_LAMP,
         MaintenanceLampModel::createBodyLayer);

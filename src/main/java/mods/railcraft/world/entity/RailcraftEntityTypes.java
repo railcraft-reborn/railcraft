@@ -13,6 +13,7 @@ import mods.railcraft.world.entity.vehicle.TunnelBore;
 import mods.railcraft.world.entity.vehicle.VoidChestMinecart;
 import mods.railcraft.world.entity.vehicle.WorldSpikeMinecart;
 import mods.railcraft.world.entity.vehicle.locomotive.CreativeLocomotive;
+import mods.railcraft.world.entity.vehicle.locomotive.DieselLocomotive;
 import mods.railcraft.world.entity.vehicle.locomotive.ElectricLocomotive;
 import mods.railcraft.world.entity.vehicle.locomotive.SteamLocomotive;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -148,6 +149,15 @@ public class RailcraftEntityTypes {
           () -> create("electric_locomotive",
               EntityType.Builder
                   .<ElectricLocomotive>of(ElectricLocomotive::new, MobCategory.MISC)
+                  .clientTrackingRange(256)
+                  .updateInterval(2)
+                  .sized(0.98F, 1F)));
+
+  public static final DeferredHolder<EntityType<?>, EntityType<DieselLocomotive>> DIESEL_LOCOMOTIVE =
+      deferredRegister.register("diesel_locomotive",
+          () -> create("diesel_locomotive",
+              EntityType.Builder
+                  .<DieselLocomotive>of(DieselLocomotive::new, MobCategory.MISC)
                   .clientTrackingRange(256)
                   .updateInterval(2)
                   .sized(0.98F, 1F)));

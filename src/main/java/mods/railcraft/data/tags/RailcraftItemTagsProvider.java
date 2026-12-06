@@ -451,6 +451,7 @@ public class RailcraftItemTagsProvider extends BlockTagCopyingItemTagProvider {
         .add(RailcraftItems.TUNNEL_BORE.get())
         .add(RailcraftItems.STEAM_LOCOMOTIVE.get())
         .add(RailcraftItems.ELECTRIC_LOCOMOTIVE.get())
+        .add(RailcraftItems.DIESEL_LOCOMOTIVE.get())
         .add(RailcraftItems.CREATIVE_LOCOMOTIVE.get());
     this.tag(RailcraftTags.Items.TRACKMAN_BACKPACK_REJECT);
 
