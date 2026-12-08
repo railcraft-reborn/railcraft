@@ -160,7 +160,7 @@ public abstract class RailcraftMinecart extends AbstractMinecartContainer
 
   @Override
   public final AbstractMinecart.Type getMinecartType() {
-    throw new UnsupportedOperationException();
+    return AbstractMinecart.Type.CHEST;
   }
 
   @Override
