@@ -1,7 +1,10 @@
 package mods.railcraft.api.carts;
 
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.Spliterator;
 import java.util.Spliterators;
 import java.util.function.Consumer;
@@ -210,7 +213,13 @@ public interface RollingStock {
         new Spliterators.AbstractSpliterator<>(Long.MAX_VALUE,
             Spliterator.ORDERED | Spliterator.IMMUTABLE) {
 
+          private final Set<RollingStock> visited =
+              Collections.newSetFromMap(new IdentityHashMap<>());
           private RollingStock current = RollingStock.this;
+
+          {
+            this.visited.add(RollingStock.this);
+          }
 
           @Override
           public boolean tryAdvance(Consumer<? super RollingStock> action) {
@@ -221,7 +230,9 @@ public interface RollingStock {
             }
 
             this.current = this.current.linkAt(side).orElse(null);
-            if (this.current == null) {
+            // Stop on corrupted (cyclic) links instead of looping forever.
+            if (this.current == null || !this.visited.add(this.current)) {
+              this.current = null;
               return false;
             }
 
