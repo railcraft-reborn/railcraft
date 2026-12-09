@@ -1,0 +1,19 @@
+[*]
+indent_size = 2
+indent_style = space
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.java]
+ij_java_continuation_indent_size = 4
+# Same import order as spotless: static imports, blank line, then java, javax, org, com and the rest
+ij_java_layout_static_imports_separately = true
+ij_java_imports_layout = $*,|,java.**,javax.**,org.**,com.**,*
+# Spotless rejects wildcard imports
+ij_java_class_count_to_use_import_on_demand = 999
+ij_java_names_count_to_use_import_on_demand = 999
+
+# this is nessesary, mc doesnt render CR
+[*.toml]
+end_of_line = lf
