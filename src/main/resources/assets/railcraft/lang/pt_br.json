@@ -506,7 +506,7 @@
   "error.routing.railcraft.unsupported_regex": "Regex Não Suportado",
   "fluid_type.railcraft.creosote": "Creosoto",
   "fluid_type.railcraft.steam": "Vapor",
-  "fml.menu.mods.info.description.railcraft": "Redefina seus trilhos",
+  "neoforge.screen.mods.info.description.railcraft": "Redefina seus trilhos",
   "fml.menu.mods.info.displayname.railcraft": "Railcraft Reborn",
   "item.railcraft.activator_track_kit": "Kit de Trilho Ativador",
   "item.railcraft.advanced_rail": "Carril Avançado",

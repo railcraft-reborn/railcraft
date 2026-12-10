@@ -503,7 +503,7 @@
   "error.routing.railcraft.unsupported_regex": "Регулярные выражения не поддерживаются",
   "fluid_type.railcraft.creosote": "Креозот",
   "fluid_type.railcraft.steam": "Пар",
-  "fml.menu.mods.info.description.railcraft": "Обновите свои рельсы",
+  "neoforge.screen.mods.info.description.railcraft": "Обновите свои рельсы",
   "fml.menu.mods.info.displayname.railcraft": "Railcraft Reborn",
   "item.railcraft.activator_track_kit": "Активирующий набор",
   "item.railcraft.advanced_rail": "Улучшенный рельс",

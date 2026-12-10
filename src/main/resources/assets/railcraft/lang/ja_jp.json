@@ -507,7 +507,7 @@
   "error.routing.railcraft.unsupported_regex": "サポートされていない正規表現です",
   "fluid_type.railcraft.creosote": "クレオソート",
   "fluid_type.railcraft.steam": "蒸気",
-  "fml.menu.mods.info.description.railcraft": "レールの再定義",
+  "neoforge.screen.mods.info.description.railcraft": "レールの再定義",
   "fml.menu.mods.info.displayname.railcraft": "Railcraft Reborn",
   "item.railcraft.activator_track_kit": "アクティベーターレールキット",
   "item.railcraft.advanced_rail": "高度軌条",

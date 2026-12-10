@@ -506,7 +506,7 @@
   "error.routing.railcraft.unsupported_regex": "Regex не підтримується",
   "fluid_type.railcraft.creosote": "Креозот",
   "fluid_type.railcraft.steam": "Пара",
-  "fml.menu.mods.info.description.railcraft": "Переосмисліть свої рейки",
+  "neoforge.screen.mods.info.description.railcraft": "Переосмисліть свої рейки",
   "fml.menu.mods.info.displayname.railcraft": "Railcraft Reborn",
   "item.railcraft.activator_track_kit": "Набір для активаторної рейки",
   "item.railcraft.advanced_rail": "Вдосконалена рейка",

@@ -503,7 +503,7 @@
   "error.routing.railcraft.unsupported_regex": "Regex no soportado",
   "fluid_type.railcraft.creosote": "Creosota",
   "fluid_type.railcraft.steam": "Vapor",
-  "fml.menu.mods.info.description.railcraft": "Redefine tus vías",
+  "neoforge.screen.mods.info.description.railcraft": "Redefine tus vías",
   "fml.menu.mods.info.displayname.railcraft": "Railcraft Reborn",
   "item.railcraft.activator_track_kit": "Kit de vía activadora",
   "item.railcraft.advanced_rail": "Raíl avanzado",
