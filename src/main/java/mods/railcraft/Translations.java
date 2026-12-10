@@ -174,6 +174,12 @@ public class Translations {
     public static final String LOCOMOTIVE_LIGHT_LEVEL =
         makeConfigurationKey("locomotiveLightLevel");
 
+    public static final String TRACKS = makeConfigurationKey("tracks");
+    public static final String CARTS = makeConfigurationKey("carts");
+    public static final String TANK_CART = makeConfigurationKey("tankCart");
+    public static final String LOCOMOTIVE = makeConfigurationKey("locomotive");
+    public static final String BORE = makeConfigurationKey("bore");
+    public static final String TANK = makeConfigurationKey("tank");
     public static final String HIGH_SPEED_TRACK = makeConfigurationKey("highSpeedTrack");
     public static final String HIGH_SPEED_TRACK_MAX_SPEED =
         makeConfigurationKey("highSpeedTrackMaxSpeed");

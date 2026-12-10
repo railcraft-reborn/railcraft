@@ -74,7 +74,6 @@ public class RailcraftConfig {
     return Identifier.tryParse(str) != null;
   }
 
-  // TODO 26.4.x: group related options (tankCart, tank, bore, locomotive, carts)
   public static class Server {
 
     public final DoubleValue highSpeedTrackMaxSpeed;
@@ -116,130 +115,161 @@ public class RailcraftConfig {
     public final Map<WorldgenOre, BooleanValue> oreGeneration = new EnumMap<>(WorldgenOre.class);
 
     private Server(ModConfigSpec.Builder builder) {
-      builder.comment("High Speed Track Configuration");
-      builder.push("highSpeedTrack");
+      builder.comment("Track Configuration");
+      builder.push("tracks");
       {
-        this.highSpeedTrackMaxSpeed = builder
+        this.strapIronTrackMaxSpeed = builder
             .comment(
-                "Change to limit max speed on high speed rails, useful if your computer can't keep up with chunk loading",
-                "iron tracks operate at 0.4 blocks per tick")
-            .defineInRange("highSpeedTrackMaxSpeed", 1.0D, 0.6D, 1.2D);
+                "Change to limit max speed on strap iron rails. Vanilla iron rails goes as fast as 0.4D/tick")
+            .defineInRange("strapIronTrackMaxSpeed", 0.12D, 0.1D, 0.3D);
 
-        final var defaultEntities = List.of(
-            "minecraft:bat", "minecraft:blaze", "minecraft:cave_spider",
-            "minecraft:chicken", "minecraft:parrot", "minecraft:rabbit",
-            "minecraft:spider", "minecraft:vex", "minecraft:bee",
-            "minecraft:silverfish", "minecraft:endermite", "minecraft:allay",
-            "minecraft:frog", "minecraft:axolotl", "minecraft:armadillo",
-            "minecraft:cat", "minecraft:ocelot", "minecraft:fox");
+        this.maxLauncherTrackForce = builder
+            .comment("Change the value to your desired max launch rail force")
+            .defineInRange("maxLauncherTrackForce", 30, 5, 50);
 
-        this.highSpeedTrackIgnoredEntities = builder
+        this.lockingTrackTrainDelay = builder
             .comment(
-                "Add entity names to exclude them from explosions caused by high speed collisions",
-                "Entity type tags are also accepted, prefixed with '#' (e.g. '#minecraft:arthropod')")
-            .defineList("highSpeedTrackIgnoredEntities", () -> defaultEntities,
-                () -> "minecraft:bat", RailcraftConfig::isValidEntityEntry);
+                "Number of seconds a locking track in a train mode ignores the train it just released")
+            .defineInRange("lockingTrackTrainDelay", 10, 1, 60);
+
+        builder.comment("High Speed Track Configuration");
+        builder.push("highSpeedTrack");
+        {
+          this.highSpeedTrackMaxSpeed = builder
+              .comment(
+                  "Change to limit max speed on high speed rails, useful if your computer can't keep up with chunk loading",
+                  "iron tracks operate at 0.4 blocks per tick")
+              .defineInRange("highSpeedTrackMaxSpeed", 1.0D, 0.6D, 1.2D);
+
+          final var defaultEntities = List.of(
+              "minecraft:bat", "minecraft:blaze", "minecraft:cave_spider",
+              "minecraft:chicken", "minecraft:parrot", "minecraft:rabbit",
+              "minecraft:spider", "minecraft:vex", "minecraft:bee",
+              "minecraft:silverfish", "minecraft:endermite", "minecraft:allay",
+              "minecraft:frog", "minecraft:axolotl", "minecraft:armadillo",
+              "minecraft:cat", "minecraft:ocelot", "minecraft:fox");
+
+          this.highSpeedTrackIgnoredEntities = builder
+              .comment(
+                  "Add entity names to exclude them from explosions caused by high speed collisions",
+                  "Entity type tags are also accepted, prefixed with '#' (e.g. '#minecraft:arthropod')")
+              .defineList("highSpeedTrackIgnoredEntities", () -> defaultEntities,
+                  () -> "minecraft:bat", RailcraftConfig::isValidEntityEntry);
+        }
+        builder.pop();
       }
       builder.pop();
 
-      this.strapIronTrackMaxSpeed = builder
-          .comment(
-              "Change to limit max speed on strap iron rails. Vanilla iron rails goes as fast as 0.4D/tick")
-          .defineInRange("strapIronTrackMaxSpeed", 0.12D, 0.1D, 0.3D);
+      builder.comment("Cart Configuration");
+      builder.push("carts");
+      {
+        this.solidCarts = builder
+            .comment(
+                "Change to false to return minecarts to vanilla player vs cart collision behavior",
+                "In vanilla minecarts are ghost-like can be walked through",
+                "but making carts solid also makes them harder to push by hand")
+            .define("solidCarts", true);
 
-      this.chestAllowFluids = builder
-          .comment("Change to 'true' to allow fluid containers in Chest and Cargo Carts")
-          .define("chestAllowFluids", false);
+        this.cartsCollideWithItems = builder
+            .comment("Change to 'true' to restore minecart collisions with dropped items")
+            .define("cartsCollideWithItems", false);
+
+        this.cartsBreakOnDrop = builder
+            .comment("Change to \"true\" to restore vanilla behavior")
+            .define("cartsBreakOnDrop", false);
+
+        this.chestAllowFluids = builder
+            .comment("Change to 'true' to allow fluid containers in Chest and Cargo Carts")
+            .define("chestAllowFluids", false);
+
+        this.cartDispenserDelay = builder
+            .comment("Set the minimum number of seconds between cart dispensing")
+            .defineInRange("cartDispenserDelay", 0, 0, Integer.MAX_VALUE);
+      }
+      builder.pop();
+
+      builder.comment("Tank Cart Configuration");
+      builder.push("tankCart");
+      {
+        this.tankCartFluidTransferRate = builder
+            .comment(
+                "Tank cart fluid transfer rate in milli-buckets per tick, min=4, default=32, max=2048.")
+            .defineInRange("tankCartFluidTransferRate", 32, 4, 2048);
+
+        this.tankCartFluidCapacity = builder
+            .comment("Tank cart capacity in buckets, min=4, default=32, max=512")
+            .defineInRange("tankCartFluidCapacity", 32, 4, 512);
+      }
+      builder.pop();
+
+      builder.comment("Locomotive Configuration");
+      builder.push("locomotive");
+      {
+        this.locomotiveDamageMobs = builder
+            .comment(
+                "Change to 'false' to disable Locomotive damage on mobs, they will still knockback mobs")
+            .define("damageMobs", true);
+
+        this.locomotiveHorsepower = builder
+            .comment("Controls how much power locomotives have and how many carts they can pull",
+                "be warned, longer trains have a greater chance for glitches",
+                "as such it HIGHLY recommended you do not change this")
+            .defineInRange("horsepower", 15.0D, 15.0D, 45.0D);
+
+        this.steamLocomotiveEfficiency = builder
+            .comment("Adjust the multiplier used when calculating fuel use.")
+            .defineInRange("steamLocomotiveEfficiency", 3.0F, 0.2F, 12F);
+      }
+      builder.pop();
+
+      builder.comment("Tunnel Bore Configuration");
+      builder.push("bore");
+      {
+        this.boreMiningSpeedMultiplier = builder
+            .comment(
+                "Adjust the speed at which the Bore mines blocks, min=0.1, default=1.0, max=50.0")
+            .defineInRange("boreMiningSpeedMultiplier", 1.0D, 0.1D, 50.0D);
+
+        this.boreDestroysBlocks = builder
+            .comment(
+                "Change to true to cause the Bore to destroy the blocks it mines instead of dropping them")
+            .define("boreDestroysBlocks", false);
+
+        this.boreMinesAllBlocks = builder
+            .comment(
+                "Change to false to enable mining checks, use true setting with caution, especially on servers")
+            .define("boreMinesAllBlocks", true);
+      }
+      builder.pop();
+
+      builder.comment("Tank Configuration");
+      builder.push("tank");
+      {
+        this.tankStackingEnabled = builder
+            .comment("Change to false to disable the stacking of tanks.")
+            .define("tankStackingEnabled", false);
+
+        this.maxTankSize = builder
+            .comment(
+                "Allows you to set the max tank base dimension, valid values are 3, 5, 7, and 9.")
+            .defineInRange("maxTankSize", 9, 3, 9);
+
+        this.tankCapacityPerBlock = builder
+            .comment(
+                "Allows you to set how many buckets (1000 milliBuckets) of fluid each iron tank block can carry")
+            .defineInRange("tankCapacityPerBlock", 16, 1, 1600);
+
+        this.waterCollectionRate = builder
+            .comment(
+                "The base rate of water in milliBuckets that can be gathered from the local environment, applied every 16 ticks to every block that can see the sky")
+            .defineInRange("waterCollectionRate", 4, 0, 1000);
+      }
+      builder.pop();
 
       this.cargoBlacklist = builder
           .comment("List of items that the cargo loader will ignore")
           .defineList("cargoBlacklist", ArrayList::new, () -> "minecraft:dirt",
               RailcraftConfig::isValidIdentifier);
-
-      this.locomotiveDamageMobs = builder
-          .comment(
-              "Change to 'false' to disable Locomotive damage on mobs, they will still knockback mobs")
-          .define("damageMobs", true);
-      this.locomotiveHorsepower = builder
-          .comment("Controls how much power locomotives have and how many carts they can pull",
-              "be warned, longer trains have a greater chance for glitches",
-              "as such it HIGHLY recommended you do not change this")
-          .defineInRange("horsepower", 15.0D, 15.0D, 45.0D);
-
-      this.solidCarts = builder
-          .comment(
-              "Change to false to return minecarts to vanilla player vs cart collision behavior",
-              "In vanilla minecarts are ghost-like can be walked through",
-              "but making carts solid also makes them harder to push by hand")
-          .define("solidCarts", true);
-
-      this.cartsCollideWithItems = builder
-          .comment("Change to 'true' to restore minecart collisions with dropped items")
-          .define("cartsCollideWithItems", false);
-
-      this.boreMiningSpeedMultiplier = builder
-          .comment(
-              "Adjust the speed at which the Bore mines blocks, min=0.1, default=1.0, max=50.0")
-          .defineInRange("boreMiningSpeedMultiplier", 1.0D, 0.1D, 50.0D);
-
-      this.boreDestroysBlocks = builder
-          .comment(
-              "Change to true to cause the Bore to destroy the blocks it mines instead of dropping them")
-          .define("boreDestroysBlocks", false);
-
-      this.boreMinesAllBlocks = builder
-          .comment(
-              "Change to false to enable mining checks, use true setting with caution, especially on servers")
-          .define("boreMinesAllBlocks", true);
-
-      this.cartsBreakOnDrop = builder
-          .comment("Change to \"true\" to restore vanilla behavior")
-          .define("cartsBreakOnDrop", false);
-
-      this.steamLocomotiveEfficiency = builder
-          .comment("Adjust the multiplier used when calculating fuel use.")
-          .defineInRange("steamLocomotiveEfficiency", 3.0F, 0.2F, 12F);
-
-      this.tankCartFluidTransferRate = builder
-          .comment(
-              "Tank cart fluid transfer rate in milli-buckets per tick, min=4, default=32, max=2048.")
-          .defineInRange("tankCartFluidTransferRate", 32, 4, 2048);
-
-      this.tankCartFluidCapacity = builder
-          .comment("Tank cart capacity in buckets, min=4, default=32, max=512")
-          .defineInRange("tankCartFluidCapacity", 32, 4, 512);
-
-      this.tankStackingEnabled = builder
-          .comment("Change to false to disable the stacking of tanks.")
-          .define("tankStackingEnabled", false);
-
-      this.maxTankSize = builder
-          .comment(
-              "Allows you to set the max tank base dimension, valid values are 3, 5, 7, and 9.")
-          .defineInRange("maxTankSize", 9, 3, 9);
-
-      this.tankCapacityPerBlock = builder
-          .comment(
-              "Allows you to set how many buckets (1000 milliBuckets) of fluid each iron tank block can carry")
-          .defineInRange("tankCapacityPerBlock", 16, 1, 1600);
-
-      this.waterCollectionRate = builder
-          .comment(
-              "The base rate of water in milliBuckets that can be gathered from the local environment, applied every 16 ticks to every block that can see the sky")
-          .defineInRange("waterCollectionRate", 4, 0, 1000);
-
-      this.maxLauncherTrackForce = builder
-          .comment("Change the value to your desired max launch rail force")
-          .defineInRange("maxLauncherTrackForce", 30, 5, 50);
-
-      this.cartDispenserDelay = builder
-          .comment("Set the minimum number of seconds between cart dispensing")
-          .defineInRange("cartDispenserDelay", 0, 0, Integer.MAX_VALUE);
-
-      this.lockingTrackTrainDelay = builder
-          .comment(
-              "Number of seconds a locking track in a train mode ignores the train it just released")
-          .defineInRange("lockingTrackTrainDelay", 10, 1, 60);
 
       builder.push("charge");
       {

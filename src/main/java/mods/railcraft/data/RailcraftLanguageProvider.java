@@ -1408,6 +1408,12 @@ public class RailcraftLanguageProvider extends LanguageProvider {
     this.add(Translations.ConfigurationScreen.LOCOMOTIVE_LIGHT_LEVEL, "Locomotive light level");
     this.add(Translations.ConfigurationScreen.SHOW_BETA_MESSAGE, "Show beta message");
 
+    this.add(Translations.ConfigurationScreen.TRACKS, "Tracks");
+    this.add(Translations.ConfigurationScreen.CARTS, "Carts");
+    this.add(Translations.ConfigurationScreen.TANK_CART, "Tank Cart");
+    this.add(Translations.ConfigurationScreen.LOCOMOTIVE, "Locomotive");
+    this.add(Translations.ConfigurationScreen.BORE, "Tunnel Bore");
+    this.add(Translations.ConfigurationScreen.TANK, "Tank");
     this.add(Translations.ConfigurationScreen.HIGH_SPEED_TRACK, "High Speed Track");
     this.add(Translations.ConfigurationScreen.HIGH_SPEED_TRACK_MAX_SPEED,
         "High Speed Track max speed");
