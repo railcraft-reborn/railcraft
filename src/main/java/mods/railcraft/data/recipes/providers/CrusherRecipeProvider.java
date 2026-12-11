@@ -108,6 +108,9 @@ public class CrusherRecipeProvider extends RecipeProvider {
     CrusherRecipeBuilder.crush(Items.BONE)
         .addResult(Items.BONE_MEAL, 4, 1)
         .save(output);
+    CrusherRecipeBuilder.crush(Items.SULFUR)
+        .addResult(RailcraftItems.SULFUR_DUST, 1, 0.15)
+        .save(output);
     CrusherRecipeBuilder.crush(Items.BLAZE_ROD)
         .addResult(Items.BLAZE_POWDER, 2, 1)
         .addResult(Items.BLAZE_POWDER, 1, 0.65)

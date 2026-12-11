@@ -1,0 +1,10 @@
+{
+  "type": "railcraft:crusher",
+  "ingredient": "minecraft:sulfur",
+  "outputs": [
+    {
+      "probability": 0.15,
+      "result": "railcraft:sulfur_dust"
+    }
+  ]
+}
