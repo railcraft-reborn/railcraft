@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_top",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
+    "bottom": "railcraft:block/crusher_side",
     "side": "railcraft:block/crusher_side",
     "top": "railcraft:block/crusher_top_none"
   }
