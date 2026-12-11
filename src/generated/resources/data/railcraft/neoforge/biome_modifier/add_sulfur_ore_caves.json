@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:sulfur_caves",
+  "features": "railcraft:sulfur_ore_caves",
+  "step": "underground_ores"
+}

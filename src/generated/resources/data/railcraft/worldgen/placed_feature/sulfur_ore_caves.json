@@ -7,7 +7,7 @@
     },
     {
       "type": "minecraft:count",
-      "count": 20
+      "count": 40
     },
     {
       "type": "minecraft:in_square"
@@ -17,10 +17,10 @@
       "height": {
         "type": "minecraft:uniform",
         "max_inclusive": {
-          "below_top": 0
+          "absolute": 80
         },
         "min_inclusive": {
-          "absolute": 136
+          "absolute": -64
         }
       }
     },

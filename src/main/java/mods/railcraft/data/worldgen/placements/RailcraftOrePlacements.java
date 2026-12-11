@@ -31,8 +31,8 @@ public class RailcraftOrePlacements {
   private static final int LEAD_VEIN_PER_CHUNK = 8;
   private static final int TIN_SMALL_VEIN_PER_CHUNK = 14;
   private static final int TIN_LARGE_VEIN_PER_CHUNK = 12;
-  private static final int SULFUR_VEIN_PER_CHUNK = 20;
-  private static final int SULFUR_BURIED_VEIN_PER_CHUNK = 12;
+  private static final int SULFUR_VEIN_PER_CHUNK = 4;
+  private static final int SULFUR_CAVES_VEIN_PER_CHUNK = 40;
   private static final int ZINC_VEIN_PER_CHUNK = 7;
   private static final int NICKEL_UPPER_VEIN_PER_CHUNK = 70;
   private static final int NICKEL_MIDDLE_VEIN_PER_CHUNK = 10;
@@ -43,8 +43,8 @@ public class RailcraftOrePlacements {
   public static final ResourceKey<PlacedFeature> LEAD_ORE = createKey("lead_ore");
   public static final ResourceKey<PlacedFeature> TIN_ORE_SMALL = createKey("tin_ore_small");
   public static final ResourceKey<PlacedFeature> TIN_ORE_LARGE = createKey("tin_ore_large");
-  public static final ResourceKey<PlacedFeature> SULFUR_ORE_UPPER = createKey("sulfur_ore_upper");
-  public static final ResourceKey<PlacedFeature> SULFUR_ORE_LOWER = createKey("sulfur_ore_lower");
+  public static final ResourceKey<PlacedFeature> SULFUR_ORE = createKey("sulfur_ore");
+  public static final ResourceKey<PlacedFeature> SULFUR_ORE_CAVES = createKey("sulfur_ore_caves");
   public static final ResourceKey<PlacedFeature> ZINC_ORE = createKey("zinc_ore");
   public static final ResourceKey<PlacedFeature> NICKEL_ORE_UPPER = createKey("nickel_ore_upper");
   public static final ResourceKey<PlacedFeature> NICKEL_ORE_MIDDLE =
@@ -75,18 +75,18 @@ public class RailcraftOrePlacements {
                 OrePlacements.commonOrePlacement(TIN_LARGE_VEIN_PER_CHUNK,
                     HeightRangePlacement.triangle(VerticalAnchor.absolute(-32),
                         VerticalAnchor.absolute(72))))));
-    context.register(SULFUR_ORE_UPPER,
-        new PlacedFeature(getConfiguredFeature(context, RailcraftOreFeatures.SULFUR_ORE),
-            withOreConfig(WorldgenOre.SULFUR,
-                OrePlacements.commonOrePlacement(SULFUR_VEIN_PER_CHUNK,
-                    HeightRangePlacement.uniform(VerticalAnchor.absolute(136),
-                        VerticalAnchor.top())))));
-    context.register(SULFUR_ORE_LOWER,
+    context.register(SULFUR_ORE,
         new PlacedFeature(getConfiguredFeature(context, RailcraftOreFeatures.SULFUR_ORE_BURIED),
             withOreConfig(WorldgenOre.SULFUR,
-                OrePlacements.commonOrePlacement(SULFUR_BURIED_VEIN_PER_CHUNK,
+                OrePlacements.commonOrePlacement(SULFUR_VEIN_PER_CHUNK,
                     HeightRangePlacement.triangle(VerticalAnchor.absolute(-10),
                         VerticalAnchor.absolute(182))))));
+    context.register(SULFUR_ORE_CAVES,
+        new PlacedFeature(getConfiguredFeature(context, RailcraftOreFeatures.SULFUR_ORE),
+            withOreConfig(WorldgenOre.SULFUR,
+                OrePlacements.commonOrePlacement(SULFUR_CAVES_VEIN_PER_CHUNK,
+                    HeightRangePlacement.uniform(VerticalAnchor.absolute(-64),
+                        VerticalAnchor.absolute(80))))));
     context.register(ZINC_ORE,
         new PlacedFeature(getConfiguredFeature(context, RailcraftOreFeatures.ZINC_ORE),
             withOreConfig(WorldgenOre.ZINC,

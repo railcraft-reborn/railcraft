@@ -1,6 +1,6 @@
 {
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_overworld",
-  "features": "railcraft:sulfur_ore_upper",
+  "features": "railcraft:sulfur_ore",
   "step": "underground_ores"
 }

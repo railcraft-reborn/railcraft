@@ -7,6 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.neoforged.neoforge.common.world.BiomeModifier;
@@ -18,10 +19,9 @@ public class RailcraftBiomeModifiers {
   private static final ResourceKey<BiomeModifier> LEAD_ORE = createKey("add_lead_ore");
   private static final ResourceKey<BiomeModifier> TIN_ORE_SMALL = createKey("add_tin_ore_small");
   private static final ResourceKey<BiomeModifier> TIN_ORE_LARGE = createKey("add_tin_ore_large");
-  private static final ResourceKey<BiomeModifier> SULFUR_ORE_UPPER =
-      createKey("add_sulfur_ore_upper");
-  private static final ResourceKey<BiomeModifier> SULFUR_ORE_LOWER =
-      createKey("add_sulfur_ore_lower");
+  private static final ResourceKey<BiomeModifier> SULFUR_ORE = createKey("add_sulfur_ore");
+  private static final ResourceKey<BiomeModifier> SULFUR_ORE_CAVES =
+      createKey("add_sulfur_ore_caves");
   private static final ResourceKey<BiomeModifier> ZINC_ORE = createKey("add_zinc_ore");
   private static final ResourceKey<BiomeModifier> NICKEL_ORE_UPPER =
       createKey("add_nickel_ore_upper");
@@ -40,6 +40,8 @@ public class RailcraftBiomeModifiers {
     var overworldTag = context.lookup(Registries.BIOME).getOrThrow(BiomeTags.IS_OVERWORLD);
     var netherTag = context.lookup(Registries.BIOME).getOrThrow(BiomeTags.IS_NETHER);
     var forestTag = context.lookup(Registries.BIOME).getOrThrow(BiomeTags.IS_FOREST);
+    var sulfurCaves = HolderSet.direct(
+        context.lookup(Registries.BIOME).getOrThrow(Biomes.SULFUR_CAVES));
 
     context.register(LEAD_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(
         overworldTag,
@@ -53,13 +55,13 @@ public class RailcraftBiomeModifiers {
         overworldTag,
         getPlacedFeature(context, RailcraftOrePlacements.TIN_ORE_LARGE),
         Decoration.UNDERGROUND_ORES));
-    context.register(SULFUR_ORE_UPPER, new BiomeModifiers.AddFeaturesBiomeModifier(
+    context.register(SULFUR_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(
         overworldTag,
-        getPlacedFeature(context, RailcraftOrePlacements.SULFUR_ORE_UPPER),
+        getPlacedFeature(context, RailcraftOrePlacements.SULFUR_ORE),
         Decoration.UNDERGROUND_ORES));
-    context.register(SULFUR_ORE_LOWER, new BiomeModifiers.AddFeaturesBiomeModifier(
-        overworldTag,
-        getPlacedFeature(context, RailcraftOrePlacements.SULFUR_ORE_LOWER),
+    context.register(SULFUR_ORE_CAVES, new BiomeModifiers.AddFeaturesBiomeModifier(
+        sulfurCaves,
+        getPlacedFeature(context, RailcraftOrePlacements.SULFUR_ORE_CAVES),
         Decoration.UNDERGROUND_ORES));
     context.register(ZINC_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(
         overworldTag,
