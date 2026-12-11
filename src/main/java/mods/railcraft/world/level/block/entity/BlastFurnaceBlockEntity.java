@@ -14,7 +14,6 @@ import mods.railcraft.world.module.BlastFurnaceModule;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Util;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,6 +22,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
@@ -30,7 +30,7 @@ public class BlastFurnaceBlockEntity extends MultiblockBlockEntity<BlastFurnaceB
 
   private static final MultiblockPattern<Void> PATTERN = Util.make(() -> {
     final var bricks = BlockPredicate.of(RailcraftBlocks.BLAST_FURNACE_BRICKS);
-    final var lava = BlockPredicate.ofFluidTag(FluidTags.LAVA);
+    final var lava = BlockPredicate.ofFluidTag(Tags.Fluids.LAVA);
 
     final var middle = List.of(
         CharList.of('B', 'B', 'B'),

@@ -8,7 +8,7 @@ import mods.railcraft.world.level.block.entity.multiblock.MultiblockPattern;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 
 public class SteelTankBlockEntity extends TankBlockEntity {
 
@@ -29,6 +29,6 @@ public class SteelTankBlockEntity extends TankBlockEntity {
 
   @Override
   protected int getCapacityPerBlock() {
-    return 2 * RailcraftConfig.SERVER.tankCapacityPerBlock.get() * FluidType.BUCKET_VOLUME;
+    return 2 * RailcraftConfig.SERVER.tankCapacityPerBlock.get() * FluidInstance.BUCKET_VOLUME;
   }
 }

@@ -8,7 +8,6 @@ import net.minecraft.SharedConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public class DelayedLockingTrackScreen extends IngameWindowScreen {
@@ -46,26 +45,24 @@ public class DelayedLockingTrackScreen extends IngameWindowScreen {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
     var delay = this.track.getDelay();
     this.minus10Button.active = delay > DelayedLockingTrackBlockEntity.MIN_DELAY;
     this.minus1Button.active = delay > DelayedLockingTrackBlockEntity.MIN_DELAY;
     this.plus1Button.active = delay < DelayedLockingTrackBlockEntity.MAX_DELAY;
     this.plus10Button.active = delay < DelayedLockingTrackBlockEntity.MAX_DELAY;
-    super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    super.extractRenderState(graphics);
   }
 
   @Override
-  protected void renderContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
+  protected void renderContent(GuiGraphicsExtractor graphics) {
     var delay = Component.translatable(Translations.Screen.DELAYED_LOCKING_TRACK_DELAY,
         this.track.getDelay() / SECOND);
     GuiUtil.drawCenteredString(graphics, this.font, delay, this.windowWidth, 25);
   }
 
   private void incrementDelay(int amount) {
-    var delay = Mth.clamp(this.track.getDelay() + amount,
+    var delay = Math.clamp(this.track.getDelay() + amount,
         DelayedLockingTrackBlockEntity.MIN_DELAY, DelayedLockingTrackBlockEntity.MAX_DELAY);
     if (this.track.getDelay() != delay) {
       this.track.setDelay(delay);

@@ -28,8 +28,8 @@ public class SteamTurbineScreen extends RailcraftMenuScreen<SteamTurbineMenu> {
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-    super.extractLabels(graphics, xm, ym);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    super.extractLabels(graphics);
     graphics.text(this.font, Component.translatable(Translations.Screen.STEAM_TURBINE_ROTOR),
         20, 29, 0x404040, false);
     graphics.text(this.font, Component.translatable(Translations.Screen.STEAM_TURBINE_OUTPUT),

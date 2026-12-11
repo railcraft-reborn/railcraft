@@ -48,7 +48,7 @@ public class FeedStationBlock extends BaseEntityBlock implements JeiSearchable {
       Player player, BlockHitResult rayTraceResult) {
     if (player instanceof ServerPlayer serverPlayer) {
       level.getBlockEntity(pos, RailcraftBlockEntityTypes.FEED_STATION.get())
-          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity, pos));
+          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity));
     }
     return InteractionResult.SUCCESS;
   }

@@ -5,6 +5,7 @@ import mods.railcraft.world.inventory.slot.RailcraftSlot;
 import mods.railcraft.world.level.block.entity.SteamOvenBlockEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.FurnaceResultSlot;
+import net.minecraft.world.inventory.Slot;
 
 public final class SteamOvenMenu extends CrafterMenu {
 
@@ -21,7 +22,8 @@ public final class SteamOvenMenu extends CrafterMenu {
 
     for (int i = 0; i < 3; i++) {
       for (int k = 0; k < 3; k++) {
-        this.addSlot(new RailcraftSlot(this.module, i * 3 + k, 8 + k * 18, 17 + i * 18));
+        this.addSlot(new RailcraftSlot(this.module, i * 3 + k, 8 + k * 18, 17 + i * 18,
+            Slot.Section.INPUT));
       }
     }
     for (int i = 0; i < 3; i++) {

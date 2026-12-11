@@ -74,7 +74,6 @@ import mods.railcraft.data.gametest.instances.wye_track.WyeTrackPassiveTestInsta
 import mods.railcraft.data.gametest.instances.wye_track.WyeTrackPlacementTestInstance;
 import mods.railcraft.data.gametest.instances.wye_track.WyeTrackZigZagBranchesTestInstance;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.gametest.framework.GameTestInstance;
@@ -89,7 +88,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class RailcraftGameTestInstances {
 
   private static final DeferredRegister<MapCodec<? extends GameTestInstance>> deferredRegister =
-      DeferredRegister.create(BuiltInRegistries.TEST_INSTANCE_TYPE, RailcraftConstants.ID);
+      DeferredRegister.create(Registries.TEST_INSTANCE_TYPE, RailcraftConstants.ID);
 
   public static void register(IEventBus modEventBus) {
     deferredRegister.register(modEventBus);

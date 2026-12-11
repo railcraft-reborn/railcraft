@@ -3,8 +3,8 @@ package mods.railcraft.client.gui.screen;
 import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.client.util.GuiUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -42,23 +42,23 @@ public class IngameWindowScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
     int centredX = (this.width - this.windowWidth) / 2;
     int centredY = (this.height - this.windowHeight) / 2;
-    graphics.blit(RenderPipelines.GUI_TEXTURED, this.backgroundTexture, centredX, centredY, 0, 0,
+    graphics.blit(GuiPipeline.TEXTURED, this.backgroundTexture, centredX, centredY, 0, 0,
         this.windowWidth, this.windowHeight, 256, 256);
     var poseStack = graphics.pose();
     poseStack.pushMatrix();
     poseStack.translate(centredX, centredY);
     GuiUtil.drawCenteredString(graphics, this.font, this.title, this.windowWidth, this.font.lineHeight);
-    this.renderContent(graphics, mouseX, mouseY, partialTicks);
+    this.renderContent(graphics);
     poseStack.popMatrix();
     for(var renderable : this.renderables) {
-      renderable.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+      renderable.extractRenderState(graphics);
     }
   }
 
-  protected void renderContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  protected void renderContent(GuiGraphicsExtractor graphics) {
   }
 
   @Override

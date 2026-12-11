@@ -54,8 +54,7 @@ public class EmbarkingTrackScreen extends IngameWindowScreen {
   }
 
   @Override
-  protected void renderContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
+  protected void renderContent(GuiGraphicsExtractor graphics) {
     var componentRadius =
         Component.translatable(Translations.Screen.EMBARKING_TRACK_RADIUS, this.radius);
     GuiUtil.drawCenteredString(graphics, this.font, componentRadius, this.windowWidth, 25);

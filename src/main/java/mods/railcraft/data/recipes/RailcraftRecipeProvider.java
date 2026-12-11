@@ -1,8 +1,7 @@
 package mods.railcraft.data.recipes;
 
-import net.minecraft.world.level.block.ColorCollection;
-import net.neoforged.neoforge.registries.DeferredItem;
 import static net.neoforged.neoforge.common.conditions.NeoForgeConditions.modLoaded;
+
 import java.util.List;
 import java.util.Map;
 import com.mojang.datafixers.util.Pair;
@@ -42,7 +41,9 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ColorCollection;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.registries.DeferredItem;
 import vazkii.patchouli.api.PatchouliAPI;
 
 public class RailcraftRecipeProvider extends RecipeProvider {
@@ -1249,7 +1250,7 @@ public class RailcraftRecipeProvider extends RecipeProvider {
         .define('a', Items.OBSIDIAN)
         .define('b', RailcraftItems.VOID_DUST)
         .unlockedBy(getHasName(Items.OBSIDIAN), has(Items.OBSIDIAN))
-        .unlockedBy(getHasName(RailcraftItems.VOID_DUST), has(RailcraftItems.VOID_DUST))
+        .unlockedBy(getHasName(RailcraftItems.VOID_DUST), has(RailcraftItems.VOID_DUST.get()))
         .save(output);
 
     RailcraftSpecialRecipeBuilder.special(PatchouliBookCrafting::new)
@@ -1290,7 +1291,7 @@ public class RailcraftRecipeProvider extends RecipeProvider {
         .pattern("b")
         .define('a', RailcraftItems.VOID_CHEST)
         .define('b', Items.MINECART)
-        .unlockedBy(getHasName(RailcraftItems.VOID_CHEST), has(RailcraftItems.VOID_CHEST))
+        .unlockedBy(getHasName(RailcraftItems.VOID_CHEST), has(RailcraftItems.VOID_CHEST.get()))
         .save(output);
 
     shaped(RecipeCategory.MISC, RailcraftItems.BED_MINECART)
@@ -1307,7 +1308,7 @@ public class RailcraftRecipeProvider extends RecipeProvider {
         .define('a', RailcraftItems.WORLD_SPIKE)
         .define('b', Items.MINECART)
         .unlockedBy(getHasName(RailcraftItems.WORLD_SPIKE),
-            has(RailcraftItems.WORLD_SPIKE))
+            has(RailcraftItems.WORLD_SPIKE.get()))
         .save(output);
 
     shaped(RecipeCategory.MISC, RailcraftItems.TUNNEL_BORE.get())

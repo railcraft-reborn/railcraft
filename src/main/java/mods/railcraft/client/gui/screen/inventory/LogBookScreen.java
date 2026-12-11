@@ -13,9 +13,9 @@ import mods.railcraft.client.gui.widget.button.RailcraftPageButton;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -98,8 +98,8 @@ public class LogBookScreen extends Screen {
   }
 
   private void updateButtonVisibility() {
-    this.forwardButton.visible = this.currentPage < this.getNumPages() - 1;
-    this.backButton.visible = this.currentPage > 0;
+    this.forwardButton.setVisible(this.currentPage < this.getNumPages() - 1);
+    this.backButton.setVisible(this.currentPage > 0);
   }
 
   private String getCurrentPageText() {
@@ -108,8 +108,8 @@ public class LogBookScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-    super.extractRenderState(graphics, mouseX, mouseY, a);
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    super.extractRenderState(graphics);
     this.setFocused(null);
     int xOffset = (this.width - IMAGE_WIDTH) / 2;
     int yOffset = (this.height - IMAGE_HEIGHT) / 2;
@@ -124,11 +124,11 @@ public class LogBookScreen extends Screen {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+  public void extractBackground(GuiGraphicsExtractor graphics) {
     this.extractTransparentBackground(graphics);
     int xOffset = (this.width - IMAGE_WIDTH) / 2;
     int yOffset = (this.height - IMAGE_HEIGHT) / 2;
-    graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK_LOCATION, xOffset, yOffset, 0, 0, IMAGE_WIDTH,
+    graphics.blit(GuiPipeline.TEXTURED, BOOK_LOCATION, xOffset, yOffset, 0, 0, IMAGE_WIDTH,
         IMAGE_HEIGHT, 256, 256);
   }
 

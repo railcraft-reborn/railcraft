@@ -72,7 +72,7 @@ public class TrackUndercutter extends MaintenancePatternMinecart {
       return;
     }
 
-    var railShape = TrackUtil.getTrackDirection(this.level(), pos, blockState, this);
+    var railShape = TrackUtil.getRailShape(this.level(), pos, blockState, this);
     pos = pos.below();
 
     var slotAEmpty = true;
@@ -137,10 +137,12 @@ public class TrackUndercutter extends MaintenancePatternMinecart {
     if (this.safeToReplace(pos)) {
       var stockBlock = ContainerTools.getBlockStateFromStack(stockTrack, this.level(), pos);
       var drops = Block.getDrops(oldState, (ServerLevel) this.level(), pos,
-          this.level().getBlockEntity(pos));
+          this.level().getBlockEntity(pos), null, ItemStack.EMPTY);
       if (stockBlock != null && this.level().setBlockAndUpdate(pos, stockBlock)) {
-        this.level().playSound(null, pos, stockBlock.getSoundType().getPlaceSound(),
-            SoundSource.AMBIENT, 1, 0.8F);
+        var soundType = stockBlock.getSounds(this.level(), pos, null);
+        soundType.placeSound().ifPresent(sound -> {
+          this.level().playSound(null, pos, sound, SoundSource.AMBIENT, 1, 0.8F);
+        });
 
         this.removeItem(stockSlot, 1);
         var rollingStock = RollingStock.getOrThrow(this);

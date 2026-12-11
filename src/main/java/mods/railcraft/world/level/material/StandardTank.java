@@ -13,12 +13,11 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
-import net.neoforged.neoforge.transfer.resource.Resource;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
@@ -100,8 +99,8 @@ public class StandardTank extends FluidStacksResourceHandler {
     return this.getCapacityAsInt(0, FluidResource.EMPTY) - this.getFluidAmount();
   }
 
-  public FluidType getFluidType() {
-    return this.getFluidStack().getFluidType();
+  public Fluid getFluid() {
+    return this.getFluidStack().getFluid();
   }
 
   public void setFluid(FluidStack fluidStack) {
@@ -131,9 +130,9 @@ public class StandardTank extends FluidStacksResourceHandler {
   }
 
   /**
-   * Internal fill function which IGNORES <code>disablefill</code> made by us.
+   * Internal insert function which IGNORES <code>disableInsert</code> made by us.
    *
-   * @see net.neoforged.neoforge.transfer.ResourceHandler#insert(Resource, int, TransactionContext)
+   * @see StandardTank#insert(int, FluidResource, int, TransactionContext) Insert function
    */
   public int internalInsert(FluidResource resource, int amount, TransactionContext transaction) {
     return super.insert(0, resource, amount, transaction);
@@ -146,18 +145,18 @@ public class StandardTank extends FluidStacksResourceHandler {
   }
 
   /**
-   * Internal drain function which IGNORES <code>disableDrain</code> made by us.
+   * Internal extract function which IGNORES <code>disableExtract</code> made by us.
    *
-   * @see net.neoforged.neoforge.transfer.ResourceHandler#extract(Resource, int, TransactionContext)
+   * @see StandardTank#extract(int, FluidResource, int, TransactionContext) Extract function
    */
   public int internalExtract(FluidResource resource, int amount, TransactionContext transaction) {
     return super.extract(0, resource, amount, transaction);
   }
 
   /**
-   * Disables draining of our tank.
+   * Disables extracting from our tank.
    *
-   * @see StandardTank#extract(FluidResource, int, TransactionContext) Extract Function
+   * @see StandardTank#extract(int, FluidResource, int, TransactionContext) Extract function
    * @see StandardTank#internalExtract(FluidResource, int, TransactionContext) Bypassed extract function
    */
   public StandardTank disableExtract() {
@@ -166,10 +165,10 @@ public class StandardTank extends FluidStacksResourceHandler {
   }
 
   /**
-   * Disables filling of our tank.
+   * Disables inserting into our tank.
    *
-   * @see StandardTank#insert(FluidResource, int, TransactionContext) Insert Function
-   * @see StandardTank#internalInsert(FluidResource, int, TransactionContext) Bypassed insert Function
+   * @see StandardTank#insert(int, FluidResource, int, TransactionContext) Insert function
+   * @see StandardTank#internalInsert(FluidResource, int, TransactionContext) Bypassed insert function
    */
   public StandardTank disableInsert() {
     this.disableInsert = true;
@@ -243,13 +242,12 @@ public class StandardTank extends FluidStacksResourceHandler {
   }
 
   protected Component getFluidNameToolTip(FluidStack fluidStack) {
-    var fluidType = fluidStack.getFluidType();
-    var rarity = fluidType.getRarity();
+    var rarity = fluidStack.getFluid().getRarity();
     return fluidStack.getHoverName().copy().withStyle(rarity.getStyleModifier());
   }
 
   public static StandardTank ofBuckets(int buckets) {
-    return ofCapacity(buckets * FluidType.BUCKET_VOLUME);
+    return ofCapacity(buckets * FluidInstance.BUCKET_VOLUME);
   }
 
   public static StandardTank ofCapacity(int capacity) {

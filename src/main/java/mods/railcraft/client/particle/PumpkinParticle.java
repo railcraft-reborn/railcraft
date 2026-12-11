@@ -25,7 +25,7 @@ public class PumpkinParticle extends SteamParticle {
   @Override
   public float getQuadSize(float partialTicks) {
     return this.quadSize *
-        Mth.sin(Mth.clamp((this.age + partialTicks) / this.lifetime, 0, 1) * Mth.PI);
+        Mth.sin(Math.clamp((this.age + partialTicks) / this.lifetime, 0, 1) * Mth.PI);
   }
 
   public static class Provider implements ParticleProvider<SimpleParticleType> {

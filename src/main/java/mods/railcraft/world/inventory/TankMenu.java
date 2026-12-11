@@ -6,6 +6,7 @@ import mods.railcraft.world.inventory.slot.RailcraftSlot;
 import mods.railcraft.world.level.block.entity.tank.TankBlockEntity;
 import mods.railcraft.world.module.TankModule;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class TankMenu extends RailcraftMenu {
 
@@ -17,9 +18,12 @@ public class TankMenu extends RailcraftMenu {
     var tank = tankBlockEntity.getModule().getTank();
     this.addWidget(this.fluidGauge = new FluidGaugeWidget(tank, 35, 20, 176, 0, 48, 47));
 
-    this.addSlot(new RailcraftSlot(tankBlockEntity.getModule(), TankModule.SLOT_INPUT, 116, 18));
-    this.addSlot(new OutputSlot(tankBlockEntity.getModule(), TankModule.SLOT_PROCESS, 140, 36));
-    this.addSlot(new OutputSlot(tankBlockEntity.getModule(), TankModule.SLOT_OUTPUT, 116, 54));
+    this.addSlot(new RailcraftSlot(tankBlockEntity.getModule(), TankModule.SLOT_INPUT, 116, 18,
+        Slot.Section.INPUT));
+    this.addSlot(new OutputSlot(tankBlockEntity.getModule(), TankModule.SLOT_PROCESS, 140, 36,
+        Slot.Section.RESULT));
+    this.addSlot(new OutputSlot(tankBlockEntity.getModule(), TankModule.SLOT_OUTPUT, 116, 54,
+        Slot.Section.RESULT));
 
     this.addInventorySlots(inventory);
   }

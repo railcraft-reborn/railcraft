@@ -4,8 +4,8 @@ import java.util.List;
 import mods.railcraft.client.gui.screen.inventory.WidgetRenderer;
 import mods.railcraft.gui.widget.GaugeWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 public class GaugeRenderer extends WidgetRenderer<GaugeWidget> {
@@ -20,11 +20,11 @@ public class GaugeRenderer extends WidgetRenderer<GaugeWidget> {
     int scale = Math.round(this.widget.getMeasurement() *
         (this.widget.isVertical() ? this.widget.h : this.widget.w));
     if (this.widget.isVertical()) {
-      graphics.blit(RenderPipelines.GUI_TEXTURED, widgetLocation, centreX + this.widget.x,
+      graphics.blit(GuiPipeline.TEXTURED, widgetLocation, centreX + this.widget.x,
           centreY + this.widget.y + this.widget.h - scale,
           this.widget.u, this.widget.v + this.widget.h - scale, this.widget.w, scale, 256, 256);
     } else {
-      graphics.blit(RenderPipelines.GUI_TEXTURED, widgetLocation, centreX + this.widget.x,
+      graphics.blit(GuiPipeline.TEXTURED, widgetLocation, centreX + this.widget.x,
           centreY + this.widget.y, this.widget.u, this.widget.v, scale, this.widget.h, 256, 256);
     }
   }

@@ -1,10 +1,10 @@
 package mods.railcraft.client.gui.screen.inventory;
 
-import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Optional;
 import org.apache.commons.lang3.StringUtils;
+import org.jspecify.annotations.Nullable;
 import mods.railcraft.Translations;
 import mods.railcraft.client.gui.widget.button.ButtonTexture;
 import mods.railcraft.client.gui.widget.button.MultiButton;
@@ -16,13 +16,12 @@ import mods.railcraft.world.entity.vehicle.locomotive.Locomotive.Speed;
 import mods.railcraft.world.inventory.LocomotiveMenu;
 import mods.railcraft.world.inventory.slot.ItemFilterSlot;
 import net.minecraft.SharedConstants;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.LinearLayout;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public abstract class LocomotiveScreen<T extends LocomotiveMenu<?>>
@@ -181,11 +180,10 @@ public abstract class LocomotiveScreen<T extends LocomotiveMenu<?>>
   }
 
   @Override
-  protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-    super.extractTooltip(graphics, mouseX, mouseY);
-    if (this.hoveredSlot instanceof ItemFilterSlot slotTicket && !slotTicket.hasItem()) {
-      slotTicket.setTooltip(Collections.singletonList(ClientTooltipComponent.create(
-          Component.translatable(Translations.Tips.LOCOMOTIVE_SLOT_TICKET).getVisualOrderText())));
-    }
+  @Nullable
+  protected Tooltip getEmptySlotTooltip(Slot slot) {
+    return slot instanceof ItemFilterSlot
+        ? Tooltip.create(Component.translatable(Translations.Tips.LOCOMOTIVE_SLOT_TICKET))
+        : null;
   }
 }

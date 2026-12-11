@@ -9,11 +9,11 @@ import mods.railcraft.network.to_server.EditRoutingTableBookMessage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringUtil;
@@ -114,8 +114,8 @@ public class RoutingTableBookTitleScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-    super.extractRenderState(graphics, mouseX, mouseY, a);
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    super.extractRenderState(graphics);
     int xOffset = (this.width - RoutingTableBookScreen.IMAGE_WIDTH) / 2;
     int yOffset = (this.height - RoutingTableBookScreen.IMAGE_HEIGHT) / 2;
     int l = this.font.width(EDIT_TITLE_LABEL);
@@ -127,11 +127,11 @@ public class RoutingTableBookTitleScreen extends Screen {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+  public void extractBackground(GuiGraphicsExtractor graphics) {
     this.extractTransparentBackground(graphics);
     int xOffset = (this.width - RoutingTableBookScreen.IMAGE_WIDTH) / 2;
     int yOffset = (this.height - RoutingTableBookScreen.IMAGE_HEIGHT) / 2;
-    graphics.blit(RenderPipelines.GUI_TEXTURED, RoutingTableBookScreen.BOOK_LOCATION, xOffset, yOffset, 0, 0,
+    graphics.blit(GuiPipeline.TEXTURED, RoutingTableBookScreen.BOOK_LOCATION, xOffset, yOffset, 0, 0,
         RoutingTableBookScreen.IMAGE_WIDTH, RoutingTableBookScreen.IMAGE_HEIGHT,
         RoutingTableBookScreen.BACKGROUND_TEXTURE_WIDTH, RoutingTableBookScreen.BACKGROUND_TEXTURE_HEIGHT);
   }

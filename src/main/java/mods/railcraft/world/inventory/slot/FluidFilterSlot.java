@@ -6,8 +6,8 @@ import net.minecraft.world.item.ItemStack;
 
 public class FluidFilterSlot extends RailcraftSlot {
 
-  public FluidFilterSlot(Container container, int slotIndex, int posX, int posY) {
-    super(container, slotIndex, posX, posY);
+  public FluidFilterSlot(Container container, int slotIndex, int posX, int posY, Section section) {
+    super(container, slotIndex, posX, posY, section);
     this.setPhantom();
     this.setStackLimit(1);
   }

@@ -7,6 +7,7 @@ import mods.railcraft.util.container.AdvancedContainer;
 import mods.railcraft.util.container.ContainerTools;
 import mods.railcraft.util.fluids.FluidTools;
 import mods.railcraft.world.inventory.FluidManipulatorMenu;
+import mods.railcraft.world.level.block.entity.BlockEntityMenuProvider;
 import mods.railcraft.world.level.material.StandardTank;
 import mods.railcraft.world.level.material.TankManager;
 import net.minecraft.core.BlockPos;
@@ -14,7 +15,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -33,7 +33,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 
 
 public abstract class FluidManipulatorBlockEntity extends ManipulatorBlockEntity
-    implements WorldlyContainer, MenuProvider {
+    implements WorldlyContainer, BlockEntityMenuProvider {
 
   protected static final int SLOT_INPUT = 0;
   protected static final int SLOT_PROCESSING = 1;

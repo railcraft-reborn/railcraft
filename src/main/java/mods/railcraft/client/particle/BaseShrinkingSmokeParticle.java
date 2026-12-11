@@ -2,7 +2,6 @@ package mods.railcraft.client.particle;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.util.Mth;
 
 public abstract class BaseShrinkingSmokeParticle extends BaseSmokeParticle {
 
@@ -13,7 +12,7 @@ public abstract class BaseShrinkingSmokeParticle extends BaseSmokeParticle {
 
   @Override
   public float getQuadSize(float partialTicks) {
-    return this.quadSize * Mth.clamp(
+    return this.quadSize * Math.clamp(
         (this.age + partialTicks) / this.lifetime * 32.0F, 0, 1.0F);
   }
 }

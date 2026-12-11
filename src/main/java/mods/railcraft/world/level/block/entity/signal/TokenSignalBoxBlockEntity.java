@@ -163,8 +163,9 @@ public class TokenSignalBoxBlockEntity extends ActionSignalBoxBlockEntity
     if (this.level.isClientSide()) {
       throw new IllegalStateException("Token ring is not available on the client.");
     }
-    return TokenRingManager.get((ServerLevel) this.level)
-        .getTokenRingNetwork(this.ringId, this.getBlockPos());
+    var serverLevel = (ServerLevel) this.level;
+    return TokenRingManager.get(serverLevel)
+        .getTokenRingNetwork(serverLevel, this.ringId, this.getBlockPos());
   }
 
   @Override

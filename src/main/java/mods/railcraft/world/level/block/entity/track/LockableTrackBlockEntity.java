@@ -59,12 +59,12 @@ public abstract class LockableTrackBlockEntity extends RailcraftBlockEntity impl
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf data) {
     super.writeToBuf(data);
-    data.writeEnum(this.lock);
+    LockableSwitchTrackActuatorBlockEntity.Lock.STREAM_CODEC.encode(data, this.lock);
   }
 
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf data) {
     super.readFromBuf(data);
-    this.lock = data.readEnum(LockableSwitchTrackActuatorBlockEntity.Lock.class);
+    this.lock = LockableSwitchTrackActuatorBlockEntity.Lock.STREAM_CODEC.decode(data);
   }
 }

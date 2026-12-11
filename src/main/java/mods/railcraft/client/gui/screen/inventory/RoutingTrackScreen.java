@@ -92,8 +92,8 @@ public class RoutingTrackScreen extends RailcraftMenuScreen<RoutingTrackMenu> {
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-    super.extractLabels(graphics, xm, ym);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    super.extractLabels(graphics);
     graphics.text(this.font, Component.translatable(Translations.Screen.GOLDEN_TICKET_TITLE), 64,
         29, 0x404040, false);
   }

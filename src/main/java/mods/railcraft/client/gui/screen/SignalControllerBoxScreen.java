@@ -47,8 +47,7 @@ public class SignalControllerBoxScreen extends IngameWindowScreen {
   }
 
   @Override
-  protected void renderContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
+  protected void renderContent(GuiGraphicsExtractor graphics) {
     GuiUtil.drawCenteredString(graphics, this.font,
         Component.translatable(Translations.Screen.SINGAL_CONTROLLER_BOX_DEFAULT),
         this.windowWidth, 25);

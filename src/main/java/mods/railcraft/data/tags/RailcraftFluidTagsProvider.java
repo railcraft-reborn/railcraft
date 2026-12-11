@@ -22,6 +22,8 @@ public class RailcraftFluidTagsProvider extends FluidTagsProvider {
         .add(RailcraftFluids.STEAM.key());
     this.tag(Tags.Fluids.GASEOUS)
         .add(RailcraftFluids.STEAM.key());
+    this.tag(Tags.Fluids.LIGHTER_THAN_AIR)
+        .add(RailcraftFluids.STEAM.key());
     this.tag(RailcraftTags.Fluids.CREOSOTE)
         .add(RailcraftFluids.CREOSOTE.key());
   }

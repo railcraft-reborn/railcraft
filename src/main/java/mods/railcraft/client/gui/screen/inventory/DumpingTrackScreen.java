@@ -29,8 +29,8 @@ public class DumpingTrackScreen extends RailcraftMenuScreen<DumpingTrackMenu> {
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-    super.extractLabels(graphics, xm, ym);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    super.extractLabels(graphics);
     GuiUtil.drawCenteredString(graphics, this.font, FILTERS, 250, 26);
     GuiUtil.drawCenteredString(graphics, this.font, CARTS, 100, 35);
   }

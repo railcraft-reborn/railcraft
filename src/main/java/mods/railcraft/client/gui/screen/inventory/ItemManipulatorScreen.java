@@ -54,8 +54,8 @@ public class ItemManipulatorScreen extends ManipulatorScreen<ItemManipulatorMenu
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-    super.extractLabels(graphics, xm, ym);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    super.extractLabels(graphics);
     graphics.text(this.font, FILTERS_TEXT, 18, 16, IngameWindowScreen.TEXT_COLOR, false);
     graphics.text(this.font, BUFFER_TEXT, 126, 16, IngameWindowScreen.TEXT_COLOR, false);
   }

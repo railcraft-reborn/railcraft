@@ -10,12 +10,12 @@ import mods.railcraft.world.item.RailcraftItems;
 import mods.railcraft.world.level.block.entity.SteamTurbineBlockEntity;
 import mods.railcraft.world.level.material.StandardTank;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -50,7 +50,7 @@ public class SteamTurbineModule extends ChargeModule<SteamTurbineBlockEntity> {
         .disableExtract()
         .changeCallback(provider::setChanged);
     this.waterTank = StandardTank.ofBuckets(4)
-        .filter(FluidTags.WATER)
+        .filter(Tags.Fluids.WATER)
         .disableInsert()
         .changeCallback(provider::setChanged);
   }

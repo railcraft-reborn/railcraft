@@ -26,7 +26,7 @@ public class CreosoteLiquidBlock extends LiquidBlock {
   }
 
   @Override
-  public int getFlammability(BlockState state, BlockGetter level, BlockPos pos,
+  public int getBurnOdds(BlockState state, BlockGetter level, BlockPos pos,
       Direction direction) {
     return 10;
   }

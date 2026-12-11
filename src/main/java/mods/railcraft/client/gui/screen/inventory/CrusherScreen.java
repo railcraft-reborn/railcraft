@@ -4,7 +4,7 @@ import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.client.gui.screen.inventory.widget.AnalogGaugeRenderer;
 import mods.railcraft.world.inventory.CrusherMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -22,16 +22,15 @@ public class CrusherScreen extends RailcraftMenuScreen<CrusherMenu> {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
     int x = (this.width - this.imageWidth) / 2;
     int y = (this.height - this.imageHeight) / 2;
 
     var logic = this.menu.getCrusher().getCrusherModule();
     if (logic.getProgress() > 0) {
       var progressPercent = (int) (logic.getProgressPercent() * 29 + 1);
-      graphics.blit(RenderPipelines.GUI_TEXTURED,
+      graphics.blit(GuiPipeline.TEXTURED,
           WIDGETS_TEXTURE, x + 73, y + 20, 176, 0, progressPercent, 38, 256, 256);
     }
   }

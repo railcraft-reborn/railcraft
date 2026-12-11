@@ -7,7 +7,7 @@ import mods.railcraft.gui.widget.FluidGaugeWidget;
 import mods.railcraft.gui.widget.GaugeWidget;
 import mods.railcraft.world.inventory.SteamLocomotiveMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -36,14 +36,13 @@ public class SteamLocomotiveScreen extends LocomotiveScreen<SteamLocomotiveMenu>
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
     int x = (width - this.getImageWidth()) / 2;
     int y = (height - this.getImageHeight()) / 2;
     if (this.menu.getLocomotive().boiler().hasFuel()) {
       int scale = this.menu.getLocomotive().boiler().getBurnProgressScaled(12);
-      graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE_LOCATION, x + 99, y + 33 - scale, 176,
+      graphics.blit(GuiPipeline.TEXTURED, TEXTURE_LOCATION, x + 99, y + 33 - scale, 176,
           59 - scale, 14, scale + 2, 256, 256);
     }
   }

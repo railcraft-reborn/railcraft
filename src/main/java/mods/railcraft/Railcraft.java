@@ -100,7 +100,6 @@ import mods.railcraft.world.level.levelgen.structure.ComponentWorkshop;
 import mods.railcraft.world.level.levelgen.structure.RailcraftStructurePieces;
 import mods.railcraft.world.level.levelgen.structure.RailcraftStructureProcessorTypes;
 import mods.railcraft.world.level.levelgen.structure.RailcraftStructureTypes;
-import mods.railcraft.world.level.material.RailcraftFluidTypes;
 import mods.railcraft.world.level.material.RailcraftFluids;
 import mods.railcraft.world.signal.TokenRingManager;
 import net.minecraft.SharedConstants;
@@ -144,6 +143,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 
 @Mod(RailcraftConstants.ID)
@@ -174,6 +174,7 @@ public class Railcraft {
     modEventBus.addListener(this::handleGatherData);
     modEventBus.addListener(this::handleGatherDataRegistryEntries);
     modEventBus.addListener(this::registerChunkControllers);
+    modEventBus.addListener(this::handleNewRegistry);
 
     if (dist.isClient()) {
       ClientManager.init(modEventBus);
@@ -193,7 +194,6 @@ public class Railcraft {
     RailcraftBlockEntityTypes.register(modEventBus);
     TrackTypes.register(modEventBus);
     RailcraftFluids.register(modEventBus);
-    RailcraftFluidTypes.register(modEventBus);
     RailcraftMenuTypes.register(modEventBus);
     RailcraftSoundEvents.register(modEventBus);
     RailcraftParticleTypes.register(modEventBus);
@@ -388,6 +388,10 @@ public class Railcraft {
 
   private void registerChunkControllers(RegisterTicketControllersEvent event) {
     event.register(CHUNK_CONTROLLER);
+  }
+
+  private void handleNewRegistry(NewRegistryEvent event) {
+    event.register(TrackTypes.REGISTRY);
   }
 
   // NeoForge Events

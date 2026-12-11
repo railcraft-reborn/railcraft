@@ -95,9 +95,11 @@ public class TrackKitItem extends Item {
           && !player.getAbilities().instabuild) {
         Block.dropResources(oldState, level, blockPos, oldBlockEntity);
       }
-      var soundType = outfittedBlock.getSoundType(outfittedBlockState, level, blockPos, player);
-      level.playSound(player, blockPos, soundType.getPlaceSound(), SoundSource.BLOCKS,
-          soundType.getVolume(), soundType.getPitch());
+      var soundType = outfittedBlockState.getSounds(level, blockPos, player);
+      soundType.placeSound().ifPresent(sound -> {
+        level.playSound(player, blockPos, sound, SoundSource.BLOCKS,
+            soundType.volume(), soundType.pitch());
+      });
       if (!level.isClientSide()) {
         RailcraftCriteriaTriggers.TRACK_KIT_USE.value().trigger(
             (ServerPlayer) player, (ServerLevel) level, blockPos, itemStack);

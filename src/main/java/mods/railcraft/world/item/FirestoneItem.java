@@ -8,7 +8,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -99,7 +98,7 @@ public class FirestoneItem extends Item {
     int y = pos.getY() + random.nextInt(12);
     int z = pos.getZ() - 5 + random.nextInt(12);
 
-    y = Mth.clamp(y, level.getMinY() + 2, level.getMaxY() - 1);
+    y = Math.clamp(y, level.getMinY() + 2, level.getMaxY() - 1);
 
     var firePos = new BlockPos(x, y, z);
     var blockState = BaseFireBlock.getState(level, firePos);

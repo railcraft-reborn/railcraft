@@ -9,7 +9,6 @@ import mods.railcraft.world.level.block.RitualBlock;
 import mods.railcraft.world.level.block.entity.RitualBlockEntity;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +17,7 @@ import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.Tags;
 
 public class FirestoneItemEntity extends ItemEntity {
 
@@ -59,15 +59,15 @@ public class FirestoneItemEntity extends ItemEntity {
     }
     var firestoneBlock = RailcraftBlocks.RITUAL.get().defaultBlockState();
     var surface = this.blockPosition();
-    if (!serverLevel.getFluidState(surface).is(FluidTags.LAVA)
-        && !serverLevel.getFluidState(surface.above()).is(FluidTags.LAVA)) {
+    if (!serverLevel.getFluidState(surface).is(Tags.Fluids.LAVA)
+        && !serverLevel.getFluidState(surface.above()).is(Tags.Fluids.LAVA)) {
       return;
     }
 
     for (int i = 0; i < 10; i++) {
       surface = surface.above();
       if (!serverLevel.getBlockState(surface).isAir()
-          || !serverLevel.getFluidState(surface.below()).is(FluidTags.LAVA)) {
+          || !serverLevel.getFluidState(surface.below()).is(Tags.Fluids.LAVA)) {
         continue;
       }
 

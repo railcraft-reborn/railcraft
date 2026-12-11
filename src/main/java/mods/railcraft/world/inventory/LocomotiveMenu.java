@@ -8,6 +8,7 @@ import mods.railcraft.world.item.TicketItem;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 
 public abstract class LocomotiveMenu<T extends Locomotive> extends RailcraftMenu {
 
@@ -24,11 +25,13 @@ public abstract class LocomotiveMenu<T extends Locomotive> extends RailcraftMenu
     super(type, id, playerInv.player, locomotive::stillValid);
     this.locomotive = locomotive;
     var slotTicket = new ItemFilterSlot(TicketItem.FILTER, locomotive,
-        locomotive.getContainerSize() - 2, 116, guiHeight - 111).setStackLimit(1);
+        locomotive.getContainerSize() - 2, 116, guiHeight - 111,
+        Slot.Section.CONTAINER).setStackLimit(1);
     this.addSlot(slotTicket);
     // TODO: make some way to clear this?
     this.addSlot(
-        new UnmodifiableSlot(locomotive, locomotive.getContainerSize() - 1, 134, guiHeight - 111));
+        new UnmodifiableSlot(locomotive, locomotive.getContainerSize() - 1, 134, guiHeight - 111,
+            Slot.Section.CONTAINER));
     this.addSlots(locomotive);
     this.addInventorySlots(playerInv, guiHeight);
   }

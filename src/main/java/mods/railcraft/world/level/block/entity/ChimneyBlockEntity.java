@@ -8,6 +8,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,7 +19,7 @@ public class ChimneyBlockEntity extends RailcraftBlockEntity {
 
   private static final int SNOW_MELT_INTERVAL = 32;
   private int tick;
-  private int color = DyeColor.BLACK.getFireworkColor();
+  private int color = FireworkExplosion.defaultFireworkTint(DyeColor.BLACK);
 
   public ChimneyBlockEntity(BlockPos blockPos, BlockState blockState) {
     super(RailcraftBlockEntityTypes.SMOKER.get(), blockPos, blockState);
@@ -59,7 +60,7 @@ public class ChimneyBlockEntity extends RailcraftBlockEntity {
     }
     var dyeColor = stack.get(DataComponents.DYE);
     if (dyeColor != null) {
-      this.color = dyeColor.getFireworkColor();
+      this.color = FireworkExplosion.defaultFireworkTint(dyeColor);
       this.setChanged();
     }
   }
@@ -67,7 +68,7 @@ public class ChimneyBlockEntity extends RailcraftBlockEntity {
   @Override
   protected void loadAdditional(ValueInput input) {
     super.loadAdditional(input);
-    this.color = input.getInt(CompoundTagKeys.COLOR).orElse(DyeColor.BLACK.getFireworkColor());
+    this.color = input.getInt(CompoundTagKeys.COLOR).orElse(FireworkExplosion.defaultFireworkTint(DyeColor.BLACK));
   }
 
   @Override

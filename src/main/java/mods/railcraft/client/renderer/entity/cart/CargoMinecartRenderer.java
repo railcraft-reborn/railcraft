@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -93,7 +92,7 @@ public class CargoMinecartRenderer extends ContentsMinecartRenderer<CargoMinecar
         numIterations = 0;
       } else {
         numIterations = (int) Math.ceil(slotsFilled / 2f);
-        numIterations = Mth.clamp(numIterations, 1, 6);
+        numIterations = Math.clamp(numIterations, 1, 6);
       }
       yOffset = -1.1F;
     } else {

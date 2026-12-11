@@ -6,8 +6,8 @@ import net.minecraft.world.item.ItemStack;
 
 public class EmptyFluidContainerSlot extends RailcraftSlot {
 
-  public EmptyFluidContainerSlot(Container container, int slot, int x, int y) {
-    super(container, slot, x, y);
+  public EmptyFluidContainerSlot(Container container, int slot, int x, int y, Section section) {
+    super(container, slot, x, y, section);
   }
 
   @Override

@@ -10,6 +10,7 @@ import mods.railcraft.world.level.block.entity.steamboiler.SteamBoilerBlockEntit
 import mods.railcraft.world.module.SolidFueledSteamBoilerModule;
 import mods.railcraft.world.module.SteamBoilerModule;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class SolidFueledSteamBoilerMenu extends RailcraftMenu {
 
@@ -34,15 +35,18 @@ public class SolidFueledSteamBoilerMenu extends RailcraftMenu {
         new GaugeWidget(this.module.getBoiler().getTemperatureGauge(), 40, 25, 176, 61, 6, 43));
 
     this.addSlot(new ItemFilterSlot(
-        StackFilter.FLUID_CONTAINER, this.module, SteamBoilerModule.SLOT_LIQUID_INPUT, 143, 20));
-    this.addSlot(new OutputSlot(this.module, SteamBoilerModule.SLOT_LIQUID_PROCESSING, 143, 38));
-    this.addSlot(new OutputSlot(this.module, SteamBoilerModule.SLOT_LIQUID_OUTPUT, 143, 56));
+        StackFilter.FLUID_CONTAINER, this.module, SteamBoilerModule.SLOT_LIQUID_INPUT, 143, 20,
+        Slot.Section.INPUT));
+    this.addSlot(new OutputSlot(this.module, SteamBoilerModule.SLOT_LIQUID_PROCESSING, 143, 38,
+        Slot.Section.RESULT));
+    this.addSlot(new OutputSlot(this.module, SteamBoilerModule.SLOT_LIQUID_OUTPUT, 143, 56,
+        Slot.Section.RESULT));
 
 
-    this.addSlot(new RailcraftSlot(this.module, 3, 62, 39)); // Fuel
-    this.addSlot(new RailcraftSlot(this.module, 4, 89, 20)); // Fuel
-    this.addSlot(new RailcraftSlot(this.module, 5, 89, 38)); // Fuel
-    this.addSlot(new RailcraftSlot(this.module, 6, 89, 56)); // Fuel
+    this.addSlot(new RailcraftSlot(this.module, 3, 62, 39, Slot.Section.FUEL)); // Fuel
+    this.addSlot(new RailcraftSlot(this.module, 4, 89, 20, Slot.Section.FUEL)); // Fuel
+    this.addSlot(new RailcraftSlot(this.module, 5, 89, 38, Slot.Section.FUEL)); // Fuel
+    this.addSlot(new RailcraftSlot(this.module, 6, 89, 56, Slot.Section.FUEL)); // Fuel
 
     this.addInventorySlots(inventory, 166);
 

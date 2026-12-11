@@ -19,7 +19,7 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
@@ -137,7 +137,7 @@ public abstract class TieRecipe extends CustomRecipe {
         continue;
       }
       try (var tx = Transaction.openRoot()) {
-        if (cap.extract(resource, FluidType.BUCKET_VOLUME, tx) != FluidType.BUCKET_VOLUME) {
+        if (cap.extract(resource, FluidInstance.BUCKET_VOLUME, tx) != FluidInstance.BUCKET_VOLUME) {
           return null;
         }
         tx.commit();

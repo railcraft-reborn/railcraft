@@ -5,7 +5,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.phys.Vec3;
 
@@ -18,7 +17,7 @@ public record FireSparkParticleOptions(Vec3 destination) implements ParticleOpti
 
   public static final StreamCodec<FriendlyByteBuf, FireSparkParticleOptions> STREAM_CODEC =
       StreamCodec.composite(
-          ByteBufCodecs.fromCodec(Vec3.CODEC), FireSparkParticleOptions::destination,
+          Vec3.STREAM_CODEC, FireSparkParticleOptions::destination,
           FireSparkParticleOptions::new);
 
   @Override

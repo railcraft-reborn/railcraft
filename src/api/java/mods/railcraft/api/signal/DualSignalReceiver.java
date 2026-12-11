@@ -92,12 +92,12 @@ public class DualSignalReceiver extends SingleSignalReceiver {
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf data) {
     super.writeToBuf(data);
-    data.writeEnum(this.secondarySignalClient.getSignalAspect());
+    SignalAspect.STREAM_CODEC.encode(data, this.secondarySignalClient.getSignalAspect());
   }
 
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf data) {
     super.readFromBuf(data);
-    this.secondarySignalClient.setSignalAspect(data.readEnum(SignalAspect.class));
+    this.secondarySignalClient.setSignalAspect(SignalAspect.STREAM_CODEC.decode(data));
   }
 }

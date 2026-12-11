@@ -67,14 +67,14 @@ public class TunnelBorePart extends PartEntity<TunnelBore> {
   @Override
   public boolean hurtServer(ServerLevel level, DamageSource damageSource, float amount) {
     if (!isInvulnerableToBase(damageSource)) {
-      getParent().attackEntityFromPart(this, damageSource, amount);
+      getParent().attackEntityFromPart(level, damageSource, amount);
       return true;
     }
     return false;
   }
 
   @Override
-  public boolean is(Entity entity) {
-    return this == entity || getParent() == entity;
+  public Entity getGraphRoot() {
+    return this.getParent().getGraphRoot();
   }
 }

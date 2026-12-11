@@ -183,7 +183,7 @@ public class PostBlock extends Block implements SimpleWaterloggedBlock {
             southState.isFaceSturdy(level, southPos, Direction.NORTH), Direction.NORTH))
         .setValue(WEST, this.getConnection(westState,
             westState.isFaceSturdy(level, westPos, Direction.EAST), Direction.EAST))
-        .setValue(WATERLOGGED, fluidState.getType().isSame(Fluids.WATER));
+        .setValue(WATERLOGGED, fluidState.is(Fluids.WATER));
   }
 
   @Override
@@ -247,7 +247,7 @@ public class PostBlock extends Block implements SimpleWaterloggedBlock {
 
   @Override
   protected FluidState getFluidState(BlockState blockState) {
-    return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false)
+    return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource()
         : super.getFluidState(blockState);
   }
 

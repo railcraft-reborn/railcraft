@@ -26,14 +26,14 @@ public record SetActionSignalBoxMessage(
   private static SetActionSignalBoxMessage read(FriendlyByteBuf buf) {
     var blockPos = buf.readBlockPos();
     var actionSignalAspects = buf.readEnumSet(SignalAspect.class);
-    var lock = buf.readEnum(LockableSignalBoxBlockEntity.Lock.class);
+    var lock = LockableSignalBoxBlockEntity.Lock.STREAM_CODEC.decode(buf);
     return new SetActionSignalBoxMessage(blockPos, actionSignalAspects, lock);
   }
 
   private void write(FriendlyByteBuf buf) {
     buf.writeBlockPos(this.blockPos);
     buf.writeEnumSet(this.actionSignalAspects, SignalAspect.class);
-    buf.writeEnum(this.lock);
+    LockableSignalBoxBlockEntity.Lock.STREAM_CODEC.encode(buf, this.lock);
   }
 
   @Override

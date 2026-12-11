@@ -7,7 +7,6 @@ import mods.railcraft.world.level.block.entity.detector.TrainDetectorBlockEntity
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public class TrainDetectorScreen extends IngameWindowScreen {
@@ -42,7 +41,7 @@ public class TrainDetectorScreen extends IngameWindowScreen {
   }
 
   private void incrementLength(int incrementAmount) {
-    var size = Mth.clamp(trainDetector.getTrainSize() + incrementAmount, 1, 100);
+    var size = Math.clamp(trainDetector.getTrainSize() + incrementAmount, 1, 100);
     if (this.trainDetector.getTrainSize() != size) {
       this.trainDetector.setTrainSize(size);
       ClientPacketDistributor.sendToServer(
@@ -52,8 +51,7 @@ public class TrainDetectorScreen extends IngameWindowScreen {
   }
 
   @Override
-  protected void renderContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
+  protected void renderContent(GuiGraphicsExtractor graphics) {
     var componentForce = Component.translatable(Translations.Screen.TRAIN_DETECTOR_SIZE,
         this.trainDetector.getTrainSize());
     GuiUtil.drawCenteredString(graphics, this.font, componentForce, this.windowWidth, 25);

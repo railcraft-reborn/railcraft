@@ -5,7 +5,7 @@ import net.minecraft.world.Container;
 
 public class DispensableCartSlot extends ItemFilterSlot {
 
-  public DispensableCartSlot(Container container, int index, int x, int y) {
-    super(StackFilter.MINECART, container, index, x, y);
+  public DispensableCartSlot(Container container, int index, int x, int y, Section section) {
+    super(StackFilter.MINECART, container, index, x, y, section);
   }
 }

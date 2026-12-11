@@ -78,8 +78,7 @@ public class GoldenTicketScreen extends IngameWindowScreen {
   }
 
   @Override
-  protected void renderContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
+  protected void renderContent(GuiGraphicsExtractor graphics) {
     if (this.readingManual) {
       this.editBoxDest.setVisible(false);
       var about = Component.translatable(Translations.Screen.GOLDEN_TICKET_ABOUT);

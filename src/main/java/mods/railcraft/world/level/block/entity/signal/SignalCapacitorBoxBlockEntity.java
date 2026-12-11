@@ -13,14 +13,17 @@ import mods.railcraft.world.level.block.entity.RailcraftBlockEntityTypes;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.redstone.Redstone;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 public class SignalCapacitorBoxBlockEntity extends AbstractSignalBoxBlockEntity {
 
@@ -159,8 +162,8 @@ public class SignalCapacitorBoxBlockEntity extends AbstractSignalBoxBlockEntity 
     super.writeToBuf(data);
     data.writeBoolean(this.ticksPowered > 0);
     data.writeShort(this.ticksToPower);
-    data.writeEnum(this.signalAspect);
-    data.writeEnum(this.mode);
+    SignalAspect.STREAM_CODEC.encode(data, this.signalAspect);
+    Mode.STREAM_CODEC.encode(data, this.mode);
   }
 
   @Override
@@ -168,8 +171,8 @@ public class SignalCapacitorBoxBlockEntity extends AbstractSignalBoxBlockEntity 
     super.readFromBuf(data);
     this.ticksPowered = (short) (data.readBoolean() ? 1 : 0);
     this.ticksToPower = data.readShort();
-    this.signalAspect = data.readEnum(SignalAspect.class);
-    this.mode = data.readEnum(Mode.class);
+    this.signalAspect = SignalAspect.STREAM_CODEC.decode(data);
+    this.mode = Mode.STREAM_CODEC.decode(data);
   }
 
   @Override
@@ -184,6 +187,8 @@ public class SignalCapacitorBoxBlockEntity extends AbstractSignalBoxBlockEntity 
 
     private static final StringRepresentable.EnumCodec<Mode> CODEC =
         StringRepresentable.fromEnum(Mode::values);
+    public static final StreamCodec<FriendlyByteBuf, Mode> STREAM_CODEC =
+        NeoForgeStreamCodecs.enumCodec(Mode.class);
 
     private final String name;
 

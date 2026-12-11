@@ -10,7 +10,6 @@ import mods.railcraft.world.level.block.entity.RailcraftBlockEntityTypes;
 import mods.railcraft.world.level.block.track.outfitted.PoweredOutfittedTrackBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.level.block.state.BlockState;
@@ -52,7 +51,7 @@ public class LauncherTrackBlockEntity extends RailcraftBlockEntity {
   }
 
   public void setLaunchForce(byte launchForce) {
-    this.launchForce = (byte) Mth.clamp(launchForce, MIN_LAUNCH_FORCE,
+    this.launchForce = (byte) Math.clamp(launchForce, MIN_LAUNCH_FORCE,
         RailcraftConfig.SERVER.maxLauncherTrackForce.get());
   }
 

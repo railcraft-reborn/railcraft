@@ -9,12 +9,12 @@ import mods.railcraft.util.container.AdvancedContainer;
 import mods.railcraft.util.container.StackFilter;
 import mods.railcraft.world.entity.vehicle.MinecartUtil;
 import mods.railcraft.world.inventory.DumpingTrackMenu;
+import mods.railcraft.world.level.block.entity.BlockEntityMenuProvider;
 import mods.railcraft.world.level.block.entity.RailcraftBlockEntity;
 import mods.railcraft.world.level.block.entity.RailcraftBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Containers;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
@@ -27,7 +27,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
-public class DumpingTrackBlockEntity extends RailcraftBlockEntity implements MenuProvider {
+public class DumpingTrackBlockEntity extends RailcraftBlockEntity implements BlockEntityMenuProvider {
 
   private static final int ITEM_DROP_INTERVAL = 16;
   private static final List<Direction> DIRECTION =

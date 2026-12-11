@@ -19,7 +19,7 @@ public class SwitchTrackRouterMenu extends RailcraftMenu {
         blockEntity::isStillValid);
     this.switchTrackRouter = blockEntity;
 
-    var routingTableBookSlot = new Slot(switchTrackRouter, 0, 35, 24) {
+    var routingTableBookSlot = new Slot(switchTrackRouter, 0, 35, 24, Slot.Section.CONTAINER) {
       @Override
       public boolean mayPlace(ItemStack stack) {
         return RoutingTableBookItem.FILTER.test(stack) && stack.getCount() == 1;

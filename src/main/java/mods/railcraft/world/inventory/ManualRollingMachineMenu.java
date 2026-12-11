@@ -6,7 +6,6 @@ import mods.railcraft.world.inventory.slot.UnmodifiableSlot;
 import mods.railcraft.world.item.component.RailcraftDataComponents;
 import mods.railcraft.world.level.block.entity.ManualRollingMachineBlockEntity;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -43,7 +42,8 @@ public class ManualRollingMachineMenu extends RailcraftMenu {
 
     for (int y = 0; y < 3; y++) {
       for (int x = 0; x < 3; x++) {
-        this.addSlot(new Slot(this.craftMatrix, x + y * 3, 30 + (x * 18), 17 + (y * 18)));
+        this.addSlot(new Slot(this.craftMatrix, x + y * 3, 30 + (x * 18), 17 + (y * 18),
+            Slot.Section.INPUT));
       }
     }
 
@@ -71,7 +71,7 @@ public class ManualRollingMachineMenu extends RailcraftMenu {
   public float rollingProgress() {
     int requiredTime = this.blockEntity.getProcessTime();
     int currentTick = this.blockEntity.getProgress();
-    return Mth.clamp((float) currentTick / (float) requiredTime, 0, 1);
+    return Math.clamp((float) currentTick / (float) requiredTime, 0, 1);
   }
 
   @Override
@@ -84,7 +84,7 @@ public class ManualRollingMachineMenu extends RailcraftMenu {
   private class SlotRollingMachine extends UnmodifiableSlot {
 
     SlotRollingMachine(Container contents, int id, int x, int y) {
-      super(contents, id, x, y);
+      super(contents, id, x, y, Slot.Section.RESULT);
     }
 
     @Override

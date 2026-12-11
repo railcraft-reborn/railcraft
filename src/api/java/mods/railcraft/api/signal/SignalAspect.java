@@ -10,10 +10,14 @@ import org.jspecify.annotations.Nullable;
 import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.api.util.EnumUtil;
 import net.minecraft.ChatFormatting;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.component.FireworkExplosion;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 /**
  * Represents a Signal state.
@@ -48,6 +52,8 @@ public enum SignalAspect implements StringRepresentable {
 
   public static final StringRepresentable.EnumCodec<SignalAspect> CODEC =
       StringRepresentable.fromEnum(SignalAspect::values);
+  public static final StreamCodec<FriendlyByteBuf, SignalAspect> STREAM_CODEC =
+      NeoForgeStreamCodecs.enumCodec(SignalAspect.class);
 
   private final String name;
   private final int blockLight;
@@ -143,11 +149,12 @@ public enum SignalAspect implements StringRepresentable {
   }
 
   public int color() {
-    return (switch (this) {
+    var dyeColor = switch (this) {
       case GREEN -> DyeColor.LIME;
       case YELLOW, BLINK_YELLOW -> DyeColor.YELLOW;
       default -> DyeColor.RED;
-    }).getFireworkColor();
+    };
+    return FireworkExplosion.defaultFireworkTint(dyeColor);
   }
 
   /**

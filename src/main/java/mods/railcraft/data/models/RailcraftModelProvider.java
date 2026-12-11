@@ -1,6 +1,5 @@
 package mods.railcraft.data.models;
 
-import net.minecraft.world.level.block.ColorCollection;
 import static net.minecraft.client.data.models.BlockModelGenerators.ROTATION_FACING;
 import static net.minecraft.client.data.models.BlockModelGenerators.ROTATION_HORIZONTAL_FACING;
 import static net.minecraft.client.data.models.BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT;
@@ -11,6 +10,7 @@ import static net.minecraft.client.data.models.BlockModelGenerators.Y_ROT_90;
 import static net.minecraft.client.data.models.BlockModelGenerators.condition;
 import static net.minecraft.client.data.models.BlockModelGenerators.plainModel;
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
+
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
@@ -124,6 +124,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
@@ -1249,10 +1250,11 @@ public class RailcraftModelProvider extends ModelProvider {
     var sideTexture = TextureMapping.getBlockTexture(block, "_side_exporter");
     var bottomTexture = TextureMapping.getBlockTexture(block, "_side");
 
-    var baseModel = ModelTemplates.CUBE_TOP
+    var baseModel = ModelTemplates.CUBE_BOTTOM_TOP
         .create(block, new TextureMapping()
             .put(TextureSlot.TOP, topTexture)
-            .put(TextureSlot.SIDE, bottomTexture), blockModels.modelOutput);
+            .put(TextureSlot.SIDE, bottomTexture)
+            .put(TextureSlot.BOTTOM, bottomTexture), blockModels.modelOutput);
     var outputModel = ModelTemplates.CUBE_BOTTOM_TOP
         .createWithSuffix(block, "_exporter", new TextureMapping()
             .put(TextureSlot.SIDE, sideTexture)
@@ -1266,10 +1268,11 @@ public class RailcraftModelProvider extends ModelProvider {
             return;
           }
           var suffix = "_top_" + type.value().getSerializedName();
-          var model = ModelTemplates.CUBE_TOP
+          var model = ModelTemplates.CUBE_BOTTOM_TOP
               .createWithSuffix(block, suffix, new TextureMapping()
                   .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, suffix))
-                  .put(TextureSlot.SIDE, bottomTexture), blockModels.modelOutput);
+                  .put(TextureSlot.SIDE, bottomTexture)
+                  .put(TextureSlot.BOTTOM, bottomTexture), blockModels.modelOutput);
           modelMap.put(type.value(), model);
         });
 

@@ -11,8 +11,10 @@ import mods.railcraft.util.container.StackFilter;
 import mods.railcraft.world.inventory.detector.ItemDetectorMenu;
 import mods.railcraft.world.level.block.entity.RailcraftBlockEntityTypes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -23,6 +25,7 @@ import net.minecraft.world.level.redstone.Redstone;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 public class ItemDetectorBlockEntity extends FilterDetectorBlockEntity {
 
@@ -126,15 +129,15 @@ public class ItemDetectorBlockEntity extends FilterDetectorBlockEntity {
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf out) {
     super.writeToBuf(out);
-    out.writeEnum(this.primaryMode);
-    out.writeEnum(this.filterMode);
+    PrimaryMode.STREAM_CODEC.encode(out, this.primaryMode);
+    FilterMode.STREAM_CODEC.encode(out, this.filterMode);
   }
 
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf in) {
     super.readFromBuf(in);
-    this.primaryMode = in.readEnum(PrimaryMode.class);
-    this.filterMode = in.readEnum(FilterMode.class);
+    this.primaryMode = PrimaryMode.STREAM_CODEC.decode(in);
+    this.filterMode = FilterMode.STREAM_CODEC.decode(in);
   }
 
   @Nullable
@@ -170,6 +173,8 @@ public class ItemDetectorBlockEntity extends FilterDetectorBlockEntity {
 
     private static final StringRepresentable.EnumCodec<PrimaryMode> CODEC =
         StringRepresentable.fromEnum(PrimaryMode::values);
+    public static final StreamCodec<FriendlyByteBuf, PrimaryMode> STREAM_CODEC =
+        NeoForgeStreamCodecs.enumCodec(PrimaryMode.class);
 
     private final String name;
 
@@ -205,6 +210,8 @@ public class ItemDetectorBlockEntity extends FilterDetectorBlockEntity {
 
     private static final StringRepresentable.EnumCodec<FilterMode> CODEC =
         StringRepresentable.fromEnum(FilterMode::values);
+    public static final StreamCodec<FriendlyByteBuf, FilterMode> STREAM_CODEC =
+        NeoForgeStreamCodecs.enumCodec(FilterMode.class);
 
     private final String name;
 

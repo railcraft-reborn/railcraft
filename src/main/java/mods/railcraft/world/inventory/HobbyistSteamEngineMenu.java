@@ -9,6 +9,7 @@ import mods.railcraft.world.inventory.slot.OutputSlot;
 import mods.railcraft.world.inventory.slot.RailcraftSlot;
 import mods.railcraft.world.level.block.entity.HobbyistSteamEngineBlockEntity;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class HobbyistSteamEngineMenu extends RailcraftMenu {
 
@@ -36,11 +37,12 @@ public class HobbyistSteamEngineMenu extends RailcraftMenu {
         new EnergyStorageBatteryIndicator(steamEngine.getEnergyStorage()),
         94, 25, 182, 61, 6, 43));
 
-    this.addSlot(new RailcraftSlot(container, HobbyistSteamEngineBlockEntity.SLOT_FUEL, 62, 39));
+    this.addSlot(new RailcraftSlot(container, HobbyistSteamEngineBlockEntity.SLOT_FUEL, 62, 39,
+        Slot.Section.FUEL));
     this.addSlot(new ItemFilterSlot(StackFilter.FLUID_CONTAINER, container,
-        HobbyistSteamEngineBlockEntity.SLOT_LIQUID_INPUT, 143, 21));
+        HobbyistSteamEngineBlockEntity.SLOT_LIQUID_INPUT, 143, 21, Slot.Section.INPUT));
     this.addSlot(new OutputSlot(container,
-        HobbyistSteamEngineBlockEntity.SLOT_LIQUID_OUTPUT, 143, 56));
+        HobbyistSteamEngineBlockEntity.SLOT_LIQUID_OUTPUT, 143, 56, Slot.Section.RESULT));
 
     this.addInventorySlots(inventory);
 

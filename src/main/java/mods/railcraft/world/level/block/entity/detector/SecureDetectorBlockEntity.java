@@ -53,12 +53,12 @@ public class SecureDetectorBlockEntity extends DetectorBlockEntity implements Lo
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf data) {
     super.writeToBuf(data);
-    data.writeEnum(this.lock);
+    Lock.STREAM_CODEC.encode(data, this.lock);
   }
 
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf data) {
     super.readFromBuf(data);
-    this.lock = data.readEnum(Lock.class);
+    this.lock = Lock.STREAM_CODEC.decode(data);
   }
 }

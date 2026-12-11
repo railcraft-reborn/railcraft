@@ -30,9 +30,9 @@ public class TurnoutTrackPlacementTestInstance extends GameTestInstance {
           var state = helper.getBlockState(JunctionPlacementHelper.CENTER);
           var block = (TurnoutTrackBlock) state.getBlock();
           var pos = helper.absolutePos(JunctionPlacementHelper.CENTER);
-          var straight = block.getRailDirection(
+          var straight = block.getRailShape(
               state.setValue(SwitchTrackBlock.SWITCHED, false), helper.getLevel(), pos, null);
-          var diverging = block.getRailDirection(
+          var diverging = block.getRailShape(
               state.setValue(SwitchTrackBlock.SWITCHED, true), helper.getLevel(), pos, null);
           var context = JunctionPlacementHelper.describe(helper, mainLine, branch);
           helper.assertTrue(straight == JunctionPlacementHelper.straightShape(mainLine),

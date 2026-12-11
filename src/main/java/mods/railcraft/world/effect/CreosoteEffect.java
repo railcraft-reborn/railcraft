@@ -17,7 +17,7 @@ public class CreosoteEffect extends MobEffect {
   public boolean applyEffectTick(ServerLevel level, LivingEntity livingEntity, int amplifier) {
     if (livingEntity.is(EntityTypeTags.ARTHROPOD)) {
       var registryAccess = level.registryAccess();
-      livingEntity.hurt(RailcraftDamageSources.creosote(registryAccess),
+      livingEntity.hurtServer(level, RailcraftDamageSources.creosote(registryAccess),
           (float) Math.pow(1.1D, amplifier));
     }
     return true;

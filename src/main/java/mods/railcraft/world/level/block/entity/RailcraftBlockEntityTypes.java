@@ -56,7 +56,7 @@ import mods.railcraft.world.level.block.entity.track.TurnoutTrackBlockEntity;
 import mods.railcraft.world.level.block.entity.track.WyeTrackBlockEntity;
 import mods.railcraft.world.level.block.entity.worldspike.PersonalWorldSpikeBlockEntity;
 import mods.railcraft.world.level.block.entity.worldspike.WorldSpikeBlockEntity;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -66,7 +66,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class RailcraftBlockEntityTypes {
 
   private static final DeferredRegister<BlockEntityType<?>> deferredRegister =
-      DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, RailcraftConstants.ID);
+      DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, RailcraftConstants.ID);
 
   public static void register(IEventBus modEventBus) {
     deferredRegister.register(modEventBus);

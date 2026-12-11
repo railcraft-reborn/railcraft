@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.neoforged.neoforge.common.Tags;
 
 public class TankMinecartRenderer extends ContentsMinecartRenderer<TankMinecart, TankMinecartRendererState> {
 
@@ -71,7 +72,7 @@ public class TankMinecartRenderer extends ContentsMinecartRenderer<TankMinecart,
     if (capacity > 0 && fluidStack.getAmount() > 0) {
       poseStack.pushPose();
       var level = fluidStack.getAmount() / capacity;
-      var fluidMaxY = fluidStack.getFluidType().isLighterThanAir()
+      var fluidMaxY = fluidStack.is(Tags.Fluids.LIGHTER_THAN_AIR)
           ? 1
           : Math.min(1, level);
 

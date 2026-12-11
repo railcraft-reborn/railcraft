@@ -13,6 +13,7 @@ import com.mojang.logging.LogUtils;
 import mods.railcraft.api.core.CompoundTagKeys;
 import mods.railcraft.util.LevelUtil;
 import mods.railcraft.world.level.block.MultiblockBlock;
+import mods.railcraft.world.level.block.entity.BlockEntityMenuProvider;
 import mods.railcraft.world.level.block.entity.RailcraftBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -20,14 +21,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 public abstract class MultiblockBlockEntity<T extends MultiblockBlockEntity<T, M>, M>
-    extends RailcraftBlockEntity implements MenuProvider {
+    extends RailcraftBlockEntity implements BlockEntityMenuProvider {
 
   private static final Logger logger = LogUtils.getLogger();
 
@@ -124,7 +124,7 @@ public abstract class MultiblockBlockEntity<T extends MultiblockBlockEntity<T, M
    * @return the result
    */
   public InteractionResult use(ServerPlayer player, InteractionHand hand) {
-    player.openMenu(this, this.getBlockPos());
+    player.openMenu(this);
     return InteractionResult.CONSUME;
   }
 

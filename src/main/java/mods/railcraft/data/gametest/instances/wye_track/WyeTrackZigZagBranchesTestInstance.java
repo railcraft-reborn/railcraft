@@ -69,9 +69,9 @@ public class WyeTrackZigZagBranchesTestInstance extends GameTestInstance {
                 "Expected a wye: " + context);
             var block = (WyeTrackBlock) state.getBlock();
             var pos = helper.absolutePos(center);
-            var left = block.getRailDirection(
+            var left = block.getRailShape(
                 state.setValue(SwitchTrackBlock.SWITCHED, false), helper.getLevel(), pos, null);
-            var right = block.getRailDirection(
+            var right = block.getRailShape(
                 state.setValue(SwitchTrackBlock.SWITCHED, true), helper.getLevel(), pos, null);
             helper.assertTrue(JunctionPlacementHelper.connects(left, trunk)
                 && JunctionPlacementHelper.connects(right, trunk),

@@ -30,16 +30,16 @@ public class TunnelBoreItem extends Item implements JeiSearchable {
           .at(pos)
           .list(level)
           .isEmpty()) {
-        var trackShape = TrackUtil.getTrackDirection(level, pos, existingState);
-        if (RailShapeUtil.isLevelStraight(trackShape)) {
+        var railShape = TrackUtil.getRailShape(level, pos, existingState);
+        if (RailShapeUtil.isLevelStraight(railShape)) {
           var playerFacing = context.getHorizontalDirection().getOpposite();
 
-          if (trackShape == RailShape.NORTH_SOUTH) {
+          if (railShape == RailShape.NORTH_SOUTH) {
             if (playerFacing == Direction.WEST)
               playerFacing = Direction.NORTH;
             else if (playerFacing == Direction.EAST)
               playerFacing = Direction.SOUTH;
-          } else if (trackShape == RailShape.EAST_WEST) {
+          } else if (railShape == RailShape.EAST_WEST) {
             if (playerFacing == Direction.SOUTH)
               playerFacing = Direction.EAST;
             else if (playerFacing == Direction.NORTH)

@@ -15,7 +15,7 @@ public class RoutingTrackMenu extends RailcraftMenu {
     super(RailcraftMenuTypes.ROUTING_TRACK.get(), id, inventory.player, blockEntity::isStillValid);
     this.blockEntity = blockEntity;
 
-    var goldenTicketSlot = new Slot(blockEntity, 0, 44, 24) {
+    var goldenTicketSlot = new Slot(blockEntity, 0, 44, 24, Slot.Section.CONTAINER) {
       @Override
       public boolean mayPlace(ItemStack stack) {
         return GoldenTicketItem.FILTER.test(stack) && stack.getCount() == 1;

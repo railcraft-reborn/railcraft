@@ -7,6 +7,7 @@ import mods.railcraft.world.inventory.slot.FluidFilterSlot;
 import mods.railcraft.world.inventory.slot.ItemFilterSlot;
 import mods.railcraft.world.inventory.slot.OutputSlot;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class TankMinecartMenu extends RailcraftMenu {
 
@@ -19,13 +20,13 @@ public class TankMinecartMenu extends RailcraftMenu {
         new FluidGaugeWidget(tankMinecart.getTankManager(), 35, 23, 176, 0, 16, 47));
 
     this.addSlot(new FluidFilterSlot(tankMinecart.getFilterInv(),
-        TankMinecart.SLOT_INPUT, 80, 21));
+        TankMinecart.SLOT_INPUT, 80, 21, Slot.Section.CONTAINER));
     this.addSlot(new ItemFilterSlot(StackFilter.FLUID_CONTAINER, tankMinecart.getInvLiquids(),
-        TankMinecart.SLOT_INPUT, 116, 21));
+        TankMinecart.SLOT_INPUT, 116, 21, Slot.Section.INPUT));
     this.addSlot(new OutputSlot(tankMinecart.getInvLiquids(),
-        TankMinecart.SLOT_PROCESSING, 116, 57));
+        TankMinecart.SLOT_PROCESSING, 116, 57, Slot.Section.RESULT));
     this.addSlot(new OutputSlot(tankMinecart.getInvLiquids(),
-        TankMinecart.SLOT_OUTPUT, 80, 57));
+        TankMinecart.SLOT_OUTPUT, 80, 57, Slot.Section.RESULT));
 
     this.addInventorySlots(inventory);
   }

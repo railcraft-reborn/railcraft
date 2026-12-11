@@ -17,6 +17,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
@@ -87,7 +88,7 @@ public class ForceTrackEmitterBlockEntity extends RailcraftBlockEntity implement
     int x = pos.getX();
     int y = pos.getY();
     int z = pos.getZ();
-    var color = this.getBlockState().getValue(ForceTrackEmitterBlock.COLOR).getFireworkColor();
+    var color = FireworkExplosion.defaultFireworkTint(this.getBlockState().getValue(ForceTrackEmitterBlock.COLOR));
 
     var serverLevel = (ServerLevel) this.level;
 

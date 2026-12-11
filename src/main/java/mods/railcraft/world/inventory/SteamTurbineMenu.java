@@ -12,6 +12,7 @@ import mods.railcraft.world.level.block.entity.SteamTurbineBlockEntity;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class SteamTurbineMenu extends RailcraftMenu {
 
@@ -69,7 +70,7 @@ public class SteamTurbineMenu extends RailcraftMenu {
 
     this.addSlot(
         new ItemFilterSlot(StackFilter.of(RailcraftItems.TURBINE_ROTOR.get()), rotorContainer, 0,
-            60, 24).setStackLimit(1));
+            60, 24, Slot.Section.CONTAINER).setStackLimit(1));
 
     this.addInventorySlots(inventory, GUI_HEIGHT);
   }

@@ -5,7 +5,7 @@ import net.minecraft.world.Container;
 public class BlockFilterSlotLinked extends BlockFilterSlot {
 
   public BlockFilterSlotLinked(BlockFilterSlot slot, Container container,
-      int slotIndex, int posX, int posY) {
-    super(slot::mayPlace, container, slotIndex, posX, posY);
+      int slotIndex, int posX, int posY, Section section) {
+    super(slot::mayPlace, container, slotIndex, posX, posY, section);
   }
 }

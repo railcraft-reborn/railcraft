@@ -58,7 +58,7 @@
   "entity.railcraft.electric_locomotive": "Elektrická lokomotiva",
   "entity.railcraft.steam_locomotive": "Parní lokomotiva",
   "entity.railcraft.tank_minecart": "Vozík s nádrží",
-  "fluid_type.railcraft.steam": "Pára",
+  "fluid.railcraft.steam": "Pára",
   "item.railcraft.coal_coke": "Uhelný koks",
   "item.railcraft.electric_locomotive": "Elektrická lokomotiva",
   "item.railcraft.steam_locomotive": "Parní lokomotiva",

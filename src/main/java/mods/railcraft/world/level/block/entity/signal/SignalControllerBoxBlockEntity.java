@@ -131,16 +131,16 @@ public class SignalControllerBoxBlockEntity extends AbstractSignalBoxBlockEntity
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf data) {
     super.writeToBuf(data);
-    data.writeEnum(this.defaultAspect);
-    data.writeEnum(this.poweredAspect);
+    SignalAspect.STREAM_CODEC.encode(data, this.defaultAspect);
+    SignalAspect.STREAM_CODEC.encode(data, this.poweredAspect);
     this.signalController.writeToBuf(data);
   }
 
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf data) {
     super.readFromBuf(data);
-    this.defaultAspect = data.readEnum(SignalAspect.class);
-    this.poweredAspect = data.readEnum(SignalAspect.class);
+    this.defaultAspect = SignalAspect.STREAM_CODEC.decode(data);
+    this.poweredAspect = SignalAspect.STREAM_CODEC.decode(data);
     this.signalController.readFromBuf(data);
   }
 

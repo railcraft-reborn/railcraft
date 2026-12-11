@@ -3,6 +3,7 @@ package mods.railcraft.world.inventory;
 import mods.railcraft.world.inventory.slot.RailcraftSlot;
 import mods.railcraft.world.level.block.entity.manipulator.ItemManipulatorBlockEntity;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class ItemManipulatorMenu extends ManipulatorMenu<ItemManipulatorBlockEntity> {
 
@@ -16,7 +17,8 @@ public class ItemManipulatorMenu extends ManipulatorMenu<ItemManipulatorBlockEnt
     for (int i = 0; i < 3; i++) {
       for (int k = 0; k < 3; k++) {
         this.addSlot(new RailcraftSlot(
-            manipulator.getItemFilters(), k + i * 3, 8 + k * 18, 26 + i * 18).setPhantom());
+            manipulator.getItemFilters(), k + i * 3, 8 + k * 18, 26 + i * 18,
+            Slot.Section.CONTAINER).setPhantom());
       }
     }
 

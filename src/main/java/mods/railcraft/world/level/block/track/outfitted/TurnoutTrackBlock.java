@@ -78,13 +78,13 @@ public class TurnoutTrackBlock extends SwitchTrackBlock implements EntityBlock {
     }
     return switch (shape) {
       case EAST_WEST -> BaseRailBlock.isRail(level, north) && BaseRailBlock.isRail(level, south)
-          && TrackUtil.getTrackDirection(level, north) == RailShape.NORTH_SOUTH
-          && TrackUtil.getTrackDirection(level, south) == RailShape.NORTH_SOUTH
+          && TrackUtil.getRailShape(level, north) == RailShape.NORTH_SOUTH
+          && TrackUtil.getRailShape(level, south) == RailShape.NORTH_SOUTH
           ? RailShape.NORTH_SOUTH
           : shape;
       case NORTH_SOUTH -> BaseRailBlock.isRail(level, east) && BaseRailBlock.isRail(level, west)
-          && TrackUtil.getTrackDirection(level, east) == RailShape.EAST_WEST
-          && TrackUtil.getTrackDirection(level, west) == RailShape.EAST_WEST
+          && TrackUtil.getRailShape(level, east) == RailShape.EAST_WEST
+          && TrackUtil.getRailShape(level, west) == RailShape.EAST_WEST
           ? RailShape.EAST_WEST
           : shape;
       default -> shape;
@@ -106,7 +106,7 @@ public class TurnoutTrackBlock extends SwitchTrackBlock implements EntityBlock {
   }
 
   @Override
-  public RailShape getRailDirection(BlockState blockState, BlockGetter world, BlockPos pos,
+  public RailShape getRailShape(BlockState blockState, BlockGetter world, BlockPos pos,
       @Nullable AbstractMinecart cart) {
     final boolean mirrored = isMirrored(blockState);
     if (isSwitched(blockState)) {

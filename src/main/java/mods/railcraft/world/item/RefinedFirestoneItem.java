@@ -119,7 +119,8 @@ public class RefinedFirestoneItem extends FirestoneItem {
 
     if (player.mayUseItemAt(pos, side, stack)) {
       if (!blockState.is(Blocks.STONE)) {
-        var drops = Block.getDrops(blockState, serverLevel, pos, level.getBlockEntity(pos));
+        var drops = Block.getDrops(blockState, serverLevel, pos, level.getBlockEntity(pos),
+            null, ItemStack.EMPTY);
         if (drops.size() == 1 && !drops.getFirst().isEmpty()
             && drops.getFirst().getItem() instanceof BlockItem) {
           var cooked = cookedItem(serverLevel, drops.getFirst());

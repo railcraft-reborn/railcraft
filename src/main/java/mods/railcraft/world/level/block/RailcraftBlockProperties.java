@@ -8,7 +8,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -24,7 +24,7 @@ public class RailcraftBlockProperties {
         .mapColor(MapColor.STONE)
         .strength(2.0F, 4.5F)
         .requiresCorrectToolForDrops()
-        .sound(SoundType.METAL);
+        .sound(BlockSoundSets.METAL);
   }
 
   public static UnaryOperator<BlockBehaviour.Properties> steamBoilerTank() {
@@ -33,7 +33,7 @@ public class RailcraftBlockProperties {
         .strength(5.0F, 6.0F)
         .requiresCorrectToolForDrops()
         .noOcclusion()
-        .sound(SoundType.METAL);
+        .sound(BlockSoundSets.METAL);
   }
 
   public static UnaryOperator<BlockBehaviour.Properties> fueledFirebox() {
@@ -42,7 +42,7 @@ public class RailcraftBlockProperties {
         .strength(3.5F)
         .requiresCorrectToolForDrops()
         .lightLevel(litBlockEmission(13))
-        .sound(SoundType.METAL);
+        .sound(BlockSoundSets.METAL);
   }
 
   public static UnaryOperator<BlockBehaviour.Properties> battery() {
@@ -51,7 +51,7 @@ public class RailcraftBlockProperties {
         .strength(3F)
         .randomTicks()
         .requiresCorrectToolForDrops()
-        .sound(SoundType.METAL);
+        .sound(BlockSoundSets.METAL);
   }
 
   public static UnaryOperator<BlockBehaviour.Properties> steelAnvil() {
@@ -60,14 +60,14 @@ public class RailcraftBlockProperties {
         .pushReaction(PushReaction.IMMOVEABLE)
         .requiresCorrectToolForDrops()
         .strength(5.0F, 2000.0F)
-        .sound(SoundType.ANVIL);
+        .sound(BlockSoundSets.ANVIL);
   }
 
   public static BlockBehaviour.Properties ingotBlock(BlockBehaviour.Properties properties) {
     return properties
         .mapColor(MapColor.METAL)
         .strength(5.0F, 15.0F)
-        .sound(SoundType.METAL)
+        .sound(BlockSoundSets.METAL)
         .requiresCorrectToolForDrops();
   }
 
@@ -84,7 +84,7 @@ public class RailcraftBlockProperties {
         .mapColor(MapColor.DEEPSLATE)
         .instrument(NoteBlockInstrument.BASEDRUM)
         .strength(4.5F, 3.0F)
-        .sound(SoundType.DEEPSLATE)
+        .sound(BlockSoundSets.DEEPSLATE)
         .requiresCorrectToolForDrops();
   }
 
@@ -93,7 +93,7 @@ public class RailcraftBlockProperties {
         .mapColor(MapColor.STONE)
         .strength(3.5F)
         .requiresCorrectToolForDrops()
-        .sound(SoundType.STONE)
+        .sound(BlockSoundSets.STONE)
         .noOcclusion();
   }
 
@@ -102,13 +102,13 @@ public class RailcraftBlockProperties {
         .mapColor(MapColor.STONE)
         .strength(3.5F)
         .requiresCorrectToolForDrops()
-        .sound(SoundType.STONE);
+        .sound(BlockSoundSets.STONE);
   }
 
   public static UnaryOperator<BlockBehaviour.Properties> railSupportBlocks() {
     return __ -> BlockBehaviour.Properties.of()
         .strength(8.0F, 50.0F)
-        .sound(SoundType.METAL)
+        .sound(BlockSoundSets.METAL)
         .noOcclusion();
   }
 
@@ -116,7 +116,7 @@ public class RailcraftBlockProperties {
     return properties
         .noCollision()
         .strength(TrackConstants.HARDNESS, TrackConstants.RESISTANCE)
-        .sound(SoundType.METAL);
+        .sound(BlockSoundSets.METAL);
   }
 
   public static BlockBehaviour.Properties electricTrack(BlockBehaviour.Properties properties) {
@@ -130,13 +130,13 @@ public class RailcraftBlockProperties {
 
   public static UnaryOperator<BlockBehaviour.Properties> worldSpike() {
     return __ -> BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN)
-        .sound(SoundType.STONE);
+        .sound(BlockSoundSets.STONE);
   }
 
   public static BlockBehaviour.Properties strengthenedGlass() {
     return BlockBehaviour.Properties.of()
         .instrument(NoteBlockInstrument.HAT)
-        .sound(SoundType.GLASS)
+        .sound(BlockSoundSets.GLASS)
         .noOcclusion()
         .strength(1.0F, 5.0F)
         .requiresCorrectToolForDrops()
@@ -149,7 +149,7 @@ public class RailcraftBlockProperties {
   public static BlockBehaviour.Properties ironTank() {
     return BlockBehaviour.Properties.of()
         .mapColor(MapColor.METAL)
-        .sound(SoundType.METAL)
+        .sound(BlockSoundSets.METAL)
         .noOcclusion()
         .isValidSpawn(RailcraftBlockProperties::never)
         .strength(1.0F, 5.0F)
@@ -161,7 +161,7 @@ public class RailcraftBlockProperties {
     return ironTank()
         .instrument(NoteBlockInstrument.HAT)
         .mapColor(MapColor.NONE)
-        .sound(SoundType.GLASS)
+        .sound(BlockSoundSets.GLASS)
         .isRedstoneConductor(RailcraftBlockProperties::never)
         .isSuffocating(RailcraftBlockProperties::never)
         .isViewBlocking(RailcraftBlockProperties::never)
@@ -171,7 +171,7 @@ public class RailcraftBlockProperties {
   public static BlockBehaviour.Properties steelTank() {
     return BlockBehaviour.Properties.of()
         .mapColor(MapColor.METAL)
-        .sound(SoundType.METAL)
+        .sound(BlockSoundSets.METAL)
         .noOcclusion()
         .isValidSpawn(RailcraftBlockProperties::never)
         .strength(1.5F, 6.0F)
@@ -183,7 +183,7 @@ public class RailcraftBlockProperties {
     return steelTank()
         .instrument(NoteBlockInstrument.HAT)
         .mapColor(MapColor.NONE)
-        .sound(SoundType.GLASS)
+        .sound(BlockSoundSets.GLASS)
         .isRedstoneConductor(RailcraftBlockProperties::never)
         .isSuffocating(RailcraftBlockProperties::never)
         .isViewBlocking(RailcraftBlockProperties::never)
@@ -195,7 +195,7 @@ public class RailcraftBlockProperties {
         .mapColor(MapColor.METAL)
         .strength(2.0F, 3.0F)
         .requiresCorrectToolForDrops()
-        .sound(SoundType.METAL);
+        .sound(BlockSoundSets.METAL);
   }
 
   private static ToIntFunction<BlockState> litBlockEmission(int light) {

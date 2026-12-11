@@ -22,7 +22,7 @@ public class JunctionTrackBlock extends OutfittedTrackBlock {
   }
 
   @Override
-  public RailShape getRailDirection(BlockState blockState, BlockGetter blockGetter,
+  public RailShape getRailShape(BlockState blockState, BlockGetter blockGetter,
       BlockPos blockPos, @Nullable AbstractMinecart cart) {
     if (cart == null) {
       return RailShape.NORTH_SOUTH;

@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public class RenderUtil {
@@ -38,7 +39,7 @@ public class RenderUtil {
       return -1;
     }
     int color = getColorARGB(fluidStack);
-    if (fluidStack.getFluidType().isLighterThanAir()) {
+    if (fluidStack.is(Tags.Fluids.LIGHTER_THAN_AIR)) {
       // TODO: We probably want to factor in the fluid's alpha value somehow
       var alpha = (int) (Math.min(1, fluidScale + 0.2F) * 255);
       return ARGB.color(alpha, ARGB.red(color), ARGB.green(color), ARGB.blue(color));
@@ -60,7 +61,7 @@ public class RenderUtil {
 
   public static int calculateGlowLight(int combinedLight, FluidStack fluid) {
     return fluid.isEmpty() ? combinedLight
-        : calculateGlowLight(combinedLight, fluid.getFluidType().getLightLevel(fluid));
+        : calculateGlowLight(combinedLight, fluid.getFluid().getLightEmission());
   }
 
   public static int calculateGlowLight(int combinedLight, int glow) {

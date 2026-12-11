@@ -16,8 +16,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
@@ -90,7 +90,7 @@ public abstract class SteamBoilerModule<T extends SteamBoilerBlockEntity>
   }
 
   public void update(SteamBoilerBlockEntity.Metadata metadata) {
-    int capacity = metadata.tanks() * FluidType.BUCKET_VOLUME;
+    int capacity = metadata.tanks() * FluidInstance.BUCKET_VOLUME;
     this.tankManager.setCapacity(TANK_STEAM, capacity * metadata.steamCapacityPerTank());
     this.tankManager.setCapacity(TANK_WATER, capacity * 4);
     this.boiler.setMaxTemperature(metadata.maxTemperature());

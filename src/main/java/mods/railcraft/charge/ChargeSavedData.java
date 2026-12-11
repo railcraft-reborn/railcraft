@@ -1,7 +1,6 @@
 package mods.railcraft.charge;
 
 import java.util.List;
-import org.jspecify.annotations.Nullable;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -20,20 +19,23 @@ public final class ChargeSavedData extends SavedData {
 
   private static final int ABSENT_VALUE = -1;
 
-  private static final SavedDataType<ChargeSavedData> TYPE = new SavedDataType<>(
-      RailcraftConstants.id("charge.distribution"),
-      ChargeSavedData::new,
-      __ -> RecordCodecBuilder.create(instance -> instance.group(
+  private static final Codec<ChargeSavedData> CODEC =
+      RecordCodecBuilder.create(instance -> instance.group(
           Codec.pair(
               BlockPos.CODEC.fieldOf(CompoundTagKeys.POS).codec(),
               ExtraCodecs.NON_NEGATIVE_INT.fieldOf(CompoundTagKeys.VALUE).codec()
           ).listOf().fieldOf(CompoundTagKeys.BATTERIES).forGetter(data -> from(data.chargeLevels))
-      ).apply(instance, ChargeSavedData::new)));
+      ).apply(instance, ChargeSavedData::new));
+
+  private static final SavedDataType<ChargeSavedData> TYPE = new SavedDataType<>(
+      RailcraftConstants.id("charge.distribution"),
+      ChargeSavedData::new,
+      CODEC);
 
   private final Object2IntMap<BlockPos> chargeLevels =
       Util.make(new Object2IntOpenHashMap<>(), map -> map.defaultReturnValue(ABSENT_VALUE));
 
-  private ChargeSavedData(@Nullable ServerLevel level) {
+  private ChargeSavedData() {
   }
 
   private ChargeSavedData(List<Pair<BlockPos, Integer>> batteries) {

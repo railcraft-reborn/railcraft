@@ -76,12 +76,12 @@ public class SingleSignalReceiver
 
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf data) {
-    data.writeEnum(this.primarySignalClient.getSignalAspect());
+    SignalAspect.STREAM_CODEC.encode(data, this.primarySignalClient.getSignalAspect());
   }
 
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf data) {
-    this.primarySignalClient.setSignalAspect(data.readEnum(SignalAspect.class));
+    this.primarySignalClient.setSignalAspect(SignalAspect.STREAM_CODEC.decode(data));
   }
 
   public void syncToClient() {

@@ -9,11 +9,14 @@ import mods.railcraft.datamaps.TunnelBoreHead;
 import mods.railcraft.tags.RailcraftTags;
 import mods.railcraft.world.item.RailcraftItems;
 import mods.railcraft.world.level.block.RailcraftBlocks;
+import mods.railcraft.world.level.material.RailcraftFluids;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.data.DataMapProvider;
+import net.neoforged.neoforge.registries.datamaps.builtin.FluidTemperature;
+import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 public class RailcraftDataMapProvider extends DataMapProvider {
 
@@ -48,6 +51,9 @@ public class RailcraftDataMapProvider extends DataMapProvider {
         .add(buildcraft("fuel_light"), new FluidHeat(48000), false, buildcraft)
         .add(buildcraft("fuel_mixed_light"), new FluidHeat(16000), false, buildcraft)
         .add(buildcraft("fuel_gaseous"), new FluidHeat(8000), false, buildcraft);
+
+    this.builder(NeoForgeDataMaps.FLUID_TEMPERATURES)
+        .add(RailcraftFluids.STEAM, new FluidTemperature(400), false); // 150°C
 
     this.builder(RailcraftDataMaps.STEAM_BOILER_TANK)
         .add(RailcraftBlocks.LOW_PRESSURE_STEAM_BOILER_TANK, new SteamBoilerTank(1), false)

@@ -4,8 +4,8 @@ import mods.railcraft.util.FuelUtil;
 import mods.railcraft.util.container.ContainerMapper;
 import mods.railcraft.world.level.block.entity.steamboiler.SolidFueledSteamBoilerBlockEntity;
 import mods.railcraft.world.level.material.steam.SolidFuelProvider;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 
 public class SolidFueledSteamBoilerModule extends SteamBoilerModule<SolidFueledSteamBoilerBlockEntity> {
@@ -59,7 +59,7 @@ public class SolidFueledSteamBoilerModule extends SteamBoilerModule<SolidFueledS
     if (slot >= SLOT_BURN) {
       return isFuel(itemStack);
     } else if (slot == SLOT_LIQUID_INPUT) {
-      return FluidUtil.getFirstStackContained(itemStack).is(FluidTags.WATER);
+      return FluidUtil.getFirstStackContained(itemStack).is(Tags.Fluids.WATER);
     }
     return false;
   }

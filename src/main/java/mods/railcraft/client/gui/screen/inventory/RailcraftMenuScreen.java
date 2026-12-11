@@ -2,14 +2,17 @@ package mods.railcraft.client.gui.screen.inventory;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 import com.mojang.blaze3d.platform.InputConstants;
 import mods.railcraft.world.inventory.RailcraftMenu;
 import mods.railcraft.world.inventory.slot.RailcraftSlot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -42,8 +45,10 @@ public abstract class RailcraftMenuScreen<T extends RailcraftMenu>
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    super.extractRenderState(graphics);
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
     var left = this.leftPos;
     var top = this.topPos;
 
@@ -59,60 +64,50 @@ public abstract class RailcraftMenuScreen<T extends RailcraftMenu>
                 mouseY,
                 DefaultTooltipPositioner.INSTANCE,
                 null,
-                false);
-          }
-        }
-      }
-
-      for (var slot : this.menu.slots) {
-        if (slot instanceof RailcraftSlot railcraftSlot && slot.getItem().isEmpty()) {
-          var tooltip = railcraftSlot.getTooltip();
-          if (tooltip != null && this.isMouseOverSlot(slot, mouseX, mouseY)) {
-            graphics.tooltip(
-                this.font,
-                tooltip,
-                mouseX,
-                mouseY,
-                DefaultTooltipPositioner.INSTANCE,
-                null,
-                false);
+                0);
           }
         }
       }
     }
+  }
 
-    this.extractTooltip(graphics, mouseX, mouseY);
+  @Override
+  protected void updateSlotWidgets() {
+    var widgets = new ArrayList<SlotWidget>();
+    for (var slot : this.menu.slots) {
+      widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos,
+          SlotWidget.defaultTooltipWithCustomEmpty(this.minecraft, this::getEmptySlotTooltip)));
+    }
+    this.setSlotWidgets(widgets);
+  }
+
+  /**
+   * Returns the tooltip shown when hovering the given slot while it is empty.
+   */
+  @Nullable
+  protected Tooltip getEmptySlotTooltip(Slot slot) {
+    return null;
   }
 
   public abstract Identifier getWidgetsTexture();
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
     int x = (this.width - this.getImageWidth()) / 2;
     int y = (this.height - this.getImageHeight()) / 2;
 
-    graphics.blit(RenderPipelines.GUI_TEXTURED, getWidgetsTexture(), x, y, 0, 0, this.getImageWidth(),
+    graphics.blit(GuiPipeline.TEXTURED, getWidgetsTexture(), x, y, 0, 0, this.getImageWidth(),
         this.getImageHeight(), 256, 256);
 
-    int relativeMouseX = mouseX - this.leftPos;
-    int relativeMouseY = mouseY - this.topPos;
+    int relativeMouseX = graphics.mouseX() - this.leftPos;
+    int relativeMouseY = graphics.mouseY() - this.topPos;
 
     for (var renderer : this.widgetRenderers) {
       if (!renderer.widget.hidden) {
         renderer.render(getWidgetsTexture(), graphics, x, y, relativeMouseX, relativeMouseY);
       }
     }
-  }
-
-  /**
-   * Returns if the passed mouse position is over the specified slot.
-   */
-  private boolean isMouseOverSlot(Slot slot, int mouseX, int mouseY) {
-    mouseX -= this.leftPos;
-    mouseY -= this.topPos;
-    return mouseX >= slot.x - 1 && mouseX < slot.x + 16 + 1 && mouseY >= slot.y - 1
-        && mouseY < slot.y + 16 + 1;
   }
 
   @Override
@@ -132,9 +127,9 @@ public abstract class RailcraftMenuScreen<T extends RailcraftMenu>
 
   @Override
   public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY) {
-    Slot slot = this.getHoveredSlot();
-    if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && slot instanceof RailcraftSlot railcraftSlot
-        && railcraftSlot.isPhantom())
+    var slotWidget = this.getHoveredSlot();
+    if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && slotWidget != null
+        && slotWidget.slot() instanceof RailcraftSlot railcraftSlot && railcraftSlot.isPhantom())
       return true;
     return super.mouseDragged(event, deltaX, deltaY);
   }

@@ -8,7 +8,6 @@ import mods.railcraft.world.level.block.entity.track.LauncherTrackBlockEntity;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public class LauncherTrackScreen extends IngameWindowScreen {
@@ -44,9 +43,8 @@ public class LauncherTrackScreen extends IngameWindowScreen {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
-    super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    super.extractRenderState(graphics);
     minus10Button.active =
         this.track.getLaunchForce() >= LauncherTrackBlockEntity.MIN_LAUNCH_FORCE + 10;
     minus1Button.active =
@@ -58,15 +56,14 @@ public class LauncherTrackScreen extends IngameWindowScreen {
   }
 
   @Override
-  protected void renderContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
+  protected void renderContent(GuiGraphicsExtractor graphics) {
     var componentForce = Component.translatable(Translations.Screen.LAUNCHER_TRACK_LAUNCH_FORCE,
         this.track.getLaunchForce());
     GuiUtil.drawCenteredString(graphics, this.font, componentForce, this.windowWidth, 25);
   }
 
   private void incrementForce(int incrementAmount) {
-    var force = (byte) Mth.clamp(this.track.getLaunchForce() + incrementAmount,
+    var force = (byte) Math.clamp(this.track.getLaunchForce() + incrementAmount,
         LauncherTrackBlockEntity.MIN_LAUNCH_FORCE,
         RailcraftConfig.SERVER.maxLauncherTrackForce.get());
     if (this.track.getLaunchForce() != force) {

@@ -84,7 +84,7 @@ public enum SpeedController implements TrackType.EventHandler {
     @Override
     public double getMaxSpeed(Level level, @Nullable AbstractMinecart cart,
         BlockPos pos) {
-      var shape = TrackUtil.getTrackDirection(level, pos, cart);
+      var shape = TrackUtil.getRailShape(level, pos, cart);
       // 0.4f vanilla, this gets 10% more so 1.1*(ourspeed)
       return RailShapeUtil.isTurn(shape) || shape.isSlope() ? 0.4F : 0.44F;
     }

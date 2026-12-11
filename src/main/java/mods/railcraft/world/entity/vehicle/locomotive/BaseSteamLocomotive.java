@@ -22,7 +22,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -32,6 +31,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -53,7 +53,7 @@ public abstract class BaseSteamLocomotive extends Locomotive implements FluidTra
   protected final StandardTank waterTank =
       StandardTank.ofBuckets(6)
           .fillProcessor((originalState) -> this.boiler.checkFill(originalState, this::explode))
-          .filter(FluidTags.WATER);
+          .filter(Tags.Fluids.WATER);
 
   protected final StandardTank steamTank =
       StandardTank.ofBuckets(16)
@@ -255,12 +255,12 @@ public abstract class BaseSteamLocomotive extends Locomotive implements FluidTra
 
   @Override
   public boolean canPassFluidRequests(FluidStack fluid) {
-    return fluid.is(FluidTags.WATER);
+    return fluid.is(Tags.Fluids.WATER);
   }
 
   @Override
   public boolean canAcceptPushedFluid(RollingStock requester, FluidStack fluid) {
-    return fluid.is(FluidTags.WATER);
+    return fluid.is(Tags.Fluids.WATER);
   }
 
   @Override

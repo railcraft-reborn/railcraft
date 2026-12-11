@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Position;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -58,7 +59,7 @@ public class SignalAuraRenderUtil {
       renderAuraLine(lineRenderer, pose, tokenSignal.ringId().hashCode(), blockPos,
           tokenSignal.ringCentroidPos());
     } else if (GogglesItem.isGoggleAuraActive(GogglesItem.Aura.SIGNALLING)) {
-      renderAuraLine(lineRenderer, pose, DyeColor.BLUE.getFireworkColor(), blockPos,
+      renderAuraLine(lineRenderer, pose, FireworkExplosion.defaultFireworkTint(DyeColor.BLUE), blockPos,
           tokenSignal.ringCentroidPos());
     }
   }
@@ -102,7 +103,7 @@ public class SignalAuraRenderUtil {
     int getColor(BlockPos source, BlockPos target);
 
     static ColorSupplier of(DyeColor color) {
-      return of(color.getFireworkColor());
+      return of(FireworkExplosion.defaultFireworkTint(color));
     }
 
     static ColorSupplier of(int color) {

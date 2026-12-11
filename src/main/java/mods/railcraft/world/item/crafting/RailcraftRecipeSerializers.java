@@ -1,7 +1,7 @@
 package mods.railcraft.world.item.crafting;
 
 import mods.railcraft.api.core.RailcraftConstants;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class RailcraftRecipeSerializers {
 
   private static final DeferredRegister<RecipeSerializer<?>> deferredRegister =
-      DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, RailcraftConstants.ID);
+      DeferredRegister.create(Registries.RECIPE_SERIALIZER, RailcraftConstants.ID);
 
   public static void register(IEventBus modEventBus) {
     deferredRegister.register("rolling", () -> RollingRecipe.SERIALIZER);

@@ -155,7 +155,7 @@
   "entity.railcraft.electric_locomotive": "Locomotiva Elétrica",
   "entity.railcraft.steam_locomotive": "Locomotiva a vapor",
   "error.routing.railcraft.blank": "Tabela em branco",
-  "fluid_type.railcraft.steam": "Vapor",
+  "fluid.railcraft.steam": "Vapor",
   "neoforge.screen.mods.info.description.railcraft": "Redefina os teus carris",
   "fml.menu.mods.info.displayname.railcraft": "Railcraft Reborn",
   "item.railcraft.advanced_rail": "Viga avançada",

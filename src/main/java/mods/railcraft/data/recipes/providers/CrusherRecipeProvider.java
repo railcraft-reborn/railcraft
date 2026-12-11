@@ -240,15 +240,15 @@ public class CrusherRecipeProvider extends RecipeProvider {
           .addResult(RailcraftItems.DECORATIVE_COBBLESTONE.pick(type).get(), 1, 0.5)
           .save(output);
     }
-    CrusherRecipeBuilder.crush(Ingredient.of(RailcraftItems.ZINC_SILVER_BATTERY_EMPTY,
-            RailcraftItems.ZINC_CARBON_BATTERY_EMPTY))
+    CrusherRecipeBuilder.crush(Ingredient.of(RailcraftItems.ZINC_SILVER_BATTERY_EMPTY.get(),
+            RailcraftItems.ZINC_CARBON_BATTERY_EMPTY.get()))
         .addResult(RailcraftItems.CHARGE_TERMINAL, 2, 1)
         .addResult(RailcraftItems.CHARGE_SPOOL_MEDIUM, 1, 1)
         .addResult(RailcraftItems.SLAG, 4, 1)
         .addResult(RailcraftItems.SLAG, 2, 0.5)
         .save(output);
-    CrusherRecipeBuilder.crush(Ingredient.of(RailcraftItems.PERSONAL_WORLD_SPIKE,
-        RailcraftItems.WORLD_SPIKE))
+    CrusherRecipeBuilder.crush(Ingredient.of(RailcraftItems.PERSONAL_WORLD_SPIKE.get(),
+        RailcraftItems.WORLD_SPIKE.get()))
         .addResult(RailcraftItems.CRUSHED_OBSIDIAN.get(), 1, 1)
         .addResult(RailcraftItems.CRUSHED_OBSIDIAN.get(), 1, 0.5)
         .addResult(Items.OBSIDIAN, 1, 0.25)

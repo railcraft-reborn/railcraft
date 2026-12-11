@@ -33,25 +33,25 @@ public class RailcraftState {
     this.canMakeSlopes = this.block.canMakeSlopes(this.state, level, pos);
     this.fixedShape =
         this.block instanceof JunctionTrackBlock || this.block instanceof SwitchTrackBlock;
-    this.getRailDirection();
+    this.getRailShape();
   }
 
-  private void getRailDirection() {
+  private void getRailShape() {
     if (this.block instanceof JunctionTrackBlock) {
       this.updateConnections(RailShape.NORTH_SOUTH);
       this.updateConnections(RailShape.EAST_WEST);
     } else if (this.block instanceof TurnoutTrackBlock turnoutTrackBlock) {
       this.updateConnections(turnoutTrackBlock
-          .getRailDirection(state.setValue(SwitchTrackBlock.SWITCHED, true), level, pos, null));
+          .getRailShape(state.setValue(SwitchTrackBlock.SWITCHED, true), level, pos, null));
       this.updateConnections(turnoutTrackBlock
-          .getRailDirection(state.setValue(SwitchTrackBlock.SWITCHED, false), level, pos, null));
+          .getRailShape(state.setValue(SwitchTrackBlock.SWITCHED, false), level, pos, null));
     } else if (this.block instanceof WyeTrackBlock wyeTrackBlock) {
       this.updateConnections(wyeTrackBlock
-          .getRailDirection(state.setValue(SwitchTrackBlock.SWITCHED, true), level, pos, null));
+          .getRailShape(state.setValue(SwitchTrackBlock.SWITCHED, true), level, pos, null));
       this.updateConnections(wyeTrackBlock
-          .getRailDirection(state.setValue(SwitchTrackBlock.SWITCHED, false), level, pos, null));
+          .getRailShape(state.setValue(SwitchTrackBlock.SWITCHED, false), level, pos, null));
     } else {
-      this.updateConnections(this.block.getRailDirection(this.state, this.level, this.pos, null));
+      this.updateConnections(this.block.getRailShape(this.state, this.level, this.pos, null));
     }
   }
 
@@ -342,7 +342,7 @@ public class RailcraftState {
     this.state = this.state.setValue(this.block.getShapeProperty(), railshape);
     // Every route of a switch must be connected, not only the straight one
     this.connections.clear();
-    this.getRailDirection();
+    this.getRailShape();
     if (alwaysPlace || this.level.getBlockState(this.pos) != this.state) {
       this.level.setBlock(this.pos, this.state, 3);
 

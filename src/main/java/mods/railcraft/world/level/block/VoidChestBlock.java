@@ -83,7 +83,7 @@ public class VoidChestBlock extends BaseEntityBlock {
   @Override
   protected FluidState getFluidState(BlockState state) {
     return state.getValue(ChestBlock.WATERLOGGED)
-        ? Fluids.WATER.getSource(false)
+        ? Fluids.WATER.getSource()
         : super.getFluidState(state);
   }
 
@@ -98,7 +98,7 @@ public class VoidChestBlock extends BaseEntityBlock {
       Player player, BlockHitResult hitResult) {
     if (player instanceof ServerPlayer serverPlayer) {
       level.getBlockEntity(pos, RailcraftBlockEntityTypes.VOID_CHEST.get())
-          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity, pos));
+          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity));
       PiglinAi.angerNearbyPiglins(serverPlayer.level(), player, true);
       return InteractionResult.CONSUME;
     }

@@ -6,6 +6,7 @@ import mods.railcraft.world.inventory.slot.OutputSlot;
 import mods.railcraft.world.inventory.slot.RailcraftSlot;
 import mods.railcraft.world.level.block.entity.CrusherBlockEntity;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class CrusherMenu extends CrafterMenu {
 
@@ -26,12 +27,13 @@ public class CrusherMenu extends CrafterMenu {
 
     for (int i = 0; i < 3; i++) {
       for (int k = 0; k < 3; k++) {
-        addSlot(new RailcraftSlot(logic, i * 3 + k, 17 + k * 18, 21 + i * 18));
+        addSlot(new RailcraftSlot(logic, i * 3 + k, 17 + k * 18, 21 + i * 18, Slot.Section.INPUT));
       }
     }
     for (int i = 0; i < 3; i++) {
       for (int k = 0; k < 3; k++) {
-        addSlot(new OutputSlot(logic, 9 + i * 3 + k, 107 + k * 18, 21 + i * 18));
+        addSlot(new OutputSlot(logic, 9 + i * 3 + k, 107 + k * 18, 21 + i * 18,
+            Slot.Section.RESULT));
       }
     }
     this.addInventorySlots(inventory, 171);

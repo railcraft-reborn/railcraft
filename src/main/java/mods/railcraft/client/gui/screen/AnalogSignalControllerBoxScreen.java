@@ -96,8 +96,7 @@ public class AnalogSignalControllerBoxScreen extends IngameWindowScreen {
   }
 
   @Override
-  protected void renderContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
+  protected void renderContent(GuiGraphicsExtractor graphics) {
     for (var aspect : SignalAspect.values()) {
       graphics.text(this.font, aspect.getDisplayName(), 10,
           getYPosFromIndex(aspect.ordinal()) + 1, TEXT_COLOR, false);

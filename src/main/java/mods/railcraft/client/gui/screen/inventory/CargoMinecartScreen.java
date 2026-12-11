@@ -24,8 +24,8 @@ public class CargoMinecartScreen extends RailcraftMenuScreen<CargoMinecartMenu> 
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-    super.extractLabels(graphics, xm, ym);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    super.extractLabels(graphics);
     graphics.text(this.font, Component.translatable(Translations.Screen.FILTER),
         this.titleLabelX, 22, IngameWindowScreen.TEXT_COLOR, false);
   }

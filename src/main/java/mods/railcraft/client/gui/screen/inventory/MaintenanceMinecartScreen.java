@@ -79,8 +79,8 @@ public abstract class MaintenanceMinecartScreen<T extends RailcraftMenu> extends
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-    super.extractLabels(graphics, xm, ym);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    super.extractLabels(graphics);
     graphics.text(this.font, PATTERN, 38, 30, IngameWindowScreen.TEXT_COLOR, false);
     graphics.text(this.font, STOCK, 125, 25, IngameWindowScreen.TEXT_COLOR, false);
   }

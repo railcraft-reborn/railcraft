@@ -20,7 +20,7 @@ public record TuningAuraParticleOptions(Vec3 destination, int color) implements 
 
   public static final StreamCodec<FriendlyByteBuf, TuningAuraParticleOptions> STREAM_CODEC =
       StreamCodec.composite(
-          ByteBufCodecs.fromCodec(Vec3.CODEC), TuningAuraParticleOptions::destination,
+          Vec3.STREAM_CODEC, TuningAuraParticleOptions::destination,
           ByteBufCodecs.INT, TuningAuraParticleOptions::color,
           TuningAuraParticleOptions::new);
 

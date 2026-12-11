@@ -3,7 +3,7 @@ package mods.railcraft.client.gui.screen.inventory;
 import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.world.inventory.BlastFurnaceMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -18,22 +18,21 @@ public class BlastFurnaceScreen extends RailcraftMenuScreen<BlastFurnaceMenu> {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
     int x = (this.width - this.imageWidth) / 2;
     int y = (this.height - this.imageHeight) / 2;
 
     var logic = this.menu.getBlastFurnace().getBlastFurnaceModule();
     if (logic.isBurning()) {
       int burnProgressScale = logic.getBurnProgressScaled(12);
-      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_TEXTURE, x + 56,
+      graphics.blit(GuiPipeline.TEXTURED, WIDGETS_TEXTURE, x + 56,
           y + 36 + 12 - burnProgressScale, 176, 12 - burnProgressScale,
           14, burnProgressScale + 2, 256, 256);
     }
 
     int progressScale = (int) (logic.getProgressPercent() * 24);
-    graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_TEXTURE, x + 79, y + 34, 176, 14,
+    graphics.blit(GuiPipeline.TEXTURED, WIDGETS_TEXTURE, x + 79, y + 34, 176, 14,
         progressScale + 1, 16, 256, 256);
   }
 

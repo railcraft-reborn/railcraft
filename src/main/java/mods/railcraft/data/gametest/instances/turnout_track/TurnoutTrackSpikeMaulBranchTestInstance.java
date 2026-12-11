@@ -72,9 +72,9 @@ public class TurnoutTrackSpikeMaulBranchTestInstance extends GameTestInstance {
                   "Expected a turnout: " + context);
               var block = (TurnoutTrackBlock) state.getBlock();
               var pos = helper.absolutePos(center);
-              var straight = block.getRailDirection(
+              var straight = block.getRailShape(
                   state.setValue(SwitchTrackBlock.SWITCHED, false), helper.getLevel(), pos, null);
-              var diverging = block.getRailDirection(
+              var diverging = block.getRailShape(
                   state.setValue(SwitchTrackBlock.SWITCHED, true), helper.getLevel(), pos, null);
               helper.assertTrue(straight == JunctionPlacementHelper.straightShape(mainLine),
                   "Straight route must follow the main line, " + context);

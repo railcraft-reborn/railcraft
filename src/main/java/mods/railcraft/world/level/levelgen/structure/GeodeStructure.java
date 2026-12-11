@@ -19,7 +19,7 @@ public class GeodeStructure extends Structure {
     int z = context.chunkPos().getBlockZ(9);
 
     int seaLevel = context.chunkGenerator().getSeaLevel();
-    var biomesHolder = context.biomeResolver().getBiomesWithin(x, seaLevel, z, 29);
+    var biomesHolder = context.noiseBiomeResolver().getBiomesWithin(x, seaLevel, z, 29);
     for (var holder : biomesHolder) {
       if (!holder.is(BiomeTags.IS_DEEP_OCEAN)) {
         return Optional.empty();
@@ -39,7 +39,7 @@ public class GeodeStructure extends Structure {
 
     int x = chunkPos.getBlockX(random.nextInt(16));
     int z = chunkPos.getBlockZ(random.nextInt(16));
-    int y = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR, heightAccessor, state);
+    int y = generator.getFirstFreeHeight(x, z, Heightmap.Types.OCEAN_FLOOR, heightAccessor, state);
     builder.addPiece(new GeodeStructurePiece(x, y - 6, z));
   }
 

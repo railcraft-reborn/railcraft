@@ -9,8 +9,8 @@ public class SlotLinked extends RailcraftSlot {
   private final Slot masterSlot;
   private boolean allowNull;
 
-  public SlotLinked(Container container, int slot, int x, int y, Slot masterSlot) {
-    super(container, slot, x, y);
+  public SlotLinked(Container container, int slot, int x, int y, Section section, Slot masterSlot) {
+    super(container, slot, x, y, section);
     this.masterSlot = masterSlot;
     this.allowNull = false;
     this.setStackLimit(64);

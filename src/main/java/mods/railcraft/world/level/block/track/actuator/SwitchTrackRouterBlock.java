@@ -26,7 +26,7 @@ public class SwitchTrackRouterBlock extends SwitchTrackActuatorBlock implements 
       Player player, BlockHitResult rayTraceResult) {
     if (player instanceof ServerPlayer serverPlayer) {
       level.getBlockEntity(pos, RailcraftBlockEntityTypes.SWITCH_TRACK_ROUTER.get())
-          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity, pos));
+          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity));
     }
     return InteractionResult.SUCCESS;
   }

@@ -104,7 +104,7 @@ public abstract class OldMinecartBehaviorMixin extends MinecartBehavior {
     }
 
     Vec3 vec31 = this.getDeltaMovement();
-    RailShape railshape = ((BaseRailBlock)blockstate.getBlock()).getRailDirection(blockstate, this.level(), blockpos, this.minecart);
+    RailShape railshape = ((BaseRailBlock)blockstate.getBlock()).getRailShape(blockstate, this.level(), blockpos, this.minecart);
     switch (railshape) {
       case ASCENDING_EAST:
         this.setDeltaMovement(vec31.add(-d3, 0.0F, 0.0F));
@@ -190,7 +190,7 @@ public abstract class OldMinecartBehaviorMixin extends MinecartBehavior {
     double d24 = this.railcraft$getCustomMaxSpeed(serverLevel); //RAILCRAFT PATCH
     vec31 = this.getDeltaMovement();
     this.minecart.move(
-        MoverType.SELF, new Vec3(Mth.clamp(d23 * vec31.x, -d24, d24), 0.0F, Mth.clamp(d23 * vec31.z, -d24, d24)));
+        MoverType.SELF, new Vec3(Math.clamp(d23 * vec31.x, -d24, d24), 0.0F, Math.clamp(d23 * vec31.z, -d24, d24)));
     if (vec3i.getY() != 0 && Mth.floor(this.minecart.getX()) - blockpos.getX() == vec3i.getX() && Mth.floor(this.minecart.getZ()) - blockpos.getZ() == vec3i.getZ()) {
       this.setPos(this.minecart.getX(), this.minecart.getY() + (double)vec3i.getY(), this.minecart.getZ());
     } else if (vec3i1.getY() != 0 && Mth.floor(this.minecart.getX()) - blockpos.getX() == vec3i1.getX() && Mth.floor(this.minecart.getZ()) - blockpos.getZ() == vec3i1.getZ()) {

@@ -160,7 +160,7 @@ public class RitualBlockEntity extends RailcraftBlockEntity {
         return;
 
       var state = this.level.getBlockState(index);
-      if (state.is(Blocks.OBSIDIAN) || FluidTools.getFluid(state).isSame(Fluids.LAVA)) {
+      if (state.is(Blocks.OBSIDIAN) || FluidTools.getFluid(state) == Fluids.LAVA) {
         lavaFound.add(index);
         if (FluidTools.isFullFluidBlock(state, this.level, index))
           queue.addLast(index);

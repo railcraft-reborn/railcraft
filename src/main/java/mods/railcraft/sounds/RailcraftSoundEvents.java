@@ -1,7 +1,7 @@
 package mods.railcraft.sounds;
 
 import mods.railcraft.api.core.RailcraftConstants;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -10,7 +10,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class RailcraftSoundEvents {
 
   private static final DeferredRegister<SoundEvent> deferredRegister =
-      DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, RailcraftConstants.ID);
+      DeferredRegister.create(Registries.SOUND_EVENT, RailcraftConstants.ID);
 
   public static final DeferredHolder<SoundEvent, SoundEvent> STEAM_WHISTLE =
       register("locomotive.steam.whistle");

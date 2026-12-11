@@ -27,8 +27,8 @@ public class SteamEngineScreen extends RailcraftMenuScreen<SteamEngineMenu> {
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-    super.extractLabels(graphics, mouseX, mouseY);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    super.extractLabels(graphics);
     graphics.text(this.font, Component.translatable(Translations.Screen.STEAM_ENGINE_OUTPUT,
         Math.round(this.menu.getSteamEngine().getCurrentOutput())), 110, 40, 0x404040, false);
   }

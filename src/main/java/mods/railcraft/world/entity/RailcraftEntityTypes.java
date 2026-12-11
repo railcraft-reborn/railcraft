@@ -15,7 +15,6 @@ import mods.railcraft.world.entity.vehicle.WorldSpikeMinecart;
 import mods.railcraft.world.entity.vehicle.locomotive.CreativeLocomotive;
 import mods.railcraft.world.entity.vehicle.locomotive.ElectricLocomotive;
 import mods.railcraft.world.entity.vehicle.locomotive.SteamLocomotive;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
@@ -28,7 +27,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class RailcraftEntityTypes {
 
   private static final DeferredRegister<EntityType<?>> deferredRegister =
-      DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, RailcraftConstants.ID);
+      DeferredRegister.create(Registries.ENTITY_TYPE, RailcraftConstants.ID);
 
   public static void register(IEventBus modEventBus) {
     deferredRegister.register(modEventBus);
@@ -166,8 +165,8 @@ public class RailcraftEntityTypes {
           () -> create("firestone",
               EntityType.Builder
                   .<FirestoneItemEntity>of(FirestoneItemEntity::new, MobCategory.MISC)
-                  .setTrackingRange(64)
-                  .setUpdateInterval(20)));
+                  .clientTrackingRange(64)
+                  .updateInterval(20)));
 
   private static <T extends Entity> EntityType<T> create(String registryName,
       EntityType.Builder<T> builder) {

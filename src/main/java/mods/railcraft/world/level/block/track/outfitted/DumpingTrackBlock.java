@@ -58,7 +58,7 @@ public class DumpingTrackBlock extends PoweredOutfittedTrackBlock implements Ent
       Player player, InteractionHand hand, ItemStack itemStack) {
     if (player instanceof ServerPlayer serverPlayer) {
       level.getBlockEntity(blockPos, RailcraftBlockEntityTypes.DUMPING_TRACK.get())
-          .ifPresent(dumpingTrack -> serverPlayer.openMenu(dumpingTrack, blockPos));
+          .ifPresent(dumpingTrack -> serverPlayer.openMenu(dumpingTrack));
     }
     return true;
   }

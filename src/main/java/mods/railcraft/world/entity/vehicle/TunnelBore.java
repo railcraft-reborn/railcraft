@@ -36,7 +36,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -63,6 +62,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 
@@ -323,7 +323,7 @@ public class TunnelBore extends RailcraftMinecart implements Linkable {
             }
             placeRail = false;
           } else if (BaseRailBlock.isRail(existingState)) {
-            if (dir != TrackUtil.getTrackDirection(this.level(), targetPos, this)) {
+            if (dir != TrackUtil.getRailShape(this.level(), targetPos, this)) {
               TrackUtil.setRailShape(this.level(), targetPos, dir);
               setDelay(STANDARD_DELAY);
             }
@@ -373,7 +373,8 @@ public class TunnelBore extends RailcraftMinecart implements Linkable {
                 .build())
             .list(this.level());
         entities
-            .forEach(e -> e.hurt(RailcraftDamageSources.bore(this.level().registryAccess()), 2));
+            .forEach(e -> e.hurtServer(serverLevel,
+                RailcraftDamageSources.bore(serverLevel.registryAccess()), 2));
 
         var head = getItem(0);
         if (!head.isEmpty()) {
@@ -635,7 +636,7 @@ public class TunnelBore extends RailcraftMinecart implements Linkable {
 
     for (var blockPos : BlockPos.betweenClosed(xStart, y, zStart, xEnd, y + 3, zEnd)) {
       var fluid = this.level().getFluidState(blockPos);
-      if (fluid.is(FluidTags.LAVA)) {
+      if (fluid.is(Tags.Fluids.LAVA)) {
         return true;
       }
     }
@@ -693,7 +694,7 @@ public class TunnelBore extends RailcraftMinecart implements Linkable {
     }
 
     if (BaseRailBlock.isRail(targetState)) {
-      var targetShape = TrackUtil.getTrackDirection(serverLevel, targetPos, targetState, this);
+      var targetShape = TrackUtil.getRailShape(serverLevel, targetPos, targetState, this);
       if (preferredShape == targetShape) {
         return true;
       }
@@ -794,7 +795,7 @@ public class TunnelBore extends RailcraftMinecart implements Linkable {
     }
 
     if (BaseRailBlock.isRail(blockState)) {
-      var trackMeta = TrackUtil.getTrackDirection(this.level(), pos, blockState, this);
+      var trackMeta = TrackUtil.getRailShape(this.level(), pos, blockState, this);
       if (dir == trackMeta) {
         return 0;
       }
@@ -1041,9 +1042,8 @@ public class TunnelBore extends RailcraftMinecart implements Linkable {
         .allMatch(m -> m.filter().test(stack));
   }
 
-  public void attackEntityFromPart(TunnelBorePart part, DamageSource damageSource,
-      float damage) {
-    this.hurt(damageSource, damage);
+  public void attackEntityFromPart(ServerLevel level, DamageSource damageSource, float damage) {
+    this.hurtServer(level, damageSource, damage);
   }
 
   @Override

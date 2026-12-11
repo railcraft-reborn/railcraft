@@ -31,7 +31,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
@@ -40,7 +40,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 public class SteamBoilerBlockEntity
     extends MultiblockBlockEntity<SteamBoilerBlockEntity, SteamBoilerBlockEntity.Metadata> {
 
-  public static final int TRANSFER_RATE = FluidType.BUCKET_VOLUME;
+  public static final int TRANSFER_RATE = FluidInstance.BUCKET_VOLUME;
   public static final int TICKS_LOW = 16;
   public static final int TICKS_HIGH = 8;
   public static final int STEAM_LOW = 16;

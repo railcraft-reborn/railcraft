@@ -7,6 +7,7 @@ import mods.railcraft.world.inventory.slot.ItemFilterSlot;
 import mods.railcraft.world.inventory.slot.OutputSlot;
 import mods.railcraft.world.level.block.entity.manipulator.FluidManipulatorBlockEntity;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class FluidManipulatorMenu extends ManipulatorMenu<FluidManipulatorBlockEntity> {
 
@@ -25,9 +26,11 @@ public class FluidManipulatorMenu extends ManipulatorMenu<FluidManipulatorBlockE
 
   @Override
   protected void addSlots(FluidManipulatorBlockEntity manipulator) {
-    this.addSlot(new FluidFilterSlot(manipulator.getFluidFilter(), 0, 116, 26));
-    this.addSlot(new ItemFilterSlot(StackFilter.FLUID_CONTAINER, manipulator, 0, 152, 26));
-    this.addSlot(new OutputSlot(manipulator, 1, 152, 62));
-    this.addSlot(new OutputSlot(manipulator, 2, 116, 62));
+    this.addSlot(new FluidFilterSlot(manipulator.getFluidFilter(), 0, 116, 26,
+        Slot.Section.CONTAINER));
+    this.addSlot(new ItemFilterSlot(StackFilter.FLUID_CONTAINER, manipulator, 0, 152, 26,
+        Slot.Section.INPUT));
+    this.addSlot(new OutputSlot(manipulator, 1, 152, 62, Slot.Section.RESULT));
+    this.addSlot(new OutputSlot(manipulator, 2, 116, 62, Slot.Section.RESULT));
   }
 }

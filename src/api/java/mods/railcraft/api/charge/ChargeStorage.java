@@ -7,7 +7,6 @@
 package mods.railcraft.api.charge;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 
 /**
@@ -80,7 +79,7 @@ public interface ChargeStorage extends EnergyHandler {
   int getMaxDraw();
 
   default int getPotentialDraw() {
-    return Mth.clamp(this.getMaxDraw(), 0, this.getAmountAsInt());
+    return Math.clamp(this.getMaxDraw(), 0, this.getAmountAsInt());
   }
 
   default int getAvailableCharge() {

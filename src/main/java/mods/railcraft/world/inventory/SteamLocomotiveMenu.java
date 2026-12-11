@@ -7,6 +7,7 @@ import mods.railcraft.world.inventory.slot.LimitedWaterSlot;
 import mods.railcraft.world.inventory.slot.OutputSlot;
 import mods.railcraft.world.inventory.slot.RailcraftSlot;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class SteamLocomotiveMenu extends LocomotiveMenu<SteamLocomotive> {
 
@@ -32,12 +33,12 @@ public class SteamLocomotiveMenu extends LocomotiveMenu<SteamLocomotive> {
 
   @Override
   protected void addSlots(SteamLocomotive locomotive) {
-    this.addSlot(new LimitedWaterSlot(locomotive, 0, 152, 20));
-    this.addSlot(new OutputSlot(locomotive, 1, 152, 56));
-    this.addSlot(new OutputSlot(locomotive, 2, 116, 56));
-    this.addSlot(new RailcraftSlot(locomotive, 3, 116, 20)); // Burn
-    this.addSlot(new RailcraftSlot(locomotive, 4, 80, 20)); // Fuel
-    this.addSlot(new RailcraftSlot(locomotive, 5, 80, 38)); // Fuel
-    this.addSlot(new RailcraftSlot(locomotive, 6, 80, 56)); // Fuel
+    this.addSlot(new LimitedWaterSlot(locomotive, 0, 152, 20, Slot.Section.INPUT));
+    this.addSlot(new OutputSlot(locomotive, 1, 152, 56, Slot.Section.RESULT));
+    this.addSlot(new OutputSlot(locomotive, 2, 116, 56, Slot.Section.RESULT));
+    this.addSlot(new RailcraftSlot(locomotive, 3, 116, 20, Slot.Section.FUEL)); // Burn
+    this.addSlot(new RailcraftSlot(locomotive, 4, 80, 20, Slot.Section.FUEL)); // Fuel
+    this.addSlot(new RailcraftSlot(locomotive, 5, 80, 38, Slot.Section.FUEL)); // Fuel
+    this.addSlot(new RailcraftSlot(locomotive, 6, 80, 56, Slot.Section.FUEL)); // Fuel
   }
 }

@@ -13,7 +13,6 @@ import mods.railcraft.world.level.material.steam.SolidFuelProvider;
 import mods.railcraft.world.level.material.steam.SteamBoiler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
@@ -49,7 +49,7 @@ public class HobbyistSteamEngineBlockEntity extends SteamEngineBlockEntity {
     public boolean canPlaceItem(int slot, ItemStack itemStack) {
       return switch (slot) {
         case SLOT_FUEL -> isFuel(itemStack);
-        case SLOT_LIQUID_INPUT -> FluidUtil.getFirstStackContained(itemStack).is(FluidTags.WATER);
+        case SLOT_LIQUID_INPUT -> FluidUtil.getFirstStackContained(itemStack).is(Tags.Fluids.WATER);
         default -> false;
       };
     }

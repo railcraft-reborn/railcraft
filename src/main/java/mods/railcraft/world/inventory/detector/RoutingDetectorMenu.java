@@ -21,7 +21,7 @@ public class RoutingDetectorMenu extends RailcraftMenu {
     super(RailcraftMenuTypes.ROUTING_DETECTOR.get(), id, inventory.player,
         blockEntity::isStillValid);
     this.blockEntity = blockEntity;
-    var routingTableBookSlot = new Slot(blockEntity, 0, 35, 24) {
+    var routingTableBookSlot = new Slot(blockEntity, 0, 35, 24, Slot.Section.CONTAINER) {
       @Override
       public boolean mayPlace(ItemStack stack) {
         return RoutingTableBookItem.FILTER.test(stack) && stack.getCount() == 1;

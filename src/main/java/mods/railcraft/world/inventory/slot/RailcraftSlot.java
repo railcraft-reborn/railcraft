@@ -1,9 +1,6 @@
 package mods.railcraft.world.inventory.slot;
 
-import java.util.List;
 import java.util.function.BooleanSupplier;
-import org.jspecify.annotations.Nullable;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -11,16 +8,14 @@ import net.minecraft.world.item.ItemStack;
 
 public class RailcraftSlot extends Slot {
 
-  @Nullable
-  protected List<ClientTooltipComponent> tooltip;
   private boolean phantom;
   protected boolean canAdjustPhantom = true;
   protected boolean canShift = true;
   protected int stackLimit = -1;
   public BooleanSupplier enabled = () -> true;
 
-  public RailcraftSlot(Container container, int index, int x, int y) {
-    super(container, index, x, y);
+  public RailcraftSlot(Container container, int index, int x, int y, Section section) {
+    super(container, index, x, y, section);
   }
 
   @Override
@@ -31,21 +26,6 @@ public class RailcraftSlot extends Slot {
   public RailcraftSlot setEnableCheck(BooleanSupplier enabled) {
     this.enabled = enabled;
     return this;
-  }
-
-  /**
-   * @return the toolTips
-   */
-  @Nullable
-  public List<ClientTooltipComponent> getTooltip() {
-    return tooltip;
-  }
-
-  /**
-   * @param tooltip the tooltips to set
-   */
-  public void setTooltip(@Nullable List<ClientTooltipComponent> tooltip) {
-    this.tooltip = tooltip;
   }
 
   public RailcraftSlot setPhantom() {

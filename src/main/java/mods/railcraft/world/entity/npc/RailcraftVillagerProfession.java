@@ -5,7 +5,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.world.entity.ai.village.poi.RailcraftPoiTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
@@ -18,7 +18,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class RailcraftVillagerProfession {
 
   private static final DeferredRegister<VillagerProfession> deferredRegister =
-      DeferredRegister.create(BuiltInRegistries.VILLAGER_PROFESSION, RailcraftConstants.ID);
+      DeferredRegister.create(Registries.VILLAGER_PROFESSION, RailcraftConstants.ID);
 
   public static final DeferredHolder<VillagerProfession, VillagerProfession> TRACKMAN =
       deferredRegister.register("trackman", () -> new VillagerProfession(

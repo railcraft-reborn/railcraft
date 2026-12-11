@@ -58,9 +58,8 @@ public class MessengerTrackScreen extends IngameWindowScreen {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY,
-      float partialTicks) {
-    super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+  public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+    super.extractRenderState(guiGraphics);
     int centredX = (this.width - this.windowWidth) / 2;
     int centredY = (this.height - this.windowHeight) / 2;
     this.drawLabel(guiGraphics, centredX, centredY, 0, Translations.Screen.MESSENGER_TRACK_TITLE);

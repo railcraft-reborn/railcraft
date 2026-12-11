@@ -13,8 +13,10 @@ import mods.railcraft.util.fluids.AdvancedFluidHandler;
 import mods.railcraft.world.inventory.detector.TankDetectorMenu;
 import mods.railcraft.world.level.block.entity.RailcraftBlockEntityTypes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -26,6 +28,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 
@@ -121,13 +124,13 @@ public class TankDetectorBlockEntity extends FilterDetectorBlockEntity {
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf data) {
     super.writeToBuf(data);
-    data.writeEnum(this.mode);
+    Mode.STREAM_CODEC.encode(data, this.mode);
   }
 
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf data) {
     super.readFromBuf(data);
-    this.mode = data.readEnum(Mode.class);
+    this.mode = Mode.STREAM_CODEC.decode(data);
   }
 
   @Nullable
@@ -161,6 +164,8 @@ public class TankDetectorBlockEntity extends FilterDetectorBlockEntity {
 
     private static final StringRepresentable.EnumCodec<Mode> CODEC =
         StringRepresentable.fromEnum(Mode::values);
+    public static final StreamCodec<FriendlyByteBuf, Mode> STREAM_CODEC =
+        NeoForgeStreamCodecs.enumCodec(Mode.class);
 
     private final String name;
     private final String label;

@@ -12,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -142,6 +141,6 @@ public class EmbarkingTrackBlock extends PoweredOutfittedTrackBlock {
   }
 
   public static BlockState setRadius(BlockState blockState, int radius) {
-    return blockState.setValue(RADIUS, Mth.clamp(radius, MIN_RADIUS, MAX_RADIUS));
+    return blockState.setValue(RADIUS, Math.clamp(radius, MIN_RADIUS, MAX_RADIUS));
   }
 }

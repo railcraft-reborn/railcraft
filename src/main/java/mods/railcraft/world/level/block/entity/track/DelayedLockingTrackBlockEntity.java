@@ -8,7 +8,6 @@ import mods.railcraft.world.level.block.track.outfitted.PoweredOutfittedTrackBlo
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -80,7 +79,7 @@ public class DelayedLockingTrackBlockEntity extends LockingTrackBlockEntity {
   }
 
   public void setDelay(int delay) {
-    this.delay = Mth.clamp(delay, MIN_DELAY, MAX_DELAY);
+    this.delay = Math.clamp(delay, MIN_DELAY, MAX_DELAY);
   }
 
   @Override

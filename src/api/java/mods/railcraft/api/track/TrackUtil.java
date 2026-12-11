@@ -79,11 +79,13 @@ public final class TrackUtil {
       var blockState = setShape(railBlock, railShape);
       boolean success = level.setBlockAndUpdate(pos, blockState);
       if (success) {
-        var soundType = railBlock.getSoundType(blockState, level, pos, null);
-        level.playSound(null, pos,
-            soundType.getPlaceSound(),
-            SoundSource.BLOCKS, (soundType.getVolume() + 1) / 2,
-            soundType.getPitch() * 0.8F);
+        var soundType = blockState.getSounds(level, pos, null);
+        soundType.placeSound().ifPresent(sound -> {
+          level.playSound(null, pos,
+              sound,
+              SoundSource.BLOCKS, (soundType.volume() + 1) / 2,
+              soundType.pitch() * 0.8F);
+        });
       }
       return success;
     }
@@ -146,7 +148,7 @@ public final class TrackUtil {
 
   public static boolean isStraightTrackAt(BlockGetter level, BlockPos pos) {
     return BaseRailBlock.isRail(level.getBlockState(pos))
-        && !RailShapeUtil.isTurn(getTrackDirection(level, pos));
+        && !RailShapeUtil.isTurn(getRailShape(level, pos));
   }
 
   public static boolean isRail(ItemStack stack) {
@@ -161,23 +163,22 @@ public final class TrackUtil {
             && blockItem.getBlock().builtInRegistryHolder().is(BlockTags.RAILS));
   }
 
-  public static RailShape getTrackDirection(BlockGetter level, BlockPos pos,
-      BlockState state) {
-    return getTrackDirection(level, pos, state, null);
+  public static RailShape getRailShape(BlockGetter level, BlockPos pos, BlockState state) {
+    return getRailShape(level, pos, state, null);
   }
 
-  public static RailShape getTrackDirection(BlockGetter level, BlockPos pos) {
-    return getTrackDirection(level, pos, (AbstractMinecart) null);
+  public static RailShape getRailShape(BlockGetter level, BlockPos pos) {
+    return getRailShape(level, pos, (AbstractMinecart) null);
   }
 
-  public static RailShape getTrackDirection(BlockGetter level, BlockPos pos,
+  public static RailShape getRailShape(BlockGetter level, BlockPos pos,
       @Nullable AbstractMinecart cart) {
-    return getTrackDirection(level, pos, level.getBlockState(pos), cart);
+    return getRailShape(level, pos, level.getBlockState(pos), cart);
   }
 
-  public static RailShape getTrackDirection(BlockGetter level, BlockPos pos,
+  public static RailShape getRailShape(BlockGetter level, BlockPos pos,
       BlockState state, @Nullable AbstractMinecart cart) {
-    return asRailBlock(state.getBlock()).getRailDirection(state, level, pos, cart);
+    return asRailBlock(state.getBlock()).getRailShape(state, level, pos, cart);
   }
 
   public static RailShape getRailShapeRaw(BlockGetter level, BlockPos pos) {

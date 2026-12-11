@@ -13,7 +13,7 @@ import mods.railcraft.world.module.BlockModuleProvider;
 import mods.railcraft.world.module.Module;
 import mods.railcraft.world.module.ModuleDispatcher;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.FriendlyByteBuf;
@@ -53,7 +53,7 @@ public abstract class RailcraftBlockEntity extends BlockEntity
   }
 
   @Override
-  public final CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+  public final CompoundTag getUpdateTag(HolderGetter.Provider provider) {
     var tag = super.getUpdateTag(provider);
     if (this.level == null) {
       return tag;

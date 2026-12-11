@@ -5,8 +5,8 @@ import net.minecraft.world.item.ItemStack;
 
 public class OutputSlot extends RailcraftSlot {
 
-  public OutputSlot(Container container, int slot, int x, int y) {
-    super(container, slot, x, y);
+  public OutputSlot(Container container, int slot, int x, int y, Section section) {
+    super(container, slot, x, y, section);
   }
 
   @Override

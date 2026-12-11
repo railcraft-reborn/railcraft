@@ -77,7 +77,7 @@ public class SimpleTokenRing implements TokenRing {
     return true;
   }
 
-  public void tick() {
+  public void tick(ServerLevel level) {
     if (!this.peers.isEmpty()) {
       BlockPos origin = this.peers.stream().findAny().orElse(BlockPos.ZERO);
       BoxBuilder aabbFactory = BoxBuilder.create().at(origin);
@@ -88,21 +88,21 @@ public class SimpleTokenRing implements TokenRing {
       this.trackedCarts.retainAll(
           EntitySearcher.findMinecarts()
               .in(aabbFactory.build())
-              .stream(this.level)
+              .stream(level)
               .map(Entity::getUUID)
               .collect(Collectors.toSet()));
     }
   }
 
   public boolean isOrphaned(ServerLevel level) {
-    return this.peers.stream().allMatch(this::isNotTokenSignalEntity);
+    return this.peers.stream().allMatch(blockPos -> isNotTokenSignalEntity(level, blockPos));
   }
 
-  boolean isNotTokenSignalEntity(BlockPos blockPos) {
-    if (!this.level.isLoaded(blockPos)) {
+  private static boolean isNotTokenSignalEntity(ServerLevel level, BlockPos blockPos) {
+    if (!level.isLoaded(blockPos)) {
       return false;
     }
-    var blockEntity = this.level.getBlockEntity(blockPos);
+    var blockEntity = level.getBlockEntity(blockPos);
     return !(blockEntity instanceof TokenSignalEntity) || blockEntity.isRemoved();
   }
 

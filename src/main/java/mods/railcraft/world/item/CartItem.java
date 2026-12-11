@@ -34,7 +34,7 @@ public class CartItem extends Item {
       var itemStack = player.getItemInHand(context.getHand());
       var railShape = RailShape.NORTH_SOUTH;
       if (railState.getBlock() instanceof BaseRailBlock baseRailBlock) {
-        railShape = baseRailBlock.getRailDirection(railState, level, railPos, null);
+        railShape = baseRailBlock.getRailShape(railState, level, railPos, null);
       }
       double d0 = railShape.isSlope() ? 0.5 : 0.0;
 

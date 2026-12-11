@@ -9,8 +9,8 @@ public class ItemFilterSlot extends RailcraftSlot {
   private final Predicate<ItemStack> filter;
 
   public ItemFilterSlot(Predicate<ItemStack> filter, Container container, int slotIndex,
-      int posX, int posY) {
-    super(container, slotIndex, posX, posY);
+      int posX, int posY, Section section) {
+    super(container, slotIndex, posX, posY, section);
     this.filter = filter;
     this.setStackLimit(64);
   }

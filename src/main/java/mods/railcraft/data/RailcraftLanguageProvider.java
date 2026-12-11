@@ -1,7 +1,5 @@
 package mods.railcraft.data;
 
-import net.minecraft.world.level.block.ColorCollection;
-import net.neoforged.neoforge.registries.DeferredBlock;
 import org.apache.commons.lang3.StringUtils;
 import mods.railcraft.Translations;
 import mods.railcraft.api.core.RailcraftConstants;
@@ -18,12 +16,13 @@ import mods.railcraft.world.level.block.entity.manipulator.ManipulatorBlockEntit
 import mods.railcraft.world.level.block.entity.track.CouplerTrackBlockEntity;
 import mods.railcraft.world.level.block.track.outfitted.LockingMode;
 import mods.railcraft.world.level.levelgen.placement.WorldgenOre;
-import mods.railcraft.world.level.material.RailcraftFluidTypes;
+import mods.railcraft.world.level.material.RailcraftFluids;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColorCollection;
 import net.neoforged.neoforge.common.data.LanguageProvider;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class RailcraftLanguageProvider extends LanguageProvider {
@@ -406,8 +405,8 @@ public class RailcraftLanguageProvider extends LanguageProvider {
   }
 
   private void fluidTranslations() {
-    this.addFluidType(RailcraftFluidTypes.STEAM, "Steam");
-    this.addFluidType(RailcraftFluidTypes.CREOSOTE, "Creosote");
+    this.addFluid(RailcraftFluids.STEAM, "Steam");
+    this.addFluid(RailcraftFluids.CREOSOTE, "Creosote");
   }
 
   private void containerTranslations() {

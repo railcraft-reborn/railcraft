@@ -5,8 +5,8 @@ import net.minecraft.world.item.ItemStack;
 
 public class UnmodifiableSlot extends RailcraftSlot {
 
-  public UnmodifiableSlot(Container container, int id, int x, int y) {
-    super(container, id, x, y);
+  public UnmodifiableSlot(Container container, int id, int x, int y, Section section) {
+    super(container, id, x, y, section);
     this.setPhantom();
     this.setCanAdjustPhantom(false);
     this.blockShift();

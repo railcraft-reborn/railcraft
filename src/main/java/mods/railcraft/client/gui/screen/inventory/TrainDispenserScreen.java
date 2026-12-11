@@ -25,8 +25,8 @@ public class TrainDispenserScreen extends RailcraftMenuScreen<TrainDispenserMenu
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-    super.extractLabels(graphics, xm, ym);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    super.extractLabels(graphics);
     graphics.text(this.font, PATTERN, this.titleLabelX, 18,
         IngameWindowScreen.TEXT_COLOR, false);
     graphics.text(this.font, BUFFER, this.titleLabelX, 50,

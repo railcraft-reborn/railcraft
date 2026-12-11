@@ -23,8 +23,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.EntityCapability;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
@@ -55,7 +55,7 @@ public interface RollingStock {
   float EXPLOSION_SPEED_THRESHOLD = 0.5F;
 
   int MAX_BLOCKING_ITEM_SLOTS = 8;
-  int MAX_BLOCKING_TANK_CAPACITY = 8 * FluidType.BUCKET_VOLUME;
+  int MAX_BLOCKING_TANK_CAPACITY = 8 * FluidInstance.BUCKET_VOLUME;
 
   EntityCapability<RollingStock, Void> CAPABILITY =
       EntityCapability.createVoid(RailcraftConstants.id("rolling_stock"), RollingStock.class);
@@ -172,11 +172,7 @@ public interface RollingStock {
     if (this.disabledSide().map(Side::opposite).map(this::hasLink).orElse(false)) {
       return false;
     }
-    if (this.entity() instanceof Linkable handler
-        && !handler.isLinkableWith(rollingStock)) {
-      return false;
-    }
-    return true;
+      return !(this.entity() instanceof Linkable handler) || handler.isLinkableWith(rollingStock);
   }
 
   /**

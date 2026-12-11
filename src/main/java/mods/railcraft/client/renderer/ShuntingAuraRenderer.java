@@ -6,10 +6,10 @@ import mods.railcraft.client.util.RenderUtil;
 import mods.railcraft.network.to_client.LinkedCartsMessage;
 import mods.railcraft.world.item.GogglesItem;
 import mods.railcraft.world.item.RailcraftItems;
-import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.gizmos.TextGizmo;
+import net.minecraft.util.DevUtil;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 
@@ -50,7 +50,7 @@ public class ShuntingAuraRenderer {
           Gizmos.line(other.getPosition(partialTick).add(0, 1.5, 0), position.add(0, 2, 0), color);
         }
       }
-      if (SharedConstants.IS_RUNNING_IN_IDE) {
+      if (DevUtil.IS_RUNNING_IN_IDE) {
         Gizmos.billboardText(String.valueOf(cart.getId()), position.add(0, 2.2, 0),
                 TextGizmo.Style.forColorAndCentered(0xFFFF0000));
       }

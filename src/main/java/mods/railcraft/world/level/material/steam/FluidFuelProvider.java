@@ -4,8 +4,8 @@ import mods.railcraft.util.FuelUtil;
 import mods.railcraft.world.level.material.FuelProvider;
 import mods.railcraft.world.level.material.StandardTank;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 public class FluidFuelProvider implements FuelProvider {
@@ -28,7 +28,7 @@ public class FluidFuelProvider implements FuelProvider {
       if (fuelResource.isEmpty()) {
         return 0;
       }
-      var fuelExtracted = this.fuelTank.internalExtract(fuelResource, FluidType.BUCKET_VOLUME, tx);
+      var fuelExtracted = this.fuelTank.internalExtract(fuelResource, FluidInstance.BUCKET_VOLUME, tx);
       if (fuelExtracted == 0) {
         return 0;
       }

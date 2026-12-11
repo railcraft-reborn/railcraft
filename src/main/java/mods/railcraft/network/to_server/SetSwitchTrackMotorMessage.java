@@ -27,7 +27,7 @@ public record SetSwitchTrackMotorMessage(
     var blockPos = buf.readBlockPos();
     var actionSignalAspects = buf.readEnumSet(SignalAspect.class);
     var redstoneTriggered = buf.readBoolean();
-    var lock = buf.readEnum(LockableSwitchTrackActuatorBlockEntity.Lock.class);
+    var lock = LockableSwitchTrackActuatorBlockEntity.Lock.STREAM_CODEC.decode(buf);
     return new SetSwitchTrackMotorMessage(blockPos, actionSignalAspects,
         redstoneTriggered, lock);
   }
@@ -36,7 +36,7 @@ public record SetSwitchTrackMotorMessage(
     buf.writeBlockPos(this.blockPos);
     buf.writeEnumSet(this.actionSignalAspects, SignalAspect.class);
     buf.writeBoolean(this.redstoneTriggered);
-    buf.writeEnum(this.lock);
+    LockableSwitchTrackActuatorBlockEntity.Lock.STREAM_CODEC.encode(buf, this.lock);
   }
 
   @Override

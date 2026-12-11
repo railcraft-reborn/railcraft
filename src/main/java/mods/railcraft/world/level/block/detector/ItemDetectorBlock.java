@@ -42,7 +42,7 @@ public class ItemDetectorBlock extends DetectorBlock {
       Player player, BlockHitResult rayTraceResult) {
     if (player instanceof ServerPlayer serverPlayer) {
       level.getBlockEntity(pos, RailcraftBlockEntityTypes.ITEM_DETECTOR.get())
-          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity, pos));
+          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity));
     }
     return InteractionResult.SUCCESS;
   }

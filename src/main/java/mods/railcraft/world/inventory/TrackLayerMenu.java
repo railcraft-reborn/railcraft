@@ -4,6 +4,7 @@ import mods.railcraft.world.entity.vehicle.TrackLayer;
 import mods.railcraft.world.inventory.slot.SlotLinked;
 import mods.railcraft.world.inventory.slot.SlotTrackFilter;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class TrackLayerMenu extends RailcraftMenu {
 
@@ -13,9 +14,9 @@ public class TrackLayerMenu extends RailcraftMenu {
     super(RailcraftMenuTypes.TRACK_LAYER.get(), id, inventory.player, trackLayer::stillValid);
     this.trackLayer = trackLayer;
 
-    var track = new SlotTrackFilter(trackLayer.getPattern(), 0, 49, 43);
+    var track = new SlotTrackFilter(trackLayer.getPattern(), 0, 49, 43, Slot.Section.CONTAINER);
     this.addSlot(track);
-    this.addSlot(new SlotLinked(trackLayer, 0, 130, 43, track));
+    this.addSlot(new SlotLinked(trackLayer, 0, 130, 43, Slot.Section.CONTAINER, track));
 
     this.addInventorySlots(inventory);
   }

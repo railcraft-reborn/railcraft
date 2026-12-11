@@ -5,7 +5,7 @@ import net.minecraft.world.Container;
 
 public class FeedSlot extends ItemFilterSlot {
 
-  public FeedSlot(Container container, int slot, int x, int y) {
-    super(StackFilter.FEED, container, slot, x, y);
+  public FeedSlot(Container container, int slot, int x, int y, Section section) {
+    super(StackFilter.FEED, container, slot, x, y, section);
   }
 }

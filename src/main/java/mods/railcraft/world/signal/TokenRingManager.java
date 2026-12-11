@@ -4,9 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.UUID;
-import org.jspecify.annotations.Nullable;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import mods.railcraft.api.core.CompoundTagKeys;
@@ -22,31 +20,38 @@ public class TokenRingManager extends SavedData {
   private static final Codec<Map<String, TokenRingData>> MAP_CODEC =
       Codec.unboundedMap(Codec.STRING, TokenRingData.CODEC);
 
-  private static final SavedDataType<TokenRingManager> TYPE = new SavedDataType<>(
-      RailcraftConstants.id("tokens"),
-      TokenRingManager::new,
-      serverLevel -> RecordCodecBuilder.create(instance -> instance.group(
-          MAP_CODEC.fieldOf(CompoundTagKeys.TOKEN_RINGS).forGetter(manager -> from(manager.tokenRings))
-      ).apply(instance, tokenRings -> new TokenRingManager(serverLevel, tokenRings)))
-  );
+  private static final Codec<TokenRingManager> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+      MAP_CODEC.fieldOf(CompoundTagKeys.TOKEN_RINGS).forGetter(TokenRingManager::save)
+  ).apply(instance, TokenRingManager::new));
 
-  private final ServerLevel level;
+  private static final SavedDataType<TokenRingManager> TYPE = new SavedDataType<>(
+      RailcraftConstants.id("tokens"), TokenRingManager::new, CODEC);
+
   private final Map<UUID, SimpleTokenRing> tokenRings = new HashMap<>();
   private int clock;
+  private Map<String, TokenRingData> pendingTokenRings;
 
-  private TokenRingManager(@Nullable ServerLevel level) {
-    this.level = Objects.requireNonNull(level, "level");
+  private TokenRingManager() {
+    this(Map.of());
   }
 
-  private TokenRingManager(@Nullable ServerLevel level, Map<String, TokenRingData> tokenRings) {
-    this.level = Objects.requireNonNull(level, "level");
-    for (var entry : tokenRings.entrySet()) {
+  private TokenRingManager(Map<String, TokenRingData> tokenRings) {
+    this.pendingTokenRings = tokenRings;
+  }
+
+  private void loadPendingTokenRings(ServerLevel level) {
+    for (var entry : this.pendingTokenRings.entrySet()) {
       var id = UUID.fromString(entry.getKey());
-      var tokenRing = new SimpleTokenRing(this.level, this, id);
+      var tokenRing = new SimpleTokenRing(level, this, id);
       tokenRing.loadSignals(entry.getValue().signals);
       tokenRing.loadCarts(entry.getValue().carts);
       this.tokenRings.put(id, tokenRing);
     }
+    this.pendingTokenRings = Map.of();
+  }
+
+  private Map<String, TokenRingData> save() {
+    return this.pendingTokenRings.isEmpty() ? from(this.tokenRings) : this.pendingTokenRings;
   }
 
   private record TokenRingData(
@@ -79,16 +84,18 @@ public class TokenRingManager extends SavedData {
       if (this.tokenRings.entrySet().removeIf(e -> e.getValue().isOrphaned(level))) {
         this.setDirty();
       }
-      this.tokenRings.values().forEach(SimpleTokenRing::tick);
+      this.tokenRings.values().forEach(tokenRing -> tokenRing.tick(level));
     }
   }
 
-  public SimpleTokenRing getTokenRingNetwork(UUID id, BlockPos origin) {
+  public SimpleTokenRing getTokenRingNetwork(ServerLevel level, UUID id, BlockPos origin) {
     return this.tokenRings.computeIfAbsent(id,
-        __ -> new SimpleTokenRing(this.level, this, id, origin));
+        __ -> new SimpleTokenRing(level, this, id, origin));
   }
 
   public static TokenRingManager get(ServerLevel level) {
-    return level.getDataStorage().computeIfAbsent(TYPE);
+    var manager = level.getDataStorage().computeIfAbsent(TYPE);
+    manager.loadPendingTokenRings(level);
+    return manager;
   }
 }

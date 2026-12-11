@@ -17,11 +17,11 @@ import mods.railcraft.util.container.ContainerManifest;
 import mods.railcraft.util.container.ContainerMapper;
 import mods.railcraft.util.container.StackFilter;
 import mods.railcraft.world.inventory.ItemManipulatorMenu;
+import mods.railcraft.world.level.block.entity.BlockEntityMenuProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
@@ -37,7 +37,7 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
 public abstract class ItemManipulatorBlockEntity extends ManipulatorBlockEntity
-    implements MenuProvider {
+    implements BlockEntityMenuProvider {
 
   protected static final Map<TransferMode, Predicate<ItemManipulatorBlockEntity>> modeHasWork =
       new EnumMap<>(TransferMode.class);
@@ -245,13 +245,13 @@ public abstract class ItemManipulatorBlockEntity extends ManipulatorBlockEntity
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf data) {
     super.writeToBuf(data);
-    data.writeEnum(this.transferMode);
+    TransferMode.STREAM_CODEC.encode(data, this.transferMode);
   }
 
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf data) {
     super.readFromBuf(data);
-    this.transferMode = data.readEnum(TransferMode.class);
+    this.transferMode = TransferMode.STREAM_CODEC.decode(data);
   }
 
   @Override

@@ -44,7 +44,7 @@ import mods.railcraft.world.level.block.entity.tank.TankBlockEntity;
 import mods.railcraft.world.level.block.entity.track.DumpingTrackBlockEntity;
 import mods.railcraft.world.level.block.entity.track.RoutingTrackBlockEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.flag.FeatureFlags;
@@ -52,14 +52,14 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class RailcraftMenuTypes {
 
   private static final DeferredRegister<MenuType<?>> deferredRegister =
-      DeferredRegister.create(BuiltInRegistries.MENU, RailcraftConstants.ID);
+      DeferredRegister.create(Registries.MENU, RailcraftConstants.ID);
 
   public static void register(IEventBus modEventBus) {
     deferredRegister.register(modEventBus);
@@ -218,7 +218,7 @@ public class RailcraftMenuTypes {
 
   private static <T extends AbstractContainerMenu, E extends Entity> MenuType<T> entityMenu(
       Class<E> entityType, CustomMenuFactory<T, E> factory) {
-    IContainerFactory<T> containerFactory = (id, inventory, packetBuffer) -> {
+    ExtendedMenuSupplier<T> containerFactory = (id, inventory, packetBuffer) -> {
       int entityId = packetBuffer.readVarInt();
       Entity entity = inventory.player.level().getEntity(entityId);
       if (entityType.isInstance(entity)) {
@@ -232,7 +232,7 @@ public class RailcraftMenuTypes {
 
   private static <T extends AbstractContainerMenu, E extends BlockEntity> MenuType<T>
   blockEntityMenu(Class<E> entityType, CustomMenuFactory<T, E> factory) {
-    IContainerFactory<T> containerFactory =  (id, inventory, packetBuffer) -> {
+    ExtendedMenuSupplier<T> containerFactory =  (id, inventory, packetBuffer) -> {
       BlockPos blockPos = packetBuffer.readBlockPos();
       BlockEntity entity = inventory.player.level().getBlockEntity(blockPos);
       if (entityType.isInstance(entity)) {

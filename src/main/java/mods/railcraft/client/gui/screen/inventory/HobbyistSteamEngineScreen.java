@@ -6,7 +6,7 @@ import mods.railcraft.client.gui.screen.inventory.widget.FluidGaugeRenderer;
 import mods.railcraft.client.gui.screen.inventory.widget.GaugeRenderer;
 import mods.railcraft.world.inventory.HobbyistSteamEngineMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -31,22 +31,21 @@ public class HobbyistSteamEngineScreen extends RailcraftMenuScreen<HobbyistSteam
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
     var boiler = this.menu.getSteamEngine().getBoiler();
     if (boiler.hasFuel()) {
       int x = (this.width - this.getImageWidth()) / 2;
       int y = (this.height - this.getImageHeight()) / 2;
       int scale = boiler.getBurnProgressScaled(12);
-      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x + 62, y + 34 - scale, 176,
+      graphics.blit(GuiPipeline.TEXTURED, WIDGETS_LOCATION, x + 62, y + 34 - scale, 176,
           59 - scale, 14, scale + 2, 256, 256);
     }
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-    super.extractLabels(graphics, mouseX, mouseY);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    super.extractLabels(graphics);
     graphics.text(this.font, Component.translatable(Translations.Screen.STEAM_ENGINE_OUTPUT,
         Math.round(this.menu.getSteamEngine().getCurrentOutput())), 55, 60, 0x404040, false);
   }

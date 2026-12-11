@@ -55,11 +55,11 @@ public abstract class RailcraftMenu extends AbstractContainerMenu {
   protected final void addInventorySlots(Inventory inventory, int guiHeight) {
     for (int i = 0; i < 3; i++) {
       for (int k = 0; k < 9; k++) {
-        this.addSlot(new Slot(inventory, k + i * 9 + 9, 8 + k * 18, guiHeight - 82 + i * 18));
+        this.addSlot(new Slot(inventory, k + i * 9 + 9, 8 + k * 18, guiHeight - 82 + i * 18, Slot.Section.INVENTORY));
       }
     }
     for (int j = 0; j < 9; j++) {
-      this.addSlot(new Slot(inventory, j, 8 + j * 18, guiHeight - 24));
+      this.addSlot(new Slot(inventory, j, 8 + j * 18, guiHeight - 24, Slot.Section.HOTBAR));
     }
   }
 

@@ -118,12 +118,12 @@ public class SimpleSignalController extends BlockEntitySignalNetwork<SignalRecei
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf data) {
     super.writeToBuf(data);
-    data.writeEnum(this.signalAspect);
+    SignalAspect.STREAM_CODEC.encode(data, this.signalAspect);
   }
 
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf data) {
     super.readFromBuf(data);
-    this.signalAspect = data.readEnum(SignalAspect.class);
+    this.signalAspect = SignalAspect.STREAM_CODEC.decode(data);
   }
 }

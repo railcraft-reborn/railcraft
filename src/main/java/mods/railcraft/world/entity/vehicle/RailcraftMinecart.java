@@ -9,14 +9,15 @@ import mods.railcraft.api.core.CompoundTagKeys;
 import mods.railcraft.api.track.TrackUtil;
 import mods.railcraft.network.RailcraftDataSerializers;
 import mods.railcraft.season.Season;
-import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.DevUtil;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -25,6 +26,7 @@ import net.minecraft.world.entity.monster.piglin.PiglinAi;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer;
 import net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -114,7 +116,7 @@ public abstract class RailcraftMinecart extends AbstractMinecartContainer
   public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
     if (player instanceof ServerPlayer serverPlayer) {
       if (this.hasMenu()) {
-        serverPlayer.openMenu(this, data -> data.writeVarInt(this.getId()));
+        serverPlayer.openMenu(this);
       }
       PiglinAi.angerNearbyPiglins(serverPlayer.level(), player, true);
     }
@@ -123,6 +125,11 @@ public abstract class RailcraftMinecart extends AbstractMinecartContainer
 
   protected boolean hasMenu() {
     return true;
+  }
+
+  @Override
+  public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+    buffer.writeVarInt(this.getId());
   }
 
   @Override
@@ -145,7 +152,7 @@ public abstract class RailcraftMinecart extends AbstractMinecartContainer
       }
       this.spawnAtLocation(level, itemstack);
     }
-    this.chestVehicleDestroyed(source, level, this);
+    this.chestVehicleDestroyed(source, level);
   }
 
   @Override
@@ -177,7 +184,7 @@ public abstract class RailcraftMinecart extends AbstractMinecartContainer
   }
 
   protected void updateTravelDirection(BlockPos pos, BlockState state) {
-    var shape = TrackUtil.getTrackDirection(this.level(), pos, state);
+    var shape = TrackUtil.getRailShape(this.level(), pos, state);
 
     var direction = this.determineTravelDirection(shape);
     var lastDirection = this.travelDirectionHistory[1];
@@ -267,7 +274,7 @@ public abstract class RailcraftMinecart extends AbstractMinecartContainer
   @Override
   protected void moveAlongTrack(ServerLevel level) {
     super.moveAlongTrack(level);
-    if (SharedConstants.IS_RUNNING_IN_IDE) {
+    if (DevUtil.IS_RUNNING_IN_IDE) {
       if (this.getBehavior() instanceof OldMinecartBehavior) {
         throw new RuntimeException();
       }

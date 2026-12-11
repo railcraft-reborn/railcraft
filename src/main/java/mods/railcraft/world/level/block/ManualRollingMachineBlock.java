@@ -49,7 +49,7 @@ public class ManualRollingMachineBlock extends BaseEntityBlock implements JeiSea
       BlockPos pos, Player player, BlockHitResult rayTraceResult) {
     if (player instanceof ServerPlayer serverPlayer) {
       level.getBlockEntity(pos, RailcraftBlockEntityTypes.MANUAL_ROLLING_MACHINE.get())
-          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity, pos));
+          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity));
     }
     return InteractionResult.SUCCESS;
   }

@@ -13,7 +13,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -26,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-public class ManualRollingMachineBlockEntity extends RailcraftBlockEntity implements MenuProvider {
+public class ManualRollingMachineBlockEntity extends RailcraftBlockEntity implements BlockEntityMenuProvider {
 
   private final AdvancedContainer invResult;
   private final FakeRollingContainer matrixListener = new FakeRollingContainer();

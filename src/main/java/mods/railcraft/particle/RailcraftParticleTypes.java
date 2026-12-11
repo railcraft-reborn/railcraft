@@ -5,7 +5,7 @@ import mods.railcraft.api.core.RailcraftConstants;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.neoforged.bus.api.IEventBus;
@@ -15,7 +15,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class RailcraftParticleTypes {
 
   private static final DeferredRegister<ParticleType<?>> deferredRegister =
-      DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, RailcraftConstants.ID);
+      DeferredRegister.create(Registries.PARTICLE_TYPE, RailcraftConstants.ID);
 
   public static final DeferredHolder<ParticleType<?>, SimpleParticleType> STEAM =
       deferredRegister.register("steam", () -> new SimpleParticleType(false));

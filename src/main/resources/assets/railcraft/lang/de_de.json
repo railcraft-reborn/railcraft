@@ -224,7 +224,7 @@
   "block.railcraft.yellow_post": "Gelber Posten",
   "container.railcraft.steam_turbine": "Dampfturbine",
   "entity.railcraft.steam_locomotive": "Dampflokomotive",
-  "fluid_type.railcraft.steam": "Dampf",
+  "fluid.railcraft.steam": "Dampf",
   "item.railcraft.bronze_electrode": "Bronze-Elektrode",
   "item.railcraft.bronze_gear": "Bronzezahnrad",
   "item.railcraft.bronze_ingot": "Bronzebarren",

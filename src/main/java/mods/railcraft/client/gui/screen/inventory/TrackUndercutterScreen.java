@@ -24,7 +24,7 @@ public class TrackUndercutterScreen extends MaintenanceMinecartScreen<TrackUnder
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
     graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY,
         4210752, false);
     graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY,

@@ -6,8 +6,8 @@ import mods.railcraft.util.fluids.FluidTools.ProcessType;
 import mods.railcraft.world.level.block.entity.steamboiler.FluidFueledSteamBoilerBlockEntity;
 import mods.railcraft.world.level.material.StandardTank;
 import mods.railcraft.world.level.material.steam.FluidFuelProvider;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 
@@ -52,7 +52,7 @@ public class FluidFueledSteamBoilerModule
       if (fluid.isEmpty()) {
         return false;
       }
-      return fluid.is(FluidTags.WATER) || FuelUtil.getFuelValue(FluidResource.of(fluid)) > 0;
+      return fluid.is(Tags.Fluids.WATER) || FuelUtil.getFuelValue(FluidResource.of(fluid)) > 0;
     }
 
     return false;

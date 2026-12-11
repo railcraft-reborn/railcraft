@@ -96,8 +96,8 @@ public abstract class PoweredOutfittedTrackBlock extends OutfittedTrackBlock
     }
     boolean powered = true;
     BlockPos.MutableBlockPos newPos = pos.mutable();
-    RailShape railDirection = this.getRailDirection(state, level, pos, null);
-    switch (railDirection) {
+    RailShape railShape = this.getRailShape(state, level, pos, null);
+    switch (railShape) {
       case NORTH_SOUTH: // '\0'
         if (dir)
           newPos.setZ(newPos.getZ() + 1);
@@ -120,7 +120,7 @@ public abstract class PoweredOutfittedTrackBlock extends OutfittedTrackBlock
           newPos.setY(newPos.getY() + 1);
           powered = false;
         }
-        railDirection = RailShape.EAST_WEST;
+        railShape = RailShape.EAST_WEST;
         break;
 
       case ASCENDING_WEST: // '\003'
@@ -130,7 +130,7 @@ public abstract class PoweredOutfittedTrackBlock extends OutfittedTrackBlock
           powered = false;
         } else
           newPos.setX(newPos.getX() + 1);
-        railDirection = RailShape.EAST_WEST;
+        railShape = RailShape.EAST_WEST;
         break;
 
       case ASCENDING_NORTH: // '\004'
@@ -141,7 +141,7 @@ public abstract class PoweredOutfittedTrackBlock extends OutfittedTrackBlock
           newPos.setY(newPos.getY() + 1);
           powered = false;
         }
-        railDirection = RailShape.NORTH_SOUTH;
+        railShape = RailShape.NORTH_SOUTH;
         break;
 
       case ASCENDING_SOUTH: // '\005'
@@ -151,13 +151,13 @@ public abstract class PoweredOutfittedTrackBlock extends OutfittedTrackBlock
           powered = false;
         } else
           newPos.setZ(newPos.getZ() - 1);
-        railDirection = RailShape.NORTH_SOUTH;
+        railShape = RailShape.NORTH_SOUTH;
         break;
       default:
         break;
     }
-    return this.testPowered(level, newPos, dir, dist, maxDist, railDirection)
-        || (powered && this.testPowered(level, newPos.below(), dir, dist, maxDist, railDirection));
+    return this.testPowered(level, newPos, dir, dist, maxDist, railShape)
+        || (powered && this.testPowered(level, newPos.below(), dir, dist, maxDist, railShape));
   }
 
   private boolean testPowered(Level level, BlockPos blockPos, boolean dir,
@@ -166,7 +166,7 @@ public abstract class PoweredOutfittedTrackBlock extends OutfittedTrackBlock
     if (BaseRailBlock.isRail(nextBlockState)
         && nextBlockState.getBlock() instanceof PoweredTrack nextBlock) {
       var nextOrientation = ((BaseRailBlock) nextBlockState.getBlock())
-          .getRailDirection(nextBlockState, level, blockPos, null);
+          .getRailShape(nextBlockState, level, blockPos, null);
       if (!(this.canPropagatePowerTo(nextBlockState)))
         return false;
       if (prevOrientation == RailShape.EAST_WEST && (nextOrientation == RailShape.NORTH_SOUTH

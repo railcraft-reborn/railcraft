@@ -4,14 +4,13 @@ import java.util.List;
 import org.joml.Matrix3x2f;
 import org.jspecify.annotations.Nullable;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import mods.railcraft.client.gui.screen.inventory.WidgetRenderer;
 import mods.railcraft.gui.widget.AnalogGaugeWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -96,8 +95,8 @@ public class AnalogGaugeRenderer extends WidgetRenderer<AnalogGaugeWidget> {
       }
 
       @Override
-      public RenderPipeline pipeline() {
-        return RenderPipelines.GUI;
+      public GuiPipeline pipeline() {
+        return GuiPipeline.DEFAULT;
       }
 
       @Override
@@ -122,7 +121,7 @@ public class AnalogGaugeRenderer extends WidgetRenderer<AnalogGaugeWidget> {
       }
     });
 
-    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, widgetLocation, centreX + this.widget.ox, centreY + this.widget.oy, this.widget.ou,
+    guiGraphics.blit(GuiPipeline.TEXTURED, widgetLocation, centreX + this.widget.ox, centreY + this.widget.oy, this.widget.ou,
         this.widget.ov, 4, 3, 256, 256);
   }
 }

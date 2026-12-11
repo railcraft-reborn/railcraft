@@ -1,8 +1,8 @@
 package mods.railcraft.client.gui.widget.button;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.PageButton;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 public class RailcraftPageButton extends PageButton {
@@ -18,10 +18,10 @@ public class RailcraftPageButton extends PageButton {
   }
 
   @Override
-  public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+  public void extractContents(GuiGraphicsExtractor graphics) {
     int i = 0;
     int j = 192;
-    if (this.isHoveredOrFocused()) {
+    if (this.isHighlighted()) {
       i += 23;
     }
 
@@ -29,7 +29,7 @@ public class RailcraftPageButton extends PageButton {
       j += 13;
     }
 
-    graphics.blit(RenderPipelines.GUI_TEXTURED, this.atlasLocation, this.getX(), this.getY(), i, j,
+    graphics.blit(GuiPipeline.TEXTURED, this.atlasLocation, this.getX(), this.getY(), i, j,
         23, 13, 256, 256);
   }
 }

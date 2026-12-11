@@ -211,10 +211,10 @@ public class TrackBlock extends BaseRailBlock implements TypedTrack, ChargeBlock
   }
 
   @Override
-  public RailShape getRailDirection(BlockState state, BlockGetter blockGetter, BlockPos pos,
+  public RailShape getRailShape(BlockState state, BlockGetter blockGetter, BlockPos pos,
       @Nullable AbstractMinecart cart) {
     return this.getTrackType().getEventHandler().getRailShapeOverride(blockGetter, pos, state, cart)
-        .orElseGet(() -> super.getRailDirection(state, blockGetter, pos, cart));
+        .orElseGet(() -> super.getRailShape(state, blockGetter, pos, cart));
   }
 
   @Override

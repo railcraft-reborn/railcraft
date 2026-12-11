@@ -15,7 +15,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public class RailcraftAttachmentTypes {
 
   private static final DeferredRegister<AttachmentType<?>> deferredRegister =
-      DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, RailcraftConstants.ID);
+      DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, RailcraftConstants.ID);
 
   public static void register(IEventBus modEventBus) {
     deferredRegister.register(modEventBus);

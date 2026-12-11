@@ -127,14 +127,14 @@ public class RoutingDetectorBlockEntity extends SecureDetectorBlockEntity implem
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf data) {
     super.writeToBuf(data);
-    data.writeEnum(this.railway);
+    Railway.STREAM_CODEC.encode(data, this.railway);
     data.writeBoolean(this.powered);
   }
 
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf data) {
     super.readFromBuf(data);
-    this.railway = data.readEnum(Railway.class);
+    this.railway = Railway.STREAM_CODEC.decode(data);
     this.powered = data.readBoolean();
   }
 

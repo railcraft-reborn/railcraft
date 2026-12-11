@@ -10,7 +10,6 @@ import mods.railcraft.world.item.crafting.BlastFurnaceRecipe;
 import mods.railcraft.world.item.crafting.RailcraftRecipeTypes;
 import mods.railcraft.world.level.block.entity.BlastFurnaceBlockEntity;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.storage.ValueInput;
@@ -150,7 +149,7 @@ public class BlastFurnaceModule extends CookingModule<BlastFurnaceRecipe, BlastF
     if (this.burnTime <= 0 || this.currentItemBurnTime <= 0) {
       return 0;
     }
-    return Mth.clamp(this.burnTime * scale / this.currentItemBurnTime, 0, scale);
+    return Math.clamp((long) this.burnTime * scale / this.currentItemBurnTime, 0, scale);
   }
 
   @Override

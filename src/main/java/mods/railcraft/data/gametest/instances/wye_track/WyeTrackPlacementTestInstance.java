@@ -30,9 +30,9 @@ public class WyeTrackPlacementTestInstance extends GameTestInstance {
           var state = helper.getBlockState(JunctionPlacementHelper.CENTER);
           var block = (WyeTrackBlock) state.getBlock();
           var pos = helper.absolutePos(JunctionPlacementHelper.CENTER);
-          var left = block.getRailDirection(
+          var left = block.getRailShape(
               state.setValue(SwitchTrackBlock.SWITCHED, false), helper.getLevel(), pos, null);
-          var right = block.getRailDirection(
+          var right = block.getRailShape(
               state.setValue(SwitchTrackBlock.SWITCHED, true), helper.getLevel(), pos, null);
           var context = JunctionPlacementHelper.describe(helper, mainLine, branch);
           helper.assertTrue(JunctionPlacementHelper.connects(left, branch)

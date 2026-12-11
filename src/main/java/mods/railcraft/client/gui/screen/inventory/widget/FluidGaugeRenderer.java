@@ -6,8 +6,8 @@ import mods.railcraft.client.util.FluidRenderer;
 import mods.railcraft.client.util.RenderUtil;
 import mods.railcraft.gui.widget.FluidGaugeWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -42,17 +42,17 @@ public class FluidGaugeRenderer extends WidgetRenderer<FluidGaugeWidget> {
 
     var color = RenderUtil.getColorARGB(fluidStack);
 
-    guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, fluidIcon, centreX + this.widget.x,
+    guiGraphics.blitSprite(GuiPipeline.TEXTURED, fluidIcon, centreX + this.widget.x,
         centreY + this.widget.y, this.widget.w, this.widget.h, color);
 
     var mask = Mth.floor(this.widget.h * scale);
     if (mask == 0) {
       mask = 1;
     }
-    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, widgetLocation, centreX + this.widget.x,
+    guiGraphics.blit(GuiPipeline.TEXTURED, widgetLocation, centreX + this.widget.x,
         centreY + this.widget.y - 1, this.widget.x, this.widget.y - 1, this.widget.w,
         this.widget.h - mask + 1, 256, 256);
-    guiGraphics.blit(RenderPipelines.GUI_TEXTURED,  widgetLocation, centreX + this.widget.x,
+    guiGraphics.blit(GuiPipeline.TEXTURED,  widgetLocation, centreX + this.widget.x,
         centreY + this.widget.y, this.widget.u, this.widget.v, this.widget.w,
         this.widget.h, 256, 256);
   }

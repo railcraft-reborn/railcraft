@@ -25,8 +25,8 @@ public class LocomotiveDetectorScreen extends RailcraftMenuScreen<LocomotiveDete
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-    super.extractLabels(graphics, xm, ym);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    super.extractLabels(graphics);
     graphics.text(this.font, Component.translatable(Translations.Screen.LOCOMOTIVE_DETECTOR_PRIMARY),
         60, 31, 0x404040, false);
     graphics.text(this.font, Component.translatable(Translations.Screen.LOCOMOTIVE_DETECTOR_SECONDARY),

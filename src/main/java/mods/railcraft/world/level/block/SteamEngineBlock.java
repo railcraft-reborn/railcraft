@@ -172,7 +172,7 @@ public class SteamEngineBlock extends BaseEntityBlock {
       Player player, BlockHitResult hitResult) {
     if (player instanceof ServerPlayer serverPlayer
         && level.getBlockEntity(pos) instanceof SteamEngineBlockEntity engine) {
-      serverPlayer.openMenu(engine, pos);
+      serverPlayer.openMenu(engine);
     }
     return InteractionResult.SUCCESS;
   }

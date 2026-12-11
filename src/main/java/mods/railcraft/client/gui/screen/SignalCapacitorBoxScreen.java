@@ -50,8 +50,7 @@ public class SignalCapacitorBoxScreen extends IngameWindowScreen {
   }
 
   @Override
-  protected void renderContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
+  protected void renderContent(GuiGraphicsExtractor graphics) {
     var componentDuration =
         Component.translatable(Translations.Screen.SIGNAL_CAPACITOR_BOX_DURATION,
         this.signalBox.getTicksToPower() / SharedConstants.TICKS_PER_SECOND);

@@ -1,5 +1,6 @@
 package mods.railcraft.client.renderer.entity;
 
+import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.client.renderer.entity.cart.BedMinecartRenderer;
 import mods.railcraft.client.renderer.entity.cart.CargoMinecartRenderer;
 import mods.railcraft.client.renderer.entity.cart.ElectricLocomotiveRenderer;
@@ -15,40 +16,45 @@ import mods.railcraft.client.renderer.entity.cart.VoidChestMinecartRenderer;
 import mods.railcraft.client.renderer.entity.cart.WorldSpikeMinecartRenderer;
 import mods.railcraft.world.entity.RailcraftEntityTypes;
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 public class RailcraftEntityRenderers {
 
-  public static void register(EntityRenderersEvent.RegisterRenderers event) {
-    event.registerEntityRenderer(RailcraftEntityTypes.CARGO_MINECART.get(),
+  private static final DependentDeferredRegister.EntityRenderers deferredRegister =
+      DependentDeferredRegister.createEntityRenderers(RailcraftConstants.ID);
+
+  public static void register(IEventBus modEventBus) {
+    deferredRegister.registerRenderer(RailcraftEntityTypes.CARGO_MINECART,
         CargoMinecartRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.TANK_MINECART.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.TANK_MINECART,
         TankMinecartRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.ENERGY_MINECART.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.ENERGY_MINECART,
         EnergyMinecartRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.VOID_CHEST_MINECART.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.VOID_CHEST_MINECART,
         VoidChestMinecartRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.BED_MINECART.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.BED_MINECART,
         BedMinecartRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.WORLD_SPIKE.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.WORLD_SPIKE,
         WorldSpikeMinecartRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.TRACK_LAYER.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.TRACK_LAYER,
         TrackLayerMinecartRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.TRACK_RELAYER.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.TRACK_RELAYER,
         TrackRelayerMinecartRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.TRACK_REMOVER.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.TRACK_REMOVER,
         TrackRemoverMinecartRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.TRACK_UNDERCUTTER.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.TRACK_UNDERCUTTER,
         TrackUndercutterMinecartRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.CREATIVE_LOCOMOTIVE.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.CREATIVE_LOCOMOTIVE,
         ElectricLocomotiveRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.STEAM_LOCOMOTIVE.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.STEAM_LOCOMOTIVE,
         SteamLocomotiveRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.ELECTRIC_LOCOMOTIVE.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.ELECTRIC_LOCOMOTIVE,
         ElectricLocomotiveRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.TUNNEL_BORE.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.TUNNEL_BORE,
         TunnelBoreRenderer::new);
-    event.registerEntityRenderer(RailcraftEntityTypes.FIRESTONE.get(),
+    deferredRegister.registerRenderer(RailcraftEntityTypes.FIRESTONE,
         ItemEntityRenderer::new);
+    deferredRegister.register(modEventBus);
   }
 }

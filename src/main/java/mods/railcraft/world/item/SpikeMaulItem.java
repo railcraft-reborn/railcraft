@@ -117,9 +117,11 @@ public class SpikeMaulItem extends Item {
     var hand = context.getHand();
     var heldStack = player.getItemInHand(hand);
     var newBlockState = level.getBlockState(blockPos);
-    var soundtype = newBlockState.getSoundType(level, blockPos, player);
-    level.playSound(player, blockPos, soundtype.getPlaceSound(), SoundSource.BLOCKS,
-        (soundtype.getVolume() + 1) / 2, soundtype.getPitch() * 0.8F);
+    var soundType = newBlockState.getSounds(level, blockPos, player);
+    soundType.placeSound().ifPresent(sound -> {
+      level.playSound(player, blockPos, sound, SoundSource.BLOCKS,
+          (soundType.volume() + 1) / 2, soundType.pitch() * 0.8F);
+    });
 
     if (level instanceof ServerLevel serverLevel) {
       if (player instanceof ServerPlayer serverPlayer) {

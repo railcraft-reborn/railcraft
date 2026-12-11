@@ -6,16 +6,17 @@
  -----------------------------------------------------------------------------*/
 package mods.railcraft.api.carts;
 
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 
 public interface Paintable {
 
   default int getPrimaryColor() {
-    return getPrimaryDyeColor().getTextureDiffuseColor();
+    return CommonColors.TEXTURE_TINT_COLORS.pick(getPrimaryDyeColor());
   }
 
   default int getSecondaryColor() {
-    return getSecondaryDyeColor().getTextureDiffuseColor();
+    return CommonColors.TEXTURE_TINT_COLORS.pick(getSecondaryDyeColor());
   }
 
   DyeColor getPrimaryDyeColor();

@@ -12,10 +12,11 @@ import mods.railcraft.world.level.material.TankManager;
 import mods.railcraft.world.level.material.steam.SteamConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
@@ -38,7 +40,7 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
  * the block they are facing. Also the base for the hobbyist steam engine, which has its own
  * built-in boiler.
  */
-public class SteamEngineBlockEntity extends RailcraftBlockEntity implements MenuProvider {
+public class SteamEngineBlockEntity extends RailcraftBlockEntity implements BlockEntityMenuProvider {
 
   private static final int STEAM_VENT_RATE = 5;
   private static final int OVERHEAT_ENERGY_LOSS = 50;
@@ -381,7 +383,7 @@ public class SteamEngineBlockEntity extends RailcraftBlockEntity implements Menu
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf out) {
     super.writeToBuf(out);
-    out.writeEnum(this.energyStage);
+    EnergyStage.STREAM_CODEC.encode(out, this.energyStage);
     out.writeBoolean(this.active);
     out.writeBoolean(this.powered);
   }
@@ -389,7 +391,7 @@ public class SteamEngineBlockEntity extends RailcraftBlockEntity implements Menu
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf in) {
     super.readFromBuf(in);
-    this.energyStage = in.readEnum(EnergyStage.class);
+    this.energyStage = EnergyStage.STREAM_CODEC.decode(in);
     this.active = in.readBoolean();
     this.powered = in.readBoolean();
   }
@@ -402,6 +404,9 @@ public class SteamEngineBlockEntity extends RailcraftBlockEntity implements Menu
     ORANGE("orange", 0.08, 4),
     RED("red", 0.16, 5),
     OVERHEAT("overheat", 0.0, 8);
+
+    public static final StreamCodec<FriendlyByteBuf, EnergyStage> STREAM_CODEC =
+        NeoForgeStreamCodecs.enumCodec(EnergyStage.class);
 
     private final String name;
     private final double pistonSpeed;

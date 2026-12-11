@@ -40,7 +40,7 @@ public class RoutingTrackBlock extends PoweredOutfittedTrackBlock implements Ent
       Player player, InteractionHand hand, ItemStack itemStack) {
     if (player instanceof ServerPlayer serverPlayer) {
       level.getBlockEntity(blockPos, RailcraftBlockEntityTypes.ROUTING_TRACK.get())
-          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity, blockPos));
+          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity));
     }
     return true;
   }

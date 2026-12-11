@@ -8,13 +8,13 @@ import mods.railcraft.util.LevelUtil;
 import mods.railcraft.util.container.AdvancedContainer;
 import mods.railcraft.world.entity.vehicle.MinecartUtil;
 import mods.railcraft.world.inventory.CartDispenserMenu;
+import mods.railcraft.world.level.block.entity.BlockEntityMenuProvider;
 import mods.railcraft.world.level.block.entity.RailcraftBlockEntityTypes;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-public class CartDispenserBlockEntity extends ManipulatorBlockEntity implements MenuProvider {
+public class CartDispenserBlockEntity extends ManipulatorBlockEntity implements BlockEntityMenuProvider {
 
   protected boolean powered;
   protected int timeSinceLastSpawn;

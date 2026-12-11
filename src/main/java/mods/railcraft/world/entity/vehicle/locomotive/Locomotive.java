@@ -39,6 +39,7 @@ import mods.railcraft.world.item.TicketItem;
 import mods.railcraft.world.item.component.LocomotiveWhistlePitchComponent;
 import mods.railcraft.world.item.component.RailcraftDataComponents;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -63,6 +64,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -487,7 +489,7 @@ public abstract class Locomotive extends RailcraftMinecart implements
     double vx = this.random.nextGaussian() * 0.1;
     double vy = this.random.nextDouble() * 0.01;
     double vz = this.random.nextGaussian() * 0.1;
-    this.level().addParticle(ParticleTypes.ITEM_SNOWBALL, x, y, z, vx, vy, vz);
+    this.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, Items.SNOWBALL), x, y, z, vx, vy, vz);
   }
 
   protected abstract Container ticketContainer();
@@ -602,7 +604,7 @@ public abstract class Locomotive extends RailcraftMinecart implements
 
   @Override
   public void push(Entity entity) {
-    if (!this.level().isClientSide()) {
+    if (this.level() instanceof ServerLevel serverLevel) {
       if (!entity.isAlive()) {
         return;
       }
@@ -614,7 +616,8 @@ public abstract class Locomotive extends RailcraftMinecart implements
           && ModEntitySelector.KILLABLE.test(entity)) {
         LivingEntity living = (LivingEntity) entity;
         if (RailcraftConfig.SERVER.locomotiveDamageMobs.get()) {
-          living.hurt(RailcraftDamageSources.train(this.level().registryAccess()),
+          living.hurtServer(serverLevel,
+              RailcraftDamageSources.train(serverLevel.registryAccess()),
               getDamageToRoadKill(living));
         }
         if (living.getHealth() > 0) {

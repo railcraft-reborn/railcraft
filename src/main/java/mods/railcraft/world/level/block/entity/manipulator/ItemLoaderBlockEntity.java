@@ -24,6 +24,6 @@ public class ItemLoaderBlockEntity extends ItemManipulatorBlockEntity {
 
   @Override
   public Slot getBufferSlot(int id, int x, int y) {
-    return new Slot(this, id, x, y);
+    return new Slot(this, id, x, y, Slot.Section.CONTAINER);
   }
 }

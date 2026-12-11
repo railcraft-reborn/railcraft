@@ -13,11 +13,11 @@ import mods.railcraft.world.item.component.RailcraftDataComponents;
 import mods.railcraft.world.item.component.RoutingTableBookContent;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -179,8 +179,8 @@ public class RoutingTableBookScreen extends Screen {
   }
 
   private void updateButtonVisibility() {
-    this.forwardButton.visible = this.currentPage < BOOK_MAX_PAGES - 1;
-    this.backButton.visible = this.currentPage > 0;
+    this.forwardButton.setVisible(this.currentPage < BOOK_MAX_PAGES - 1);
+    this.backButton.setVisible(this.currentPage > 0);
   }
 
   private void eraseEmptyTrailingPages() {
@@ -224,8 +224,8 @@ public class RoutingTableBookScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-    super.extractRenderState(graphics, mouseX, mouseY, a);
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    super.extractRenderState(graphics);
     int xOffset = (this.width - IMAGE_WIDTH) / 2;
     int yOffset = (this.height - IMAGE_HEIGHT) / 2;
     int l = this.font.width(this.numberOfPages);
@@ -234,11 +234,11 @@ public class RoutingTableBookScreen extends Screen {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+  public void extractBackground(GuiGraphicsExtractor graphics) {
     this.extractTransparentBackground(graphics);
     int xOffset = (this.width - IMAGE_WIDTH) / 2;
     int yOffset = (this.height - IMAGE_HEIGHT) / 2;
-    graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK_LOCATION, xOffset, yOffset, 0, 0, IMAGE_WIDTH,
+    graphics.blit(GuiPipeline.TEXTURED, BOOK_LOCATION, xOffset, yOffset, 0, 0, IMAGE_WIDTH,
         IMAGE_HEIGHT, BACKGROUND_TEXTURE_WIDTH, BACKGROUND_TEXTURE_HEIGHT);
   }
 }

@@ -4,6 +4,7 @@ import mods.railcraft.client.renderer.entity.state.LocomotiveRenderState;
 import mods.railcraft.season.Seasons;
 import mods.railcraft.world.entity.vehicle.locomotive.Locomotive;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 
 public abstract class LocomotiveRenderer<T extends Locomotive, S extends LocomotiveRenderState>
@@ -15,13 +16,13 @@ public abstract class LocomotiveRenderer<T extends Locomotive, S extends Locomot
 
   protected int getPrimaryColor(S loco) {
     return Seasons.isGhostTrain(loco)
-        ? DyeColor.LIGHT_GRAY.getTextureDiffuseColor()
+        ? CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.LIGHT_GRAY)
         : loco.primaryColor;
   }
 
   protected int getSecondaryColor(S loco) {
     return Seasons.isGhostTrain(loco)
-        ? DyeColor.LIGHT_GRAY.getTextureDiffuseColor()
+        ? CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.LIGHT_GRAY)
         : loco.secondaryColor;
   }
 

@@ -5,15 +5,15 @@ import mods.railcraft.api.container.manipulator.ContainerManipulator;
 import mods.railcraft.api.container.manipulator.ModifiableSlotAccessor;
 import mods.railcraft.api.core.CompoundTagKeys;
 import mods.railcraft.util.container.AdvancedContainer;
+import mods.railcraft.world.level.block.entity.BlockEntityMenuProvider;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 public abstract class FilterDetectorBlockEntity extends DetectorBlockEntity
-    implements MenuProvider, ContainerManipulator<ModifiableSlotAccessor> {
+    implements BlockEntityMenuProvider, ContainerManipulator<ModifiableSlotAccessor> {
 
   protected final AdvancedContainer invFilters;
 

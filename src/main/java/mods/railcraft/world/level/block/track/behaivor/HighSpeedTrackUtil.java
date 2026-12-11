@@ -22,7 +22,7 @@ public final class HighSpeedTrackUtil {
   private static final float SPEED_SLOPE = 0.45F;
 
   public static double getMaxSpeed(Level level, @Nullable AbstractMinecart cart, BlockPos pos) {
-    return TrackUtil.getTrackDirection(level, pos, cart).isSlope()
+    return TrackUtil.getRailShape(level, pos, cart).isSlope()
         ? SPEED_SLOPE
         : speedForNextTrack(level, pos, 0, cart);
   }
@@ -37,7 +37,7 @@ public final class HighSpeedTrackUtil {
     if (!isHighSpeedTrackAt(level, pos)) {
       return false;
     }
-    var railShape = TrackUtil.getTrackDirection(level, pos, cart);
+    var railShape = TrackUtil.getRailShape(level, pos, cart);
     if (RailShapeUtil.isTurn(railShape)) {
       return false;
     }
@@ -94,7 +94,7 @@ public final class HighSpeedTrackUtil {
         }
       }
       if (foundTrack) {
-        var railShape = TrackUtil.getTrackDirection(level, nextPos, cart);
+        var railShape = TrackUtil.getRailShape(level, nextPos, cart);
         if (railShape.isSlope()) {
           return SPEED_SLOPE;
         }

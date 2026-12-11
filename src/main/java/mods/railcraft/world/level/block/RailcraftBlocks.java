@@ -103,8 +103,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -209,7 +209,7 @@ public class RailcraftBlocks {
               .strength(3.5F)
               .requiresCorrectToolForDrops()
               .randomTicks()
-              .sound(SoundType.METAL)));
+              .sound(BlockSoundSets.METAL)));
 
   public static final DeferredBlock<SteamEngineBlock> HOBBYIST_STEAM_ENGINE =
       registerSteamEngine("hobbyist_steam_engine", SteamEngineBlock.Tier.HOBBYIST);
@@ -225,7 +225,7 @@ public class RailcraftBlocks {
           properties -> new WaterTankSiding(properties
               .mapColor(MapColor.WOOD)
               .strength(2.0F, 3.0F)
-              .sound(SoundType.WOOD)
+              .sound(BlockSoundSets.WOOD)
               .requiresCorrectToolForDrops()));
 
   public static final DeferredBlock<BlastFurnaceBricksBlock> BLAST_FURNACE_BRICKS =
@@ -236,7 +236,7 @@ public class RailcraftBlocks {
               .isValidSpawn(RailcraftBlocks::never)
               .requiresCorrectToolForDrops()
               .lightLevel(litBlockEmission(13))
-              .sound(SoundType.STONE)));
+              .sound(BlockSoundSets.STONE)));
 
   public static final DeferredBlock<FeedStationBlock> FEED_STATION =
       deferredRegister.registerBlock("feed_station",
@@ -245,7 +245,7 @@ public class RailcraftBlocks {
                   .mapColor(MapColor.WOOD)
                   .strength(1F)
                   .requiresCorrectToolForDrops()
-                  .sound(SoundType.WOOD)));
+                  .sound(BlockSoundSets.WOOD)));
 
   public static final DeferredBlock<ChimneyBlock> CHIMNEY =
       deferredRegister.registerBlock("chimney",
@@ -263,7 +263,7 @@ public class RailcraftBlocks {
                   .mapColor(MapColor.WOOD)
                   .strength(3F)
                   .requiresCorrectToolForDrops()
-                  .sound(SoundType.WOOD)));
+                  .sound(BlockSoundSets.WOOD)));
 
   public static final DeferredBlock<WireBlock> WIRE =
       deferredRegister.registerBlock("wire",
@@ -274,7 +274,7 @@ public class RailcraftBlocks {
                   .randomTicks()
                   .requiresCorrectToolForDrops()
                   .noOcclusion()
-                  .sound(SoundType.METAL)));
+                  .sound(BlockSoundSets.METAL)));
 
   public static final DeferredBlock<FrameBlock> FRAME =
       deferredRegister.registerBlock("frame",
@@ -285,7 +285,7 @@ public class RailcraftBlocks {
                   .randomTicks()
                   .requiresCorrectToolForDrops()
                   .noOcclusion()
-                  .sound(SoundType.METAL)));
+                  .sound(BlockSoundSets.METAL)));
 
   public static final DeferredBlock<NickelZincBatteryBlock> NICKEL_ZINC_BATTERY =
       deferredRegister.registerBlock("nickel_zinc_battery", NickelZincBatteryBlock::new,
@@ -427,7 +427,7 @@ public class RailcraftBlocks {
               .instrument(NoteBlockInstrument.SNARE)
               .requiresCorrectToolForDrops()
               .strength(0.8F)
-              .sound(SoundType.SAND)));
+              .sound(BlockSoundSets.SAND)));
 
   public static final DeferredBlock<CoalCokeBlock> COAL_COKE_BLOCK =
       deferredRegister.registerBlock("coal_coke_block",
@@ -435,7 +435,7 @@ public class RailcraftBlocks {
               .mapColor(MapColor.COLOR_BLACK)
               .instrument(NoteBlockInstrument.BASEDRUM)
               .strength(5.0F, 10.0F)
-              .sound(SoundType.STONE)));
+              .sound(BlockSoundSets.STONE)));
 
   public static final DeferredBlock<FluidLoaderBlock> FLUID_LOADER =
       deferredRegister.registerBlock("fluid_loader", FluidLoaderBlock::new,
@@ -596,7 +596,7 @@ public class RailcraftBlocks {
   public static final DeferredBlock<ForceTrackBlock> FORCE_TRACK =
       deferredRegister.registerBlock("force_track", ForceTrackBlock::new,
           properties -> properties
-              .sound(SoundType.GLASS)
+              .sound(BlockSoundSets.GLASS)
               .instabreak()
               .noCollision()
               .randomTicks()
@@ -608,7 +608,7 @@ public class RailcraftBlocks {
               .mapColor(MapColor.METAL)
               .requiresCorrectToolForDrops()
               .strength(1.5F, 6)
-              .sound(SoundType.METAL)
+              .sound(BlockSoundSets.METAL)
               .randomTicks());
 
   public static final DeferredBlock<AbandonedTrackBlock> ABANDONED_TRACK =
@@ -1324,7 +1324,7 @@ public class RailcraftBlocks {
           properties -> new ElevatorTrackBlock(properties
               .noCollision()
               .strength(1.05F)
-              .sound(SoundType.METAL)));
+              .sound(BlockSoundSets.METAL)));
 
   public static final DeferredBlock<FirestoneBlock> FIRESTONE_ORE =
       deferredRegister.registerBlock("firestone_ore",
@@ -1345,14 +1345,14 @@ public class RailcraftBlocks {
       deferredRegister.registerBlock("manual_rolling_machine",
           properties -> new ManualRollingMachineBlock(properties
               .mapColor(MapColor.WOOD)
-              .sound(SoundType.WOOD)
+              .sound(BlockSoundSets.WOOD)
               .strength(2.5F)));
 
   public static final DeferredBlock<PoweredRollingMachineBlock> POWERED_ROLLING_MACHINE =
       deferredRegister.registerBlock("powered_rolling_machine",
           properties -> new PoweredRollingMachineBlock(properties
               .mapColor(MapColor.METAL)
-              .sound(SoundType.METAL)
+              .sound(BlockSoundSets.METAL)
               .strength(3.0F)
               .randomTicks()));
 
@@ -1363,13 +1363,13 @@ public class RailcraftBlocks {
               .requiresCorrectToolForDrops()
               .randomTicks()
               .strength(3.5F)
-              .sound(SoundType.STONE)));
+              .sound(BlockSoundSets.STONE)));
 
   public static final DeferredBlock<CokeOvenBricksBlock> COKE_OVEN_BRICKS =
       deferredRegister.registerBlock("coke_oven_bricks",
           properties -> new CokeOvenBricksBlock(properties
               .mapColor(MapColor.STONE)
-              .sound(SoundType.STONE)
+              .sound(BlockSoundSets.STONE)
               .isValidSpawn(RailcraftBlocks::never)
               .lightLevel(litBlockEmission(13))
               .strength(2F, 6.0F)));
@@ -1379,7 +1379,7 @@ public class RailcraftBlocks {
           properties -> new SteamOvenBlock(properties
               .mapColor(MapColor.STONE)
               .requiresCorrectToolForDrops()
-              .sound(SoundType.STONE)
+              .sound(BlockSoundSets.STONE)
               .strength(3.5F)));
 
   public static final DeferredBlock<CreosoteLiquidBlock> CREOSOTE =
@@ -1392,7 +1392,7 @@ public class RailcraftBlocks {
                   .strength(50.0F)
                   .pushReaction(PushReaction.POPPED)
                   .noLootTable()
-                  .sound(SoundType.EMPTY)));
+                  .noSound()));
 
   public static final DeferredBlock<Block> CRUSHED_OBSIDIAN =
       deferredRegister.registerBlock("crushed_obsidian",
@@ -1459,7 +1459,7 @@ public class RailcraftBlocks {
           properties -> new VoidChestBlock(SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE,
               properties
               .mapColor(MapColor.METAL)
-              .sound(SoundType.METAL)
+              .sound(BlockSoundSets.METAL)
               .requiresCorrectToolForDrops()
               .strength(50, 1200)
               .randomTicks()));
@@ -1481,6 +1481,6 @@ public class RailcraftBlocks {
             .strength(3.5F)
             .requiresCorrectToolForDrops()
             .noOcclusion()
-            .sound(SoundType.METAL)));
+            .sound(BlockSoundSets.METAL)));
   }
 }

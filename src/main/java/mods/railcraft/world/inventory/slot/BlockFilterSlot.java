@@ -8,13 +8,15 @@ import net.minecraft.world.item.ItemStack;
 public class BlockFilterSlot extends ItemFilterSlot {
 
   public BlockFilterSlot(Predicate<ItemStack> filter, Container container,
-      int slotIndex, int posX, int posY) {
-    super(filter, container, slotIndex, posX, posY);
+      int slotIndex, int posX, int posY, Section section) {
+    super(filter, container, slotIndex, posX, posY, section);
     this.setPhantom();
     this.setStackLimit(1);
   }
 
-  public BlockFilterSlot(Container container, int slotIndex, int posX, int posY) {
-    this(itemStack -> itemStack.getItem() instanceof BlockItem, container, slotIndex, posX, posY);
+  public BlockFilterSlot(Container container, int slotIndex, int posX, int posY,
+      Section section) {
+    this(itemStack -> itemStack.getItem() instanceof BlockItem, container, slotIndex, posX, posY,
+        section);
   }
 }

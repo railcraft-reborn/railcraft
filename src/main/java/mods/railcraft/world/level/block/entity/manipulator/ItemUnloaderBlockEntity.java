@@ -39,7 +39,7 @@ public class ItemUnloaderBlockEntity extends ItemManipulatorBlockEntity {
 
   @Override
   public Slot getBufferSlot(int id, int x, int y) {
-    return new OutputSlot(this, id, x, y);
+    return new OutputSlot(this, id, x, y, Slot.Section.RESULT);
   }
 
   @Override

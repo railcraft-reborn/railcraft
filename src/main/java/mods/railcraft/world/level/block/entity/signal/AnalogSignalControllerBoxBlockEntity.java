@@ -10,7 +10,6 @@ import mods.railcraft.api.signal.entity.SignalControllerEntity;
 import mods.railcraft.world.level.block.entity.RailcraftBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.Level;
@@ -155,7 +154,7 @@ public class AnalogSignalControllerBoxBlockEntity extends AbstractSignalBoxBlock
     super.writeToBuf(data);
     this.signalController.writeToBuf(data);
     data.writeMap(this.signalAspectTriggerSignals,
-            FriendlyByteBuf::writeEnum, (buf, _, signals) -> buf.writeBitSet(signals));
+            SignalAspect.STREAM_CODEC, (buf, _, signals) -> buf.writeBitSet(signals));
   }
 
   @Override
@@ -164,6 +163,6 @@ public class AnalogSignalControllerBoxBlockEntity extends AbstractSignalBoxBlock
     this.signalController.readFromBuf(data);
     this.signalAspectTriggerSignals.clear();
     this.signalAspectTriggerSignals.putAll(data.readMap(buf ->
-            buf.readEnum(SignalAspect.class), (buf, _) -> buf.readBitSet()));
+            SignalAspect.STREAM_CODEC.decode(buf), (buf, _) -> buf.readBitSet()));
   }
 }

@@ -60,7 +60,7 @@ public class PoweredRollingMachineBlock extends BaseEntityBlock
       BlockPos pos, Player player, BlockHitResult rayTraceResult) {
     if (player instanceof ServerPlayer serverPlayer) {
       level.getBlockEntity(pos, RailcraftBlockEntityTypes.POWERED_ROLLING_MACHINE.get())
-          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity, pos));
+          .ifPresent(blockEntity -> serverPlayer.openMenu(blockEntity));
     }
     return InteractionResult.SUCCESS;
   }

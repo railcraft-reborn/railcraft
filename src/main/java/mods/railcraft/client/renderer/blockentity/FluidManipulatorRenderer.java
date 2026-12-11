@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.Tags;
 
 public abstract class FluidManipulatorRenderer<T extends FluidManipulatorBlockEntity,
     S extends FluidManipulatorRenderState> implements BlockEntityRenderer<T, S> {
@@ -56,7 +57,7 @@ public abstract class FluidManipulatorRenderer<T extends FluidManipulatorBlockEn
     if (fluidStack.getAmount() > 0) {
       float capacity = state.tank.getCapacity();
       var level = Math.min(fluidStack.getAmount() / capacity , 1);
-      var fluidMaxY = fluidStack.getFluidType().isLighterThanAir()
+      var fluidMaxY = fluidStack.is(Tags.Fluids.LIGHTER_THAN_AIR)
           ? 1
           : level;
 

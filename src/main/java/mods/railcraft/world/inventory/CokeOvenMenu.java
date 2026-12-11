@@ -7,6 +7,7 @@ import mods.railcraft.world.inventory.slot.RailcraftSlot;
 import mods.railcraft.world.level.block.entity.CokeOvenBlockEntity;
 import mods.railcraft.world.module.CokeOvenModule;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class CokeOvenMenu extends CrafterMenu {
 
@@ -22,12 +23,15 @@ public class CokeOvenMenu extends CrafterMenu {
 
     this.addWidget(this.fluidGauge = new FluidGaugeWidget(logic.getTank(), 90, 24, 176, 0, 48, 47));
 
-    this.addSlot(new RailcraftSlot(logic, CokeOvenModule.SLOT_INPUT, 16, 43));
-    this.addSlot(new OutputSlot(logic, CokeOvenModule.SLOT_OUTPUT, 62, 43));
+    this.addSlot(new RailcraftSlot(logic, CokeOvenModule.SLOT_INPUT, 16, 43, Slot.Section.INPUT));
+    this.addSlot(new OutputSlot(logic, CokeOvenModule.SLOT_OUTPUT, 62, 43, Slot.Section.RESULT));
 
-    this.addSlot(new EmptyFluidContainerSlot(logic, CokeOvenModule.SLOT_LIQUID_INPUT, 149, 22));
-    this.addSlot(new OutputSlot(logic, CokeOvenModule.SLOT_LIQUID_PROCESSING, 149, 40));
-    this.addSlot(new OutputSlot(logic, CokeOvenModule.SLOT_LIQUID_OUTPUT, 149, 57));
+    this.addSlot(new EmptyFluidContainerSlot(logic, CokeOvenModule.SLOT_LIQUID_INPUT, 149, 22,
+        Slot.Section.SECOND_INPUT));
+    this.addSlot(new OutputSlot(logic, CokeOvenModule.SLOT_LIQUID_PROCESSING, 149, 40,
+        Slot.Section.RESULT));
+    this.addSlot(new OutputSlot(logic, CokeOvenModule.SLOT_LIQUID_OUTPUT, 149, 57,
+        Slot.Section.RESULT));
 
     this.addInventorySlots(inventory);
   }

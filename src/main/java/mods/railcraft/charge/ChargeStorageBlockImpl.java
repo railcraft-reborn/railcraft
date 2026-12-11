@@ -116,7 +116,7 @@ public class ChargeStorageBlockImpl extends SimpleEnergyHandler implements Charg
    */
   @Override
   public int getAvailableCharge() {
-    return Mth.clamp(this.getMaxDraw() - this.chargeDrawnThisTick, 0,
+    return Math.clamp(this.getMaxDraw() - this.chargeDrawnThisTick, 0,
         Mth.floor(this.getAmountAsInt() * this.getEfficiency()));
   }
 

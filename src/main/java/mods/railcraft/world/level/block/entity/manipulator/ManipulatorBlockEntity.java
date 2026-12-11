@@ -15,18 +15,20 @@ import mods.railcraft.util.EntitySearcher;
 import mods.railcraft.util.container.AdvancedContainer;
 import mods.railcraft.util.container.StackFilter;
 import mods.railcraft.world.entity.vehicle.MinecartUtil;
+import mods.railcraft.world.level.block.entity.BlockEntityMenuProvider;
 import mods.railcraft.world.level.block.entity.ContainerBlockEntity;
 import mods.railcraft.world.level.block.manipulator.ManipulatorBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -34,8 +36,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
-public abstract class ManipulatorBlockEntity extends ContainerBlockEntity implements MenuProvider {
+public abstract class ManipulatorBlockEntity extends ContainerBlockEntity implements BlockEntityMenuProvider {
 
   public static final float STOP_VELOCITY = 0.02f;
   public static final int PAUSE_DELAY = 4;
@@ -286,13 +289,13 @@ public abstract class ManipulatorBlockEntity extends ContainerBlockEntity implem
   @Override
   public void writeToBuf(RegistryFriendlyByteBuf data) {
     super.writeToBuf(data);
-    data.writeEnum(this.redstoneMode);
+    RedstoneMode.STREAM_CODEC.encode(data, this.redstoneMode);
   }
 
   @Override
   public void readFromBuf(RegistryFriendlyByteBuf data) {
     super.readFromBuf(data);
-    this.redstoneMode = data.readEnum(RedstoneMode.class);
+    this.redstoneMode = RedstoneMode.STREAM_CODEC.decode(data);
   }
 
   @Override
@@ -320,6 +323,8 @@ public abstract class ManipulatorBlockEntity extends ContainerBlockEntity implem
 
     public static final StringRepresentable.EnumCodec<TransferMode> CODEC =
         StringRepresentable.fromEnum(TransferMode::values);
+    public static final StreamCodec<FriendlyByteBuf, TransferMode> STREAM_CODEC =
+        NeoForgeStreamCodecs.enumCodec(TransferMode.class);
 
     private final String name;
     private final Component label;
@@ -377,6 +382,8 @@ public abstract class ManipulatorBlockEntity extends ContainerBlockEntity implem
 
     private static final StringRepresentable.EnumCodec<RedstoneMode> CODEC =
         StringRepresentable.fromEnum(RedstoneMode::values);
+    public static final StreamCodec<FriendlyByteBuf, RedstoneMode> STREAM_CODEC =
+        NeoForgeStreamCodecs.enumCodec(RedstoneMode.class);
 
     private final String name;
     private final Component label;

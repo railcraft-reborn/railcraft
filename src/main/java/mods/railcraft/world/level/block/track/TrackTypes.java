@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.RailShape;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.RegistryBuilder;
 
 public class TrackTypes {
 
@@ -32,8 +33,7 @@ public class TrackTypes {
       DeferredRegister.create(REGISTRY_KEY, RailcraftConstants.ID);
 
   public static final Registry<TrackType> REGISTRY =
-      deferredRegister.makeRegistry(__ -> {
-      });
+      new RegistryBuilder<>(REGISTRY_KEY).create();
 
   public static void register(IEventBus modEventBus) {
     deferredRegister.register(modEventBus);

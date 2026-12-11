@@ -31,7 +31,7 @@ public class BlockSwapProcessor implements StructureProcessor {
   }
 
   @Override
-  public StructureTemplate.@Nullable StructureBlockInfo process(LevelReader level,
+  public StructureTemplate.@Nullable StructureBlockInfo processBlock(LevelReader level,
       BlockPos targetPosition, BlockPos referencePos,
       StructureTemplate.StructureBlockInfo originalBlockInfo,
       StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings,

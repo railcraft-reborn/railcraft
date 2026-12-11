@@ -36,7 +36,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -44,7 +44,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 
 public abstract class TankBlockEntity extends MultiblockBlockEntity<TankBlockEntity, Void> {
 
-  private static final int FLOW_RATE = FluidType.BUCKET_VOLUME;
+  private static final int FLOW_RATE = FluidInstance.BUCKET_VOLUME;
 
   private final TankModule module;
 
@@ -94,9 +94,8 @@ public abstract class TankBlockEntity extends MultiblockBlockEntity<TankBlockEnt
     this.setChanged();
     this.syncToClient();
 
-    var fluidStack = this.module.getTank().getFluidStack();
-    var fluidType = this.module.getTank().getFluidType();
-    var light = fluidType.getLightLevel(fluidStack);
+    var fluid = this.module.getTank().getFluid();
+    var light = fluid.getLightEmission();
     if (light != this.lastLight) {
       this.lastLight = light;
       this.streamMembers().forEach(member -> member.lightChanged(light));

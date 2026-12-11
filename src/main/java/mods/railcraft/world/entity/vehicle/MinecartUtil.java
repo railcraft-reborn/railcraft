@@ -223,7 +223,7 @@ public final class MinecartUtil {
     }
 
     if (EntitySearcher.findMinecarts().at(pos).list(level).isEmpty()) {
-      var trackShape = TrackUtil.getTrackDirection(level, pos, blockState);
+      var trackShape = TrackUtil.getRailShape(level, pos, blockState);
       double h = trackShape.isSlope() ? 0.5 : 0.0;
 
       var cartStack = cartItem.copy();
@@ -232,9 +232,9 @@ public final class MinecartUtil {
       if (cartItem.getItem() instanceof CartItem railcraftCartItem) {
         cart = railcraftCartItem.getMinecartFactory().createMinecart(cartStack, level,
             pos.getX() + 0.5, pos.getY() + 0.0625D + h, pos.getZ() + 0.5);
-      } else if (cartItem.getItem() instanceof MinecartItem minecartItem) {
+      } else if (cartItem.getItem() instanceof MinecartItem) {
         cart = AbstractMinecart.createMinecart(level, pos.getX() + 0.5,
-            pos.getY() + 0.0625D + h, pos.getZ() + 0.5, minecartItem.type,
+            pos.getY() + 0.0625D + h, pos.getZ() + 0.5,
             EntitySpawnReason.SPAWN_ITEM_USE, cartItem, null);
       }
 

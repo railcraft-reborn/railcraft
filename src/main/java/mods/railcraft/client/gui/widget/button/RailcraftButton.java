@@ -5,9 +5,9 @@ import org.jspecify.annotations.Nullable;
 import mods.railcraft.api.core.RailcraftConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -37,19 +37,18 @@ public class RailcraftButton extends Button {
   }
 
   @Override
-  protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX,
-      int mouseY, float partialTick) {
+  protected void extractContents(GuiGraphicsExtractor guiGraphics) {
     var font = Minecraft.getInstance().font;
-    int i = this.getYImage(this.isHoveredOrFocused());
+    int i = this.getYImage(this.isHighlighted());
 
     int xOffset = this.texturePosition.x();
     int yOffset = this.texturePosition.y();
     int h = this.texturePosition.height();
     int w = this.texturePosition.width();
 
-    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, this.getX(), this.getY(), xOffset,
+    guiGraphics.blit(GuiPipeline.TEXTURED, WIDGETS_LOCATION, this.getX(), this.getY(), xOffset,
         yOffset + i * h, this.width / 2, h, 256, 256, ARGB.white(this.alpha));
-    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, this.getX() + this.width / 2,
+    guiGraphics.blit(GuiPipeline.TEXTURED, WIDGETS_LOCATION, this.getX() + this.width / 2,
         this.getY(), xOffset + w - this.width / 2, yOffset + i * h,
         this.width / 2, h, 256, 256, ARGB.white(this.alpha));
     int j = getLabelTextColor();

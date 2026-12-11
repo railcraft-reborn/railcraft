@@ -348,7 +348,7 @@ public class ElevatorTrackBlock extends Block {
   private static boolean risesTowards(Level level, BlockPos railPos, Direction direction) {
     BlockState railState = level.getBlockState(railPos);
     RailShape shape = ((BaseRailBlock) railState.getBlock())
-        .getRailDirection(railState, level, railPos, null);
+        .getRailShape(railState, level, railPos, null);
     return shape == switch (direction) {
       case NORTH -> RailShape.ASCENDING_NORTH;
       case SOUTH -> RailShape.ASCENDING_SOUTH;

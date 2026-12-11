@@ -5,7 +5,7 @@ import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.client.gui.screen.IngameWindowScreen;
 import mods.railcraft.world.inventory.TunnelBoreMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -30,8 +30,8 @@ public class TunnelBoreScreen extends RailcraftMenuScreen<TunnelBoreMenu> {
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-    super.extractLabels(graphics, xm, ym);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    super.extractLabels(graphics);
     graphics.text(this.font, HEAD, 13, 24, IngameWindowScreen.TEXT_COLOR, false);
     graphics.text(this.font, FUEL, 62, 24, IngameWindowScreen.TEXT_COLOR, false);
     graphics.text(this.font, BALLAST, this.inventoryLabelX, 60,
@@ -41,15 +41,14 @@ public class TunnelBoreScreen extends RailcraftMenuScreen<TunnelBoreMenu> {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-      float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
     int centredX = (this.width - this.imageWidth) / 2;
     int centredY = (this.height - this.imageHeight) / 2;
 
     if (this.menu.getTunnelBore().getFuel() > 0) {
       int burnProgress = this.menu.getTunnelBore().getBurnProgressScaled(12);
-      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, centredX + 44,
+      graphics.blit(GuiPipeline.TEXTURED, WIDGETS_LOCATION, centredX + 44,
           (centredY + 48) - burnProgress, 176, 12 - burnProgress, 14, burnProgress + 2, 256, 256);
     }
   }
