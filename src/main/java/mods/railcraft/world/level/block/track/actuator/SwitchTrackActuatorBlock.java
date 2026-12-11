@@ -85,7 +85,7 @@ public class SwitchTrackActuatorBlock extends HorizontalDirectionalBlock
                 .getBlock() instanceof SwitchTrackBlock)
             .findFirst()
             .orElse(context.getHorizontalDirection().getOpposite()))
-        .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+        .setValue(WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
   }
 
   @Override

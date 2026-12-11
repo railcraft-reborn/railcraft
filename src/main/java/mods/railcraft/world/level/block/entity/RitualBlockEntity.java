@@ -95,7 +95,7 @@ public class RitualBlockEntity extends RailcraftBlockEntity {
 
   private boolean coolLava(ServerLevel level, BlockPos lavaPos) {
     var fluid = level.getBlockState(lavaPos).getFluidState();
-    if (fluid.is(Fluids.LAVA)) {
+    if (fluid.isSourceOfType(Fluids.LAVA)) {
       boolean placed = level.setBlockAndUpdate(lavaPos, Blocks.OBSIDIAN.defaultBlockState());
       if (placed) {
         var startPosition = Vec3.atLowerCornerWithOffset(lavaPos, 0.5, 0.5, 0.5);

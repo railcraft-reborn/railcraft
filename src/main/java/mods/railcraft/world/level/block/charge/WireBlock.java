@@ -108,7 +108,7 @@ public class WireBlock extends ChargeBlock implements SimpleWaterloggedBlock {
   public BlockState getStateForPlacement(BlockPlaceContext context) {
     var level = context.getLevel();
     var pos = context.getClickedPos();
-    var waterlogged = level.getFluidState(pos).is(Fluids.WATER);
+    var waterlogged = level.getFluidState(pos).isSourceOfType(Fluids.WATER);
     return this.getConnectedState(this.defaultBlockState().setValue(WATERLOGGED, waterlogged), level, pos);
   }
 

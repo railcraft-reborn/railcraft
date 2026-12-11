@@ -144,7 +144,7 @@ public abstract class SignalBlock extends BaseEntityBlock implements SimpleWater
         .setValue(EAST, this.connectsTo(eastState,
             eastState.isFaceSturdy(level, eastPos, Direction.WEST), Direction.EAST, facing))
         .setValue(FACING, context.getHorizontalDirection().getOpposite())
-        .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+        .setValue(WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
   }
 
   @Override

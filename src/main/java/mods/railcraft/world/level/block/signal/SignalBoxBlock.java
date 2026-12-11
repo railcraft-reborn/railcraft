@@ -103,7 +103,7 @@ public abstract class SignalBoxBlock extends CrossCollisionBlock {
     BlockPos pos = context.getClickedPos();
     FluidState fluidState = level.getFluidState(pos);
     return this.defaultBlockState()
-        .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+        .setValue(WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
   }
 
   @Override

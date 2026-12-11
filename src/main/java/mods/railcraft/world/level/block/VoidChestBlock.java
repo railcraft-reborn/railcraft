@@ -77,7 +77,7 @@ public class VoidChestBlock extends BaseEntityBlock {
     var fluidstate = context.getLevel().getFluidState(context.getClickedPos());
     return this.defaultBlockState()
         .setValue(ChestBlock.FACING, direction)
-        .setValue(ChestBlock.WATERLOGGED, fluidstate.getType() == Fluids.WATER);
+        .setValue(ChestBlock.WATERLOGGED, fluidstate.isSourceOfType(Fluids.WATER));
   }
 
   @Override
