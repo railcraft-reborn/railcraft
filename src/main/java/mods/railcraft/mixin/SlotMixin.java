@@ -25,8 +25,9 @@ public class SlotMixin {
 
   private boolean validateSlots;
 
-  @Inject(method = "<init>(Lnet/minecraft/world/Container;III)V", at = @At("RETURN"))
-  private void railcraft$init(Container container, int slot, int x, int y,
+  @Inject(method = "<init>(Lnet/minecraft/world/Container;IIILnet/minecraft/world/inventory/Slot$Section;)V",
+      at = @At("RETURN"))
+  private void railcraft$init(Container container, int slot, int x, int y, Slot.Section section,
       CallbackInfo callbackInfo) {
     this.validateSlots =
         container != null && container.getClass().isAnnotationPresent(ValidateSlots.class);
