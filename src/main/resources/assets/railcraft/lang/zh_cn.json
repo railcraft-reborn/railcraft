@@ -729,7 +729,6 @@
   "manual.railcraft.routing_table.page.5": "条件关键字：\n  Rider=<type>[:<qualifier>]\n    匹配车辆所载的实体\n        实体类型：\n          any, none, mob, animal, unnamed\n        可使用修饰符的实体类型：\n          player, named, entity\n        可使用正则表达式的实体类型：\n          player, named\n        示例参阅GitHub Issue #844\n",
   "manual.railcraft.routing_table.page.6": "条件关键词：\n  Color=<primary>,<secondary>\n    如果机车的主要和次要颜色匹配，则为真。\n    接受“Any”作为通配符。\n    颜色：Black、Red、Green、Brown、Blue、\n    Purple、Cyan、LightGray、Gray、Pink、Lime、\n    Yellow、LightBlue、Magenta、 Orange、White\n  NeedsRefuel=<true/false>\n    如果机车的燃料或水位低，\n    它将会转移机车。\n",
   "manual.railcraft.routing_table.page.7": "条件关键字：\n  Redstone=<true/false>\n    取真当路由方块被红石激活时\n",
-  "manual.railcraft.routing_table.page.8": "条件关键字：\n  Loco=<string>\n    匹配对应机车类型\n    接受字符串: electric (电力机车), steam (蒸汽机车),\n    creative (创造模式机车), none (非机车)。\n",
   "manual.railcraft.routing_table.page.9": "示例脚本:\n  Dest=TheFarLands\n  Color=Black,Red\n  AND\n  NOT\n  Owner=Steve\n  Dest=SecretHideout/OceanEntrance\n",
   "railcraft.configuration.boreDestroysBlocks": "掘进机破坏方块",
   "railcraft.configuration.boreMinesAllBlocks": "掘进机挖掘所有方块",

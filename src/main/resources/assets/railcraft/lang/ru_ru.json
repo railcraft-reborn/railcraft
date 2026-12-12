@@ -720,7 +720,6 @@
   "manual.railcraft.routing_table.page.5": "Ключевые слова:\nRider=<type>[:<qualifier>]\nИстина если в поезде есть соответствующий пассажир.\nОбычные значения: any, none, mob, animal, unnamed\nТипы, поддерживающие квалификаторы: player, named, entity\nТипы, поддерживающие регулярные выражения: player, named\nПосмотрите GitHub Issue #844 для примеров.",
   "manual.railcraft.routing_table.page.6": "Ключевые слова:\n  Color=<primary>,<secondary>\n    Истина если совпадает основной и\n    вторичный цвета.\n    Принимает \"Any\" у wildcard.\n    Цвета: Black, Red, Green, Brown, Blue,\n    Purple, Cyan, LightGray, Gray, Pink, Lime,\n    Yellow, LightBlue, Magenta, Orange, White\n  NeedsRefuel=<true/false>\n    Истина если у локомотива мало\n    топлива или воды.",
   "manual.railcraft.routing_table.page.7": "Ключевые слова:\n  Redstone=<true/false>\n    Истина если блок маршрутизации\n    запитан редстоуном.\n",
-  "manual.railcraft.routing_table.page.8": "Ключевые слова:\nLoco=<string>\nTrue, если локомотив соответствует\nстроке параметров/заданным параметрам.\nДопустимы значения: electric, steam,\ncreative, none.\nПараметр None вернёт True,\nесли локомотив не установлен.\n",
   "manual.railcraft.routing_table.page.9": "Пример скрипта:\n  Dest=TheFarLands\n  Color=Black,Red\n  AND\n  NOT\n  Owner=Steve\n  Dest=SecretHideout/OceanEntrance\n",
   "railcraft.configuration.boreDestroysBlocks": "Бур уничтожает блоки",
   "railcraft.configuration.boreMiningSpeedMultiplier": "Множитель скорости бурения",
