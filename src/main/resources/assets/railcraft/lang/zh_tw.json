@@ -662,7 +662,6 @@
   "manual.railcraft.routing_table.page.5": "條件關鍵字：\n  Rider=<type>[:<qualifier>]\n    匹配車輛所載的實體\n        實體類型：\n          any, none, mob, animal, unnamed\n        可使用修飾符的實體類型：\n          player, named, entity\n        可使用正規表示式的實體類型：\n          player, named\n        範例參閱GitHub Issue #844\n",
   "manual.railcraft.routing_table.page.6": "條件關鍵字：\n  Color=<primary>,<secondary>\n    如果機車的主要和次要顏色匹配，則為真。\n    接受「Any」作為萬用字元。\n    顏色：Black、Red、Green、Brown、Blue、\n    Purple、Cyan、LightGray、Gray、Pink、Lime、\n    Yellow、LightBlue、Magenta、 Orange、White\n  NeedsRefuel=<true/false>\n    如果機車的燃料或水位低，\n    它將會轉移機車。\n",
   "manual.railcraft.routing_table.page.7": "條件關鍵字：\n  Redstone=<true/false>\n    取真當路由方塊被紅石啟用時\n",
-  "manual.railcraft.routing_table.page.8": "條件關鍵字：\n  Loco=<string>\n    匹配對應機車類型\n    接受字串: electric (電力機車), steam (蒸汽機車),\n    creative (創造模式機車), none (非機車)。\n",
   "manual.railcraft.routing_table.page.9": "範例腳本:\n  Dest=TheFarLands\n  Color=Black,Red\n  AND\n  NOT\n  Owner=Steve\n  Dest=SecretHideout/OceanEntrance\n",
   "screen.railcraft.action_signal_box.lock.locked": "此機器已由%s鎖定。僅接受其或管理員的操作。",
   "screen.railcraft.action_signal_box.lock.unlocked": "點擊鎖定訊號器。鎖定後僅接受你或管理員的操作。",
