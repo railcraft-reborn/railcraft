@@ -21,8 +21,6 @@ public class RenderUtil {
   public static final float PIXEL = 0.0625F;
   public static final float SCALED_PIXEL = PIXEL / 16.0F;
 
-  private static final Minecraft minecraft = Minecraft.getInstance();
-
   /**
    * Cutout entity render type on the block atlas, used to draw fluid sprites as custom geometry.
    */
@@ -71,12 +69,12 @@ public class RenderUtil {
 
   public static void renderBlockHoverText(SubmitNodeCollector collector, BlockPos blockPos,
       Component text, PoseStack poseStack, int packedLight) {
-    if (minecraft.hitResult != null
-        && minecraft.hitResult.getType() == HitResult.Type.BLOCK
-        && ((BlockHitResult) minecraft.hitResult).getBlockPos().equals(blockPos)) {
+    if (Minecraft.getInstance().hitResult != null
+        && Minecraft.getInstance().hitResult.getType() == HitResult.Type.BLOCK
+        && ((BlockHitResult) Minecraft.getInstance().hitResult).getBlockPos().equals(blockPos)) {
       poseStack.pushPose();
       poseStack.translate(0.5F, 1.5F, 0.5F);
-      renderWorldText(collector, minecraft.font, text, poseStack, packedLight);
+      renderWorldText(collector, Minecraft.getInstance().font, text, poseStack, packedLight);
       poseStack.popPose();
     }
   }
@@ -84,9 +82,9 @@ public class RenderUtil {
   public static void renderWorldText(SubmitNodeCollector collector, Font font, Component text,
       PoseStack poseStack, int packedLight) {
     poseStack.pushPose();
-    poseStack.rotate(minecraft.gameRenderer.mainCamera().rotation());
+    poseStack.rotate(Minecraft.getInstance().gameRenderer.mainCamera().rotation());
     poseStack.scale(0.025F, -0.025F, 0.025F);
-    float backgroundOpacity = minecraft.options.getBackgroundOpacity(0.25F);
+    float backgroundOpacity = Minecraft.getInstance().options.getBackgroundOpacity(0.25F);
     int packedOverlay = (int) (backgroundOpacity * 255.0F) << 24;
     float x = (float) (-font.width(text) / 2);
     collector.submitText(poseStack, x, 0, text.getVisualOrderText(), false,
