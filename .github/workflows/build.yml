@@ -5,10 +5,12 @@ on:
     branches:
     - 1.21.x
     - 26.1.x
+    - 26.4.x
   pull_request:
     branches:
     - 1.21.x
     - 26.1.x
+    - 26.4.x
   workflow_dispatch:
 
 jobs:

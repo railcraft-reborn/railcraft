@@ -1,4 +1,4 @@
-# Railcraft Reborn for Minecraft 26.1.x
+# Railcraft Reborn for Minecraft 26.4.x
 
 [![CI Build](https://github.com/railcraft-reborn/railcraft/actions/workflows/build.yml/badge.svg)](https://github.com/railcraft-reborn/railcraft/actions/workflows/build.yml)
 [![Crowdin](https://badges.crowdin.net/railcraft-reborn/localized.svg)](https://crowdin.com/project/railcraft-reborn)
@@ -29,7 +29,7 @@ Thanks also to [LetterN](https://github.com/LetterN) who contributed in the earl
 
 ## License
 
-Railcraft Reborn is licensed under a custom usage license tailored specifically for the project. It 
+Railcraft Reborn is licensed under a custom usage license tailored specifically for the project. It
 can be read [here](https://github.com/railcraft-reborn/railcraft/blob/1.20.x/LICENSE.md).
 
 **Note: The API is licensed under the MIT license which can be found
@@ -37,15 +37,15 @@ in `src\api\java\mods\railcraft\api\LICENSE.txt`**
 
 ### Key things to keep in mind:
 
-- You may **NOT** create works using the Railcraft Reborn source or binary without 
+- You may **NOT** create works using the Railcraft Reborn source or binary without
   permission from Sm0keySa1m0n and Edivad99 except as listed in this license.
 - You may **NOT** create derivative Jars from Railcraft Reborn source to distribute to other users.
 - You **MAY** use snippets of the Railcraft Reborn source in your own projects, but
   only if your project consists of less than 25% of Railcraft Reborn derived code.
-  You must credit Railcraft Reborn for any code used, including a link to the 
-  GitHub repository. Put this in your class file headers that contain Railcraft code, in your 
+  You must credit Railcraft Reborn for any code used, including a link to the
+  GitHub repository. Put this in your class file headers that contain Railcraft code, in your
   readme, and on the main download page.
-- You may **NOT** use Railcraft Reborn art assets in other projects **unless** the project is 
+- You may **NOT** use Railcraft Reborn art assets in other projects **unless** the project is
   intended to operate alongside Railcraft Reborn.
   Examples are addons, resource packs and inter-mod integrations.
 - You **MAY** fork and edit the GitHub repository for the purpose of contributing to the project.
