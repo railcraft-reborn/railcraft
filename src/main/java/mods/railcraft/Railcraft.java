@@ -371,19 +371,20 @@ public class Railcraft {
   }
 
   private void handleGatherData(GatherDataEvent.Client event) {
-    event.createBlockAndItemTags(RailcraftBlockTagsProvider::new, RailcraftItemTagsProvider::new);
-    event.createProvider(RailcraftFluidTagsProvider::new);
-    event.createProvider(RailcraftPoiTypeTagsProvider::new);
-    event.createProvider(RailcraftLootModifierProvider::new);
-    event.createProvider(RailcraftDamageTypeTagsProvider::new);
-    event.createProvider(RailcraftDataMapProvider::new);
-    event.createProvider(RailcraftModelProvider::new);
-    event.createProvider(RailcraftLanguageProvider::new);
-    event.createProvider(RailcraftSoundsProvider::new);
-    event.createProvider(RailcraftSpriteSourceProvider::new);
-    event.createProvider(RailcraftParticleProvider::new);
+    event.addProvider(RailcraftBlockTagsProvider::new);
+    event.addProvider(RailcraftItemTagsProvider::new);
+    event.addProvider(RailcraftFluidTagsProvider::new);
+    event.addProvider(RailcraftPoiTypeTagsProvider::new);
+    event.addProvider(RailcraftLootModifierProvider::new);
+    event.addProvider(RailcraftDamageTypeTagsProvider::new);
+    event.addProvider(RailcraftDataMapProvider::new);
+    event.addProvider(RailcraftModelProvider::new);
+    event.addProvider(RailcraftLanguageProvider::new);
+    event.addProvider(RailcraftSoundsProvider::new);
+    event.addProvider(RailcraftSpriteSourceProvider::new);
+    event.addProvider(RailcraftParticleProvider::new);
     // Must come after the trades themselves, so that the pools can resolve them
-    event.createProvider(RailcraftVillagerTradeTagsProvider::new);
+    event.addProvider(RailcraftVillagerTradeTagsProvider::new);
   }
 
   private void registerChunkControllers(RegisterTicketControllersEvent event) {

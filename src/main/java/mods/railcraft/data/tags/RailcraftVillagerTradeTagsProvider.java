@@ -2,7 +2,6 @@ package mods.railcraft.data.tags;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.tags.RailcraftTags;
 import mods.railcraft.world.entity.npc.RailcraftVillagerTrades;
 import net.minecraft.core.HolderLookup;
@@ -18,7 +17,7 @@ public class RailcraftVillagerTradeTagsProvider extends TagsProvider<VillagerTra
 
   public RailcraftVillagerTradeTagsProvider(PackOutput output,
       CompletableFuture<HolderLookup.Provider> registries) {
-    super(output, Registries.VILLAGER_TRADE, registries, RailcraftConstants.ID);
+    super(output, Registries.VILLAGER_TRADE, registries);
   }
 
   @Override

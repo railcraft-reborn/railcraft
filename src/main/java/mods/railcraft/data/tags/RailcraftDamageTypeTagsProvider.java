@@ -1,7 +1,6 @@
 package mods.railcraft.data.tags;
 
 import java.util.concurrent.CompletableFuture;
-import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.world.damagesource.RailcraftDamageType;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -12,7 +11,7 @@ public class RailcraftDamageTypeTagsProvider extends DamageTypeTagsProvider {
 
   public RailcraftDamageTypeTagsProvider(PackOutput packOutput,
       CompletableFuture<HolderLookup.Provider> registries) {
-    super(packOutput, registries, RailcraftConstants.ID);
+    super(packOutput, registries);
   }
 
   @Override

@@ -1,30 +1,30 @@
 package mods.railcraft.data.tags;
 
 import java.util.concurrent.CompletableFuture;
-import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.tags.RailcraftTags;
 import mods.railcraft.world.item.RailcraftItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.BlockItemTagsProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 
-public class RailcraftItemTagsProvider extends BlockTagCopyingItemTagProvider {
+public class RailcraftItemTagsProvider extends ItemTagsProvider {
 
   public RailcraftItemTagsProvider(PackOutput packOutput,
-      CompletableFuture<HolderLookup.Provider> registries,
-      CompletableFuture<TagLookup<Block>> blockTags) {
-    super(packOutput, registries, blockTags, RailcraftConstants.ID);
+      CompletableFuture<HolderLookup.Provider> registries) {
+    super(packOutput, registries);
   }
 
   @Override
   protected void addTags(HolderLookup.Provider registries) {
+    new RailcraftBlockItemTagsProvider(
+        tagId -> BlockItemTagsProvider.wrapForItems(this.tag(tagId.item()))).run();
     this.tag(Tags.Items.INGOTS)
         .addTag(RailcraftTags.Items.STEEL_INGOT)
         .addTag(RailcraftTags.Items.TIN_INGOT)
@@ -301,40 +301,6 @@ public class RailcraftItemTagsProvider extends BlockTagCopyingItemTagProvider {
     this.tag(RailcraftTags.Items.SLAG).add(RailcraftItems.SLAG.key());
 
     this.addBackpackTags();
-
-    this.copy(RailcraftTags.BlockItems.IRON_TANK_WALL);
-    this.copy(RailcraftTags.BlockItems.IRON_TANK_GAUGE);
-    this.copy(RailcraftTags.BlockItems.IRON_TANK_VALVE);
-    this.copy(RailcraftTags.BlockItems.STEEL_TANK_WALL);
-    this.copy(RailcraftTags.BlockItems.STEEL_TANK_GAUGE);
-    this.copy(RailcraftTags.BlockItems.STEEL_TANK_VALVE);
-    this.copy(RailcraftTags.BlockItems.POST);
-    this.copy(RailcraftTags.BlockItems.STRENGTHENED_GLASS);
-    this.copy(RailcraftTags.BlockItems.LEAD_ORE);
-    this.copy(RailcraftTags.BlockItems.NICKEL_ORE);
-    this.copy(RailcraftTags.BlockItems.SILVER_ORE);
-    this.copy(RailcraftTags.BlockItems.SULFUR_ORE);
-    this.copy(RailcraftTags.BlockItems.TIN_ORE);
-    this.copy(RailcraftTags.BlockItems.ZINC_ORE);
-    this.copy(RailcraftTags.BlockItems.SALTPETER_ORE);
-
-    this.copy(Tags.BlockItems.ORE_RATES_SINGULAR);
-    this.copy(Tags.BlockItems.ORE_RATES_DENSE);
-    this.copy(Tags.BlockItems.ORES);
-    this.copy(Tags.BlockItems.ORES_IN_GROUND_STONE);
-    this.copy(Tags.BlockItems.ORES_IN_GROUND_DEEPSLATE);
-    this.copy(Tags.BlockItems.ORES_IN_GROUND_NETHERRACK);
-
-    this.copy(RailcraftTags.BlockItems.ABANDONED_TRACK);
-    this.copy(RailcraftTags.BlockItems.ELECTRIC_TRACK);
-    this.copy(RailcraftTags.BlockItems.HIGH_SPEED_TRACK);
-    this.copy(RailcraftTags.BlockItems.HIGH_SPEED_ELECTRIC_TRACK);
-    this.copy(RailcraftTags.BlockItems.IRON_TRACK);
-    this.copy(RailcraftTags.BlockItems.REINFORCED_TRACK);
-    this.copy(RailcraftTags.BlockItems.STRAP_IRON_TRACK);
-
-    RailcraftTags.BlockItems.DECORATIVE_MATERIALS.forEach(this::copy);
-    this.copy(RailcraftTags.BlockItems.DETECTOR);
 
     // TOOLS
     this.tag(Tags.Items.TOOLS_SHEAR).add(RailcraftItems.STEEL_SHEARS.key());

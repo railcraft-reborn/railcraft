@@ -1,7 +1,6 @@
 package mods.railcraft.data.tags;
 
 import java.util.concurrent.CompletableFuture;
-import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.world.entity.ai.village.poi.RailcraftPoiTypes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -12,7 +11,7 @@ public class RailcraftPoiTypeTagsProvider extends PoiTypeTagsProvider {
 
   public RailcraftPoiTypeTagsProvider(PackOutput packOutput,
       CompletableFuture<HolderLookup.Provider> registries) {
-    super(packOutput, registries, RailcraftConstants.ID);
+    super(packOutput, registries);
   }
 
   @Override

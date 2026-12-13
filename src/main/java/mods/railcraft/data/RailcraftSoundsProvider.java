@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 public class RailcraftSoundsProvider extends SoundDefinitionsProvider {
 
   public RailcraftSoundsProvider(PackOutput packOutput) {
-    super(packOutput, RailcraftConstants.ID);
+    super(packOutput);
   }
 
   @Override

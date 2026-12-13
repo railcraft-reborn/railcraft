@@ -2,7 +2,6 @@ package mods.railcraft.data.loot;
 
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
-import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.data.loot.packs.RailcraftChestLoot;
 import mods.railcraft.loot.DungeonLootModifier;
 import net.minecraft.core.Holder;
@@ -20,7 +19,7 @@ public class RailcraftLootModifierProvider extends GlobalLootModifierProvider {
 
   public RailcraftLootModifierProvider(PackOutput output,
       CompletableFuture<HolderLookup.Provider> registries) {
-    super(output, registries, RailcraftConstants.ID);
+    super(output, registries);
   }
 
   @Override

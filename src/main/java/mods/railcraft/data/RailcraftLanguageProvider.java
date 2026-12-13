@@ -28,7 +28,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 public class RailcraftLanguageProvider extends LanguageProvider {
 
   public RailcraftLanguageProvider(PackOutput packOutput) {
-    super(packOutput, RailcraftConstants.ID, "en_us");
+    super(packOutput, "en_us");
   }
 
   @Override

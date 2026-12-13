@@ -18,7 +18,6 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 import com.mojang.math.Quadrant;
-import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.api.track.ArrowDirection;
 import mods.railcraft.client.color.item.LocomotiveColor;
 import mods.railcraft.client.renderer.blockentity.VoidChestRenderer;
@@ -131,7 +130,7 @@ import net.minecraft.world.level.block.state.properties.RailShape;
 
 public class RailcraftModelProvider extends ModelProvider {
   public RailcraftModelProvider(PackOutput packOutput) {
-    super(packOutput, RailcraftConstants.ID);
+    super(packOutput);
   }
 
   @Override

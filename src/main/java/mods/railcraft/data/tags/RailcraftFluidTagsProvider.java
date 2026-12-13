@@ -1,7 +1,6 @@
 package mods.railcraft.data.tags;
 
 import java.util.concurrent.CompletableFuture;
-import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.tags.RailcraftTags;
 import mods.railcraft.world.level.material.RailcraftFluids;
 import net.minecraft.core.HolderLookup;
@@ -13,7 +12,7 @@ public class RailcraftFluidTagsProvider extends FluidTagsProvider {
 
   public RailcraftFluidTagsProvider(PackOutput packOutput,
       CompletableFuture<HolderLookup.Provider> registries) {
-    super(packOutput, registries, RailcraftConstants.ID);
+    super(packOutput, registries);
   }
 
   @Override
