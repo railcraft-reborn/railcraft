@@ -42,7 +42,9 @@ public class RailcraftLanguageProvider extends LanguageProvider {
     this.add(Translations.Tab.RAILCRAFT_DECORATIVE_BLOCKS, RailcraftConstants.NAME + " Decorative Blocks");
 
     this.add("fml.menu.mods.info.displayname." + RailcraftConstants.ID, RailcraftConstants.NAME);
+    // TODO: Remove in 26.4 the fml key
     this.add("fml.menu.mods.info.description." + RailcraftConstants.ID, "Redefine your rails");
+    this.add("neoforge.screen.mods.info.description." + RailcraftConstants.ID, "Redefine your rails");
 
     this.blockTranslations();
     this.itemTranslations();
