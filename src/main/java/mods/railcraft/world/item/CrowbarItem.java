@@ -179,7 +179,7 @@ public class CrowbarItem extends Item implements Crowbar {
 
   private static void checkBlock(ServerLevel level, int enchantmentLevel, BlockPos pos, Player player) {
     var state = level.getBlockState(pos);
-    if (player.hasCorrectToolForDrops(state)) {
+    if (player.hasCorrectToolForDrops(state, level, pos)) {
       removeExtraBlocks(level, enchantmentLevel - 1, pos, player);
     }
   }
