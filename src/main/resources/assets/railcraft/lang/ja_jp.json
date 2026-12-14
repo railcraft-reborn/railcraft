@@ -732,7 +732,6 @@
   "manual.railcraft.routing_table.page.5": "条件のキーワード：\n  Rider=<type>[:<qualifier>]\n    乗客が一致する場合trueになります\n        シンプルなタイプ：\n          any, none, mob, animal, unnamed\n        修飾子を使用できるタイプ：\n          player, named, entity\n        正規表現を使用できるタイプ：\n          player, named\n        例についてはGitHub Issue #844を\n        参照してください\n",
   "manual.railcraft.routing_table.page.6": "条件のキーワード：\n  Color=<primary>,<secondary>\n    機関車の主色と副色が\n    一致する場合trueになります。\n    \"Any\"をワイルドカードとして受け入れます。\n    色：Black, Red, Green, Brown, Blue,\n    Purple, Cyan, LightGray, Gray, Pink, Lime,\n    Yellow, LightBlue, Magenta,  Orange, White\n  NeedsRefuel=<true/false>\n    もし機関車の燃料や水が不足している場合、\n    機関車を迂回させます。\n",
   "manual.railcraft.routing_table.page.7": "条件のキーワード：\n  Redstone=<true/false>\n    経路ブロックにレッドストーン信号が\n    入力されている場合trueになります。\n",
-  "manual.railcraft.routing_table.page.8": "条件のキーワード：\n  Loco=<string>\n    機関車がパラメータ文字列に\n    一致する場合trueになります。\n    受け入れられる文字列：\n    electric（電気）, steam（蒸気）,\n    creative（クリエイティブ）, none（なし）。\n    パラメータにnoneを使用すると、\n    機関車が存在しない場合のみtrueを返します。\n",
   "manual.railcraft.routing_table.page.9": "サンプルスクリプト：\n  Dest=TheFarLands\n  Color=Black,Red\n  AND\n  NOT\n  Owner=Steve\n  Dest=SecretHideout/OceanEntrance\n",
   "railcraft.configuration.boreDestroysBlocks": "掘進機によるブロック破壊",
   "railcraft.configuration.boreMinesAllBlocks": "掘進機によるブロック採掘",
