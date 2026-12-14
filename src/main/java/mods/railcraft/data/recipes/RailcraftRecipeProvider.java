@@ -1273,7 +1273,8 @@ public class RailcraftRecipeProvider extends RecipeProvider {
         .unlockedBy(getHasName(RailcraftItems.VOID_DUST), has(RailcraftItems.VOID_DUST))
         .save(output);
 
-    RailcraftSpecialRecipeBuilder.special(PatchouliBookCrafting::new)
+    RailcraftSpecialRecipeBuilder
+        .special(() -> new PatchouliBookCrafting(new ItemStackTemplate(Items.BOOK)))
         .save(output.withConditions(modLoaded(PatchouliAPI.MOD_ID)), "patchouli_book_crafting");
   }
 
