@@ -81,44 +81,84 @@ public class RollingStockImpl implements RollingStock, ValueIOSerializable {
 
   @Override
   public boolean hasLink(Side side) {
-    return switch (side) {
-      case FRONT -> this.frontLink != null;
-      case BACK -> this.backLink != null;
-    };
+    return this.linkAt(side).isPresent();
   }
 
   @Override
   public Optional<RollingStock> linkAt(Side side) {
     this.resolveLinks();
-    return Optional.ofNullable(switch (side) {
+    return Optional.ofNullable(this.getLink(side));
+  }
+
+  @Nullable
+  private RollingStock getLink(Side side) {
+    return switch (side) {
       case FRONT -> this.frontLink;
       case BACK -> this.backLink;
-    });
+    };
   }
 
   private void setLink(Side side, @Nullable RollingStock minecart) {
     switch (side) {
-      case FRONT -> this.frontLink = minecart;
-      case BACK -> this.backLink = minecart;
+      case FRONT -> {
+        this.frontLink = minecart;
+        this.unresolvedFrontLink = null;
+      }
+      case BACK -> {
+        this.backLink = minecart;
+        this.unresolvedBackLink = null;
+      }
     }
   }
 
-  private void resolveLinks() {
-    if (this.unresolvedBackLink != null) {
-      this.resolveLink(this.unresolvedBackLink)
-          .ifPresent(cart -> {
-            this.backLink = cart;
-            this.unresolvedBackLink = null;
-          });
-    }
+  @Nullable
+  private UUID getUnresolvedLink(Side side) {
+    return switch (side) {
+      case FRONT -> this.unresolvedFrontLink;
+      case BACK -> this.unresolvedBackLink;
+    };
+  }
 
-    if (this.unresolvedFrontLink != null) {
-      this.resolveLink(this.unresolvedFrontLink)
-          .ifPresent(cart -> {
-            this.frontLink = cart;
-            this.unresolvedFrontLink = null;
-          });
+  private void resolveLinks() {
+    if (this.minecart.level().isClientSide()) {
+      return;
     }
+    for (var side : Side.values()) {
+      this.refreshStaleLink(side);
+    }
+    for (var side : Side.values()) {
+      var minecartId = this.getUnresolvedLink(side);
+      if (minecartId != null) {
+        this.resolveLink(side, minecartId);
+      }
+    }
+  }
+
+  private void refreshStaleLink(Side side) {
+    var link = this.getLink(side);
+    if (link == null || !link.entity().isRemoved()) {
+      return;
+    }
+    var reason = link.entity().getRemovalReason();
+    if (reason == null || reason.shouldDestroy()) {
+      this.setLink(side, null);
+      return;
+    }
+    var minecartId = link.entity().getUUID();
+    if (((ServerLevel) this.minecart.level()).getEntity(minecartId) == null) {
+      return;
+    }
+    this.resolveLink(side, minecartId);
+    if (this.getLink(side) == link) {
+      // The new instance is here but no longer linked with this one.
+      this.setLink(side, null);
+    }
+  }
+
+  private void resolveLink(Side side, UUID minecartId) {
+    this.resolveLink(minecartId)
+        .filter(cart -> cart != this.getLink(side.opposite()))
+        .ifPresent(cart -> this.setLink(side, cart));
   }
 
   private Optional<RollingStock> resolveLink(UUID minecartId) {

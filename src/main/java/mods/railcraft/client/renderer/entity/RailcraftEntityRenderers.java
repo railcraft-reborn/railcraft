@@ -3,6 +3,7 @@ package mods.railcraft.client.renderer.entity;
 import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.client.renderer.entity.cart.BedMinecartRenderer;
 import mods.railcraft.client.renderer.entity.cart.CargoMinecartRenderer;
+import mods.railcraft.client.renderer.entity.cart.DieselLocomotiveRenderer;
 import mods.railcraft.client.renderer.entity.cart.ElectricLocomotiveRenderer;
 import mods.railcraft.client.renderer.entity.cart.EnergyMinecartRenderer;
 import mods.railcraft.client.renderer.entity.cart.SteamLocomotiveRenderer;
@@ -51,6 +52,8 @@ public class RailcraftEntityRenderers {
         SteamLocomotiveRenderer::new);
     deferredRegister.registerRenderer(RailcraftEntityTypes.ELECTRIC_LOCOMOTIVE,
         ElectricLocomotiveRenderer::new);
+    deferredRegister.registerRenderer(RailcraftEntityTypes.DIESEL_LOCOMOTIVE,
+        DieselLocomotiveRenderer::new);
     deferredRegister.registerRenderer(RailcraftEntityTypes.TUNNEL_BORE,
         TunnelBoreRenderer::new);
     deferredRegister.registerRenderer(RailcraftEntityTypes.FIRESTONE,

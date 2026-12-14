@@ -418,6 +418,7 @@ public class RailcraftItemTagsProvider extends ItemTagsProvider {
         .add(RailcraftItems.TUNNEL_BORE.key())
         .add(RailcraftItems.STEAM_LOCOMOTIVE.key())
         .add(RailcraftItems.ELECTRIC_LOCOMOTIVE.key())
+        .add(RailcraftItems.DIESEL_LOCOMOTIVE.key())
         .add(RailcraftItems.CREATIVE_LOCOMOTIVE.key());
     this.tag(RailcraftTags.Items.TRACKMAN_BACKPACK_REJECT);
 

@@ -37,6 +37,8 @@ public class RailcraftMenuScreens {
         CreativeLocomotiveScreen::new);
     deferredRegister.registerScreen(RailcraftMenuTypes.ELECTRIC_LOCOMOTIVE,
         ElectricLocomotiveScreen::new);
+    deferredRegister.registerScreen(RailcraftMenuTypes.DIESEL_LOCOMOTIVE,
+        DieselLocomotiveScreen::new);
     deferredRegister.registerScreen(RailcraftMenuTypes.STEAM_LOCOMOTIVE,
         SteamLocomotiveScreen::new);
     deferredRegister.registerScreen(RailcraftMenuTypes.MANUAL_ROLLING_MACHINE,

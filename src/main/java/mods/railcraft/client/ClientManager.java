@@ -137,6 +137,8 @@ public class ClientManager {
           loco -> loco.isRunning() ? 12 : 0);
       DynamicLightHandlers.registerDynamicLightHandler(RailcraftEntityTypes.ELECTRIC_LOCOMOTIVE.get(),
           loco -> loco.isRunning() ? Math.round(loco.getLightLevel()) : 0);
+      DynamicLightHandlers.registerDynamicLightHandler(RailcraftEntityTypes.DIESEL_LOCOMOTIVE.get(),
+          loco -> loco.isRunning() ? 12 : 0);
     }
   }
 

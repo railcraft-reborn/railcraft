@@ -64,6 +64,7 @@ public class RailcraftVillagerTrades {
   private static final List<DeferredItem<?>> EXPENSIVE_CARTS = List.of(
       RailcraftItems.ELECTRIC_LOCOMOTIVE,
       RailcraftItems.STEAM_LOCOMOTIVE,
+      RailcraftItems.DIESEL_LOCOMOTIVE,
       RailcraftItems.WORLD_SPIKE,
       RailcraftItems.VOID_CHEST_MINECART,
       RailcraftItems.TRACK_LAYER,

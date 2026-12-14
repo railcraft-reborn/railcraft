@@ -9,6 +9,7 @@ import mods.railcraft.world.entity.vehicle.TrackRelayer;
 import mods.railcraft.world.entity.vehicle.TrackUndercutter;
 import mods.railcraft.world.entity.vehicle.TunnelBore;
 import mods.railcraft.world.entity.vehicle.locomotive.CreativeLocomotive;
+import mods.railcraft.world.entity.vehicle.locomotive.DieselLocomotive;
 import mods.railcraft.world.entity.vehicle.locomotive.ElectricLocomotive;
 import mods.railcraft.world.entity.vehicle.locomotive.SteamLocomotive;
 import mods.railcraft.world.inventory.detector.AdvancedDetectorMenu;
@@ -113,6 +114,10 @@ public class RailcraftMenuTypes {
   public static final DeferredHolder<MenuType<?>, MenuType<ElectricLocomotiveMenu>> ELECTRIC_LOCOMOTIVE =
       deferredRegister.register("electric_locomotive",
           () -> entityMenu(ElectricLocomotive.class, ElectricLocomotiveMenu::new));
+
+  public static final DeferredHolder<MenuType<?>, MenuType<DieselLocomotiveMenu>> DIESEL_LOCOMOTIVE =
+      deferredRegister.register("diesel_locomotive",
+          () -> entityMenu(DieselLocomotive.class, DieselLocomotiveMenu::new));
 
   public static final DeferredHolder<MenuType<?>, MenuType<SteamLocomotiveMenu>> STEAM_LOCOMOTIVE =
       deferredRegister.register("steam_locomotive",

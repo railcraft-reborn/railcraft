@@ -25,5 +25,9 @@ public class RailcraftFluidTagsProvider extends FluidTagsProvider {
         .add(RailcraftFluids.STEAM.key());
     this.tag(RailcraftTags.Fluids.CREOSOTE)
         .add(RailcraftFluids.CREOSOTE.key());
+    this.tag(RailcraftTags.Fluids.DIESEL_LOCOMOTIVE_FUEL)
+        .addOptionalTag(RailcraftTags.Fluids.DIESEL)
+        .addOptionalTag(RailcraftTags.Fluids.BIODIESEL)
+        .addOptionalTag(RailcraftTags.Fluids.ETHENE);
   }
 }

@@ -1253,7 +1253,8 @@ public class RailcraftRecipeProvider extends RecipeProvider {
         .unlockedBy(getHasName(RailcraftItems.VOID_DUST), has(RailcraftItems.VOID_DUST.get()))
         .save(output);
 
-    RailcraftSpecialRecipeBuilder.special(PatchouliBookCrafting::new)
+    RailcraftSpecialRecipeBuilder
+        .special(() -> new PatchouliBookCrafting(new ItemStackTemplate(Items.BOOK)))
         .save(output.withConditions(modLoaded(PatchouliAPI.MOD_ID)), "patchouli_book_crafting");
   }
 
@@ -1344,6 +1345,20 @@ public class RailcraftRecipeProvider extends RecipeProvider {
         .define('e', RailcraftTags.Items.STEEL_GEAR)
         .define('f', Items.MINECART)
         .unlockedBy(getHasName(Items.MINECART), has(Items.MINECART))
+        .save(output);
+
+    shaped(RecipeCategory.MISC, RailcraftItems.DIESEL_LOCOMOTIVE.get())
+        .pattern("abb")
+        .pattern("cdc")
+        .pattern("efe")
+        .define('a', Items.REDSTONE_LAMP)
+        .define('b', RailcraftTags.Items.STEEL_PLATE)
+        .define('c', Items.PISTON)
+        .define('d', RailcraftItems.FLUID_FUELED_FIREBOX.get())
+        .define('e', RailcraftTags.Items.STEEL_GEAR)
+        .define('f', RailcraftItems.TANK_MINECART.get())
+        .unlockedBy(getHasName(RailcraftItems.TANK_MINECART.get()),
+            has(RailcraftItems.TANK_MINECART.get()))
         .save(output);
 
     RailcraftSpecialRecipeBuilder.special(LocomotivePaintingRecipe::new)

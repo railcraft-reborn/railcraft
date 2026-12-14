@@ -13,6 +13,10 @@ public class RailcraftModelLayers {
   public static final ModelLayerLocation ELECTRIC_LOCOMOTIVE_SNOW =
       register("electric_locomotive_snow");
 
+  public static final ModelLayerLocation DIESEL_LOCOMOTIVE = register("diesel_locomotive");
+  public static final ModelLayerLocation DIESEL_LOCOMOTIVE_SNOW =
+      register("diesel_locomotive_snow");
+
   public static final ModelLayerLocation STEAM_LOCOMOTIVE = register("steam_locomotive");
   public static final ModelLayerLocation STEAM_LOCOMOTIVE_SNOW = register("steam_locomotive_snow");
 
@@ -22,6 +26,9 @@ public class RailcraftModelLayers {
 
   public static final ModelLayerLocation ELECTRIC_LOCOMOTIVE_LAMP =
       register("electric_locomotive_lamp");
+
+  public static final ModelLayerLocation DIESEL_LOCOMOTIVE_LAMP =
+      register("diesel_locomotive_lamp");
 
   public static final ModelLayerLocation MAINTENANCE_LAMP = register("maintenance_lamp");
   public static final ModelLayerLocation MAINTENANCE = register("maintenance");

@@ -17,6 +17,7 @@ public class LocomotiveCondition {
     Predicate<Locomotive> predicate = switch (statement.value().toLowerCase(Locale.ROOT)) {
       case "electric" -> loco -> loco.getType() == RailcraftEntityTypes.ELECTRIC_LOCOMOTIVE.get();
       case "steam" -> loco -> loco.getType() == RailcraftEntityTypes.STEAM_LOCOMOTIVE.get();
+      case "diesel" -> loco -> loco.getType() == RailcraftEntityTypes.DIESEL_LOCOMOTIVE.get();
       case "creative" -> loco -> loco.getType() == RailcraftEntityTypes.CREATIVE_LOCOMOTIVE.get();
       case "none" -> null;
       default -> throw new IllegalArgumentException("Unexpected value: " + statement.value());
