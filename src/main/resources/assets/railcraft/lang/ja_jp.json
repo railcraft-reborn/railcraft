@@ -733,6 +733,7 @@
   "manual.railcraft.routing_table.page.6": "条件のキーワード：\n  Color=<primary>,<secondary>\n    機関車の主色と副色が\n    一致する場合trueになります。\n    \"Any\"をワイルドカードとして受け入れます。\n    色：Black, Red, Green, Brown, Blue,\n    Purple, Cyan, LightGray, Gray, Pink, Lime,\n    Yellow, LightBlue, Magenta,  Orange, White\n  NeedsRefuel=<true/false>\n    もし機関車の燃料や水が不足している場合、\n    機関車を迂回させます。\n",
   "manual.railcraft.routing_table.page.7": "条件のキーワード：\n  Redstone=<true/false>\n    経路ブロックにレッドストーン信号が\n    入力されている場合trueになります。\n",
   "manual.railcraft.routing_table.page.9": "サンプルスクリプト：\n  Dest=TheFarLands\n  Color=Black,Red\n  AND\n  NOT\n  Owner=Steve\n  Dest=SecretHideout/OceanEntrance\n",
+  "neoforge.screen.mods.info.description.railcraft": "レールの再定義",
   "railcraft.configuration.boreDestroysBlocks": "掘進機によるブロック破壊",
   "railcraft.configuration.boreMinesAllBlocks": "掘進機によるブロック採掘",
   "railcraft.configuration.boreMiningSpeedMultiplier": "掘進機の採掘速度倍率",

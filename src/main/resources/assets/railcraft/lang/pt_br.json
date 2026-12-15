@@ -730,6 +730,7 @@
   "manual.railcraft.routing_table.page.6": "Palavras-chave de Condição:\n  Color=<primary>,<secondary>\n    Verdadeiro se as cores primária\n    e secundária da Locomotiva corresponderem.\n    Aceita \"Any\" como curinga.\n    Cores: Black, Red, Green, Brown, Blue,\n    Purple, Cyan, LightGray, Gray, Pink, Lime,\n    Yellow, LightBlue, Magenta, Orange, White\n  NeedsRefuel=<true/false>\n    Se a Locomotiva estiver com pouco Combustível\n    ou Água, isso a desviará.\n",
   "manual.railcraft.routing_table.page.7": "Palavras-chave de Condição:\n  Redstone=<true/false>\n    Verdadeiro se o Bloco de Roteamento\n    estiver sendo energizado por Redstone.\n",
   "manual.railcraft.routing_table.page.9": "Exemplo de Script:\n  Dest=AsTerrasDistantes\n  Color=Black,Red\n  AND\n  NOT\n  Owner=Steve\n  Dest=EsconderijoSecreto/EntradaOceano\n",
+  "neoforge.screen.mods.info.description.railcraft": "Redefina seus trilhos",
   "railcraft.configuration.boreDestroysBlocks": "Tuneladora destrói blocos",
   "railcraft.configuration.boreMinesAllBlocks": "Tuneladora minera todos os blocos",
   "railcraft.configuration.boreMiningSpeedMultiplier": "Multiplicador de velocidade de mineração da Tuneladora",

@@ -730,6 +730,7 @@
   "manual.railcraft.routing_table.page.6": "Ключові слова умов:\n  Color=<основний>,<додатковий>\n    True, якщо основний\n    і додатковий кольори локомотива збігаються.\n    Приймає \"Any\" як універсальний символ.\n    Кольори: Black, Red, Green, Brown, Blue,\n    Purple, Cyan, LightGray, Gray, Pink, Lime,\n    Yellow, LightBlue, Magenta, Orange, White\n  NeedsRefuel=<true/false>\n    Якщо у локомотива закінчується Паливо\n    або Вода, це перенаправить його.\n",
   "manual.railcraft.routing_table.page.7": "Ключові слова умов:\n  Redstone=<true/false>\n    True, якщо блок маршрутизації\n    живиться від редстоуну.\n",
   "manual.railcraft.routing_table.page.9": "Приклад скрипту:\n  Dest=TheFarLands\n  Color=Black,Red\n  AND\n  NOT\n  Owner=Steve\n  Dest=SecretHideout/OceanEntrance\n",
+  "neoforge.screen.mods.info.description.railcraft": "Переосмисліть свої рейки",
   "railcraft.configuration.boreDestroysBlocks": "Бур руйнує блоки",
   "railcraft.configuration.boreMinesAllBlocks": "Бур видобуває всі блоки",
   "railcraft.configuration.boreMiningSpeedMultiplier": "Множник швидкості видобутку бура",

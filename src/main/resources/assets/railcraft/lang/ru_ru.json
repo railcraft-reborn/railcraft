@@ -721,6 +721,7 @@
   "manual.railcraft.routing_table.page.6": "Ключевые слова:\n  Color=<primary>,<secondary>\n    Истина если совпадает основной и\n    вторичный цвета.\n    Принимает \"Any\" у wildcard.\n    Цвета: Black, Red, Green, Brown, Blue,\n    Purple, Cyan, LightGray, Gray, Pink, Lime,\n    Yellow, LightBlue, Magenta, Orange, White\n  NeedsRefuel=<true/false>\n    Истина если у локомотива мало\n    топлива или воды.",
   "manual.railcraft.routing_table.page.7": "Ключевые слова:\n  Redstone=<true/false>\n    Истина если блок маршрутизации\n    запитан редстоуном.\n",
   "manual.railcraft.routing_table.page.9": "Пример скрипта:\n  Dest=TheFarLands\n  Color=Black,Red\n  AND\n  NOT\n  Owner=Steve\n  Dest=SecretHideout/OceanEntrance\n",
+  "neoforge.screen.mods.info.description.railcraft": "Обновите свои рельсы",
   "railcraft.configuration.boreDestroysBlocks": "Бур уничтожает блоки",
   "railcraft.configuration.boreMiningSpeedMultiplier": "Множитель скорости бурения",
   "railcraft.configuration.cargoBlacklist": "Чёрный список для грузов",

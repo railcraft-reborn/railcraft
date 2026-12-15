@@ -730,6 +730,7 @@
   "manual.railcraft.routing_table.page.6": "条件关键词：\n  Color=<primary>,<secondary>\n    如果机车的主要和次要颜色匹配，则为真。\n    接受“Any”作为通配符。\n    颜色：Black、Red、Green、Brown、Blue、\n    Purple、Cyan、LightGray、Gray、Pink、Lime、\n    Yellow、LightBlue、Magenta、 Orange、White\n  NeedsRefuel=<true/false>\n    如果机车的燃料或水位低，\n    它将会转移机车。\n",
   "manual.railcraft.routing_table.page.7": "条件关键字：\n  Redstone=<true/false>\n    取真当路由方块被红石激活时\n",
   "manual.railcraft.routing_table.page.9": "示例脚本:\n  Dest=TheFarLands\n  Color=Black,Red\n  AND\n  NOT\n  Owner=Steve\n  Dest=SecretHideout/OceanEntrance\n",
+  "neoforge.screen.mods.info.description.railcraft": "重新定义铁路",
   "railcraft.configuration.boreDestroysBlocks": "掘进机破坏方块",
   "railcraft.configuration.boreMinesAllBlocks": "掘进机挖掘所有方块",
   "railcraft.configuration.boreMiningSpeedMultiplier": "掘进机挖掘速度",
