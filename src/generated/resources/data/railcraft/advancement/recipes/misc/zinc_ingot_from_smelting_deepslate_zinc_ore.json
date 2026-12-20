@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_deepslate_lead_ore": {
+    "has_deepslate_zinc_ore": {
       "conditions": {
         "items": [
           {
-            "items": "railcraft:deepslate_lead_ore"
+            "items": "railcraft:deepslate_zinc_ore"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:lead_ingot_from_smelting_deepslate_lead_ore"
+        "recipe": "railcraft:zinc_ingot_from_smelting_deepslate_zinc_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_deepslate_lead_ore"
+      "has_deepslate_zinc_ore"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:lead_ingot_from_smelting_deepslate_lead_ore"
+      "railcraft:zinc_ingot_from_smelting_deepslate_zinc_ore"
     ]
   }
 }

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_nickel_ore": {
+    "has_nickel_raw": {
       "conditions": {
         "items": [
           {
-            "items": "railcraft:nickel_ore"
+            "items": "railcraft:nickel_raw"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:nickel_ingot_from_smelting_nickel_ore"
+        "recipe": "railcraft:nickel_ingot_from_smelting_nickel_raw"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_nickel_ore"
+      "has_nickel_raw"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:nickel_ingot_from_smelting_nickel_ore"
+      "railcraft:nickel_ingot_from_smelting_nickel_raw"
     ]
   }
 }

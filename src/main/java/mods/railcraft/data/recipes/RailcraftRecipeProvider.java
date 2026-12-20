@@ -29,6 +29,7 @@ import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.resources.Identifier;
@@ -40,6 +41,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
@@ -128,6 +130,7 @@ public class RailcraftRecipeProvider extends RecipeProvider {
         RailcraftItems.STANDARD_RAIL.get(), RailcraftItems.WOODEN_TIE.get());
     railsFromMaterials(RailcraftItems.STRAP_IRON_TRACK.get(), 32,
         RailcraftItems.WOODEN_RAIL.get(), RailcraftItems.WOODEN_RAILBED.get());
+    // Saved as minecraft:rail on purpose, it replaces the vanilla recipe
     railsFromMaterials(Items.RAIL, 32,
         RailcraftItems.STANDARD_RAIL.get(), RailcraftItems.WOODEN_RAILBED.get());
     railsFromMaterials(RailcraftItems.REINFORCED_TRACK.get(), 32,
@@ -752,6 +755,21 @@ public class RailcraftRecipeProvider extends RecipeProvider {
         RailcraftItems.ZINC_INGOT.get(), 1, 100, "zinc_ingot");
   }
 
+  @Override
+  protected <T extends AbstractCookingRecipe> void oreCooking(
+      AbstractCookingRecipe.Factory<T> factory, List<ItemLike> smeltables,
+      RecipeCategory craftingCategory, CookingBookCategory cookingCategory, ItemLike result,
+      float experience, int cookingTime, String group, String fromDesc) {
+    for (var item : smeltables) {
+      var name = getItemName(result) + fromDesc + "_" + getItemName(item);
+      SimpleCookingRecipeBuilder.generic(Ingredient.of(item), craftingCategory, cookingCategory,
+              result, experience, cookingTime, factory)
+          .group(group)
+          .unlockedBy(getHasName(item), has(item))
+          .save(output, RailcraftConstants.id(name).toString());
+    }
+  }
+
   private void buildTurbineParts() {
     shaped(RecipeCategory.MISC, RailcraftItems.TURBINE_DISK.get())
         .pattern("aaa")
@@ -1250,7 +1268,7 @@ public class RailcraftRecipeProvider extends RecipeProvider {
             has(RailcraftTags.Items.SALTPETER_DUST))
         .unlockedBy(getHasName(RailcraftItems.SULFUR_DUST.get()),
             has(RailcraftTags.Items.SULFUR_DUST))
-        .save(output);
+        .save(output, RailcraftConstants.id("gunpowder").toString());
 
     shapeless(RecipeCategory.MISC, RailcraftItems.VOID_DUST, 3)
         .requires(RailcraftTags.Items.COAL_DUST)

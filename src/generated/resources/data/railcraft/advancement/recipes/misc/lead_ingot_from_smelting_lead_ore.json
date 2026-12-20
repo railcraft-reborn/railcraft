@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:lead_ingot_from_blasting_lead_ore"
+        "recipe": "railcraft:lead_ingot_from_smelting_lead_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:lead_ingot_from_blasting_lead_ore"
+      "railcraft:lead_ingot_from_smelting_lead_ore"
     ]
   }
 }

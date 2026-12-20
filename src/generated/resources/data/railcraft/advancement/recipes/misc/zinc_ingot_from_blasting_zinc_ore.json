@@ -3,15 +3,15 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:tin_ingot_from_smelting_tin_raw"
+        "recipe": "railcraft:zinc_ingot_from_blasting_zinc_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_tin_raw": {
+    "has_zinc_ore": {
       "conditions": {
         "items": [
           {
-            "items": "railcraft:tin_raw"
+            "items": "railcraft:zinc_ore"
           }
         ]
       },
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_tin_raw"
+      "has_zinc_ore"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:tin_ingot_from_smelting_tin_raw"
+      "railcraft:zinc_ingot_from_blasting_zinc_ore"
     ]
   }
 }

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_deepslate_lead_ore": {
+    "has_lead_raw": {
       "conditions": {
         "items": [
           {
-            "items": "railcraft:deepslate_lead_ore"
+            "items": "railcraft:lead_raw"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:lead_ingot_from_blasting_deepslate_lead_ore"
+        "recipe": "railcraft:lead_ingot_from_blasting_lead_raw"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_deepslate_lead_ore"
+      "has_lead_raw"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:lead_ingot_from_blasting_deepslate_lead_ore"
+      "railcraft:lead_ingot_from_blasting_lead_raw"
     ]
   }
 }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:tin_ingot_from_blasting_tin_raw"
+        "recipe": "railcraft:tin_ingot_from_smelting_tin_raw"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:tin_ingot_from_blasting_tin_raw"
+      "railcraft:tin_ingot_from_smelting_tin_raw"
     ]
   }
 }

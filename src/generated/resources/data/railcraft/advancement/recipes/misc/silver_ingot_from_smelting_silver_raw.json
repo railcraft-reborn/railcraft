@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_deepslate_tin_ore": {
+    "has_silver_raw": {
       "conditions": {
         "items": [
           {
-            "items": "railcraft:deepslate_tin_ore"
+            "items": "railcraft:silver_raw"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:tin_ingot_from_blasting_deepslate_tin_ore"
+        "recipe": "railcraft:silver_ingot_from_smelting_silver_raw"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_deepslate_tin_ore"
+      "has_silver_raw"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:tin_ingot_from_blasting_deepslate_tin_ore"
+      "railcraft:silver_ingot_from_smelting_silver_raw"
     ]
   }
 }

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_deepslate_nickel_ore": {
+    "has_deepslate_lead_ore": {
       "conditions": {
         "items": [
           {
-            "items": "railcraft:deepslate_nickel_ore"
+            "items": "railcraft:deepslate_lead_ore"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:nickel_ingot_from_blasting_deepslate_nickel_ore"
+        "recipe": "railcraft:lead_ingot_from_smelting_deepslate_lead_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_deepslate_nickel_ore"
+      "has_deepslate_lead_ore"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:nickel_ingot_from_blasting_deepslate_nickel_ore"
+      "railcraft:lead_ingot_from_smelting_deepslate_lead_ore"
     ]
   }
 }

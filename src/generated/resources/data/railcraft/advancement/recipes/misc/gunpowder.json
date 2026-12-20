@@ -1,11 +1,21 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_deepslate_zinc_ore": {
+    "has_saltpeter_dust": {
       "conditions": {
         "items": [
           {
-            "items": "railcraft:deepslate_zinc_ore"
+            "items": "#c:dusts/saltpeter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sulfur_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:dusts/sulfur"
           }
         ]
       },
@@ -13,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:zinc_ingot_from_smelting_deepslate_zinc_ore"
+        "recipe": "railcraft:gunpowder"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +31,13 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_deepslate_zinc_ore"
+      "has_saltpeter_dust",
+      "has_sulfur_dust"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:zinc_ingot_from_smelting_deepslate_zinc_ore"
+      "railcraft:gunpowder"
     ]
   }
 }
