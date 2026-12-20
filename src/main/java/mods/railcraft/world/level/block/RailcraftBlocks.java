@@ -1394,6 +1394,7 @@ public class RailcraftBlocks {
           properties -> new CreosoteLiquidBlock(
               properties
                   .mapColor(MapColor.WATER)
+                  .replaceable()
                   .liquid()
                   .noCollision()
                   .strength(50.0F)
