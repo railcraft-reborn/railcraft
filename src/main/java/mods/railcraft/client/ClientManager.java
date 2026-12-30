@@ -53,6 +53,7 @@ import mods.railcraft.client.particle.ChimneyParticle;
 import mods.railcraft.client.particle.ChunkLoaderParticle;
 import mods.railcraft.client.particle.FireSparkParticle;
 import mods.railcraft.client.particle.ForceSpawnParticle;
+import mods.railcraft.client.particle.LocomotiveSmokeParticle;
 import mods.railcraft.client.particle.PumpkinParticle;
 import mods.railcraft.client.particle.SparkParticle;
 import mods.railcraft.client.particle.SteamParticle;
@@ -242,6 +243,8 @@ public class ClientManager {
 
   private static void handleParticleRegistration(RegisterParticleProvidersEvent event) {
     event.registerSpriteSet(RailcraftParticleTypes.STEAM.get(), SteamParticle.Provider::new);
+    event.registerSpriteSet(RailcraftParticleTypes.LOCOMOTIVE_SMOKE.get(),
+        LocomotiveSmokeParticle.Provider::new);
     event.registerSpriteSet(RailcraftParticleTypes.SPARK.get(), SparkParticle.Provider::new);
     event.registerSpriteSet(RailcraftParticleTypes.PUMPKIN.get(), PumpkinParticle.Provider::new);
     event.registerSpriteSet(RailcraftParticleTypes.TUNING_AURA.get(),

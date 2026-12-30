@@ -15,12 +15,15 @@ public class RailcraftParticleProvider extends ParticleDescriptionProvider {
 
   @Override
   protected void addDescriptions() {
-    this.spriteSet(RailcraftParticleTypes.STEAM.get(), RailcraftConstants.rl("steam"));
     this.spriteSet(RailcraftParticleTypes.PUMPKIN.get(), RailcraftConstants.rl("pumpkin"));
     this.spriteSet(RailcraftParticleTypes.SPARK.get(), RailcraftConstants.rl("spark"));
     this.spriteSet(RailcraftParticleTypes.FIRE_SPARK.get(),
         ResourceLocation.withDefaultNamespace("lava"));
 
+    this.spriteSet(RailcraftParticleTypes.STEAM.get(),
+        ResourceLocation.withDefaultNamespace("generic"), 8, true);
+    this.spriteSet(RailcraftParticleTypes.LOCOMOTIVE_SMOKE.get(),
+        ResourceLocation.withDefaultNamespace("generic"), 8, true);
     this.spriteSet(RailcraftParticleTypes.CHIMNEY.get(),
         ResourceLocation.withDefaultNamespace("generic"), 8, true);
     this.spriteSet(RailcraftParticleTypes.CHUNK_LOADER.get(),

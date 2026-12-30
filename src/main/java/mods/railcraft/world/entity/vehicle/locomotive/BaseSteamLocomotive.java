@@ -15,7 +15,6 @@ import mods.railcraft.world.level.material.StandardTank;
 import mods.railcraft.world.level.material.TankManager;
 import mods.railcraft.world.level.material.steam.SteamBoiler;
 import mods.railcraft.world.level.material.steam.SteamConstants;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -158,7 +157,7 @@ public abstract class BaseSteamLocomotive extends Locomotive implements FluidTra
         particle = RailcraftParticleTypes.PUMPKIN.get();
       } else {
         // smog, obviously.
-        particle = ParticleTypes.CAMPFIRE_COSY_SMOKE;
+        particle = RailcraftParticleTypes.LOCOMOTIVE_SMOKE.get();
       }
       level.addParticle(particle, x, y, z, 0, 0.02, 0);
     }

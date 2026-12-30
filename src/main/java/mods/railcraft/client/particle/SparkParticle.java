@@ -20,7 +20,7 @@ public class SparkParticle extends DimmableParticle {
 
   @Override
   public ParticleRenderType getRenderType() {
-    return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
   }
 
   public static class Provider implements ParticleProvider<SimpleParticleType> {
