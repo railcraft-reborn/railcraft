@@ -31,6 +31,9 @@ public record SetSignalCapacitorBoxMessage(
   }
 
   public static void handle(SetSignalCapacitorBoxMessage message, IPayloadContext context) {
+    if (!InteractionValidator.canInteractWithBlock(context.player(), message.blockPos)) {
+      return;
+    }
     context.player().level()
         .getBlockEntity(message.blockPos, RailcraftBlockEntityTypes.SIGNAL_CAPACITOR_BOX.get())
         .ifPresent(signalBox -> {

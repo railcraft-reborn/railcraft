@@ -2,7 +2,6 @@ package mods.railcraft.network.to_server;
 
 import io.netty.buffer.ByteBuf;
 import mods.railcraft.api.core.RailcraftConstants;
-import mods.railcraft.world.level.block.entity.RailcraftBlockEntity;
 import mods.railcraft.world.level.block.entity.RailcraftBlockEntityTypes;
 import mods.railcraft.world.level.block.entity.track.MessengerTrackBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -36,10 +35,11 @@ public record SetMessengerTrackMessage(
   }
 
   public static void handle(SetMessengerTrackMessage message, IPayloadContext context) {
-    var player = context.player();
-    player.level()
+    if (!InteractionValidator.canInteractWithBlock(context.player(), message.blockPos)) {
+      return;
+    }
+    context.player().level()
         .getBlockEntity(message.blockPos, RailcraftBlockEntityTypes.MESSENGER_TRACK.get())
-        .filter(track -> RailcraftBlockEntity.isStillValid(track, player, 64))
         .ifPresent(track -> {
           track.setMessages(message.title, message.subtitle, message.actionbar);
           track.setChanged();
