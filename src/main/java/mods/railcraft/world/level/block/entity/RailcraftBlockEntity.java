@@ -208,11 +208,12 @@ public abstract class RailcraftBlockEntity extends BlockEntity
     return this;
   }
 
-  public static boolean isStillValid(BlockEntity blockEntity, Player player, int maxDistance) {
+  public static boolean isStillValid(BlockEntity blockEntity, Player player, int maxDistanceSqr) {
     var pos = blockEntity.getBlockPos();
-    var distance = player.distanceToSqr(pos.getX(), pos.getY(), pos.getZ());
+    var distanceSqr = player.distanceToSqr(pos.getX(), pos.getY(), pos.getZ());
+    var level = blockEntity.getLevel();
     return !blockEntity.isRemoved()
-        && blockEntity.getLevel().getBlockEntity(pos).equals(blockEntity)
-        && distance <= maxDistance;
+        && level != null && level.getBlockEntity(pos) == blockEntity
+        && distanceSqr <= maxDistanceSqr;
   }
 }

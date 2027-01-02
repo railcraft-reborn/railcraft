@@ -1,7 +1,6 @@
 package mods.railcraft.network.to_server;
 
 import mods.railcraft.api.core.RailcraftConstants;
-import mods.railcraft.world.level.block.entity.RailcraftBlockEntity;
 import mods.railcraft.world.level.block.entity.RailcraftBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -28,10 +27,11 @@ public record SetDelayedLockingTrackMessage(
   }
 
   public static void handle(SetDelayedLockingTrackMessage message, IPayloadContext context) {
-    var player = context.player();
-    player.level()
+    if (!InteractionValidator.canInteractWithBlock(context.player(), message.blockPos)) {
+      return;
+    }
+    context.player().level()
         .getBlockEntity(message.blockPos, RailcraftBlockEntityTypes.DELAYED_LOCKING_TRACK.get())
-        .filter(track -> RailcraftBlockEntity.isStillValid(track, player, 64))
         .ifPresent(track -> {
           track.setDelay(message.delay);
           track.setChanged();
