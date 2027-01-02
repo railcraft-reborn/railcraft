@@ -13,6 +13,8 @@ public class RailcraftParticleProviders {
   public static void register(IEventBus modEventBus) {
     deferredRegister.registerSpriteRegistration(RailcraftParticleTypes.STEAM,
         SteamParticle.Provider::new);
+    deferredRegister.registerSpriteRegistration(RailcraftParticleTypes.LOCOMOTIVE_SMOKE,
+        LocomotiveSmokeParticle.Provider::new);
     deferredRegister.registerSpriteRegistration(RailcraftParticleTypes.SPARK,
         SparkParticle.Provider::new);
     deferredRegister.registerSpriteRegistration(RailcraftParticleTypes.PUMPKIN,

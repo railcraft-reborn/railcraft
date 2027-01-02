@@ -20,6 +20,9 @@ public class RailcraftParticleTypes {
   public static final DeferredHolder<ParticleType<?>, SimpleParticleType> STEAM =
       deferredRegister.register("steam", () -> new SimpleParticleType(false));
 
+  public static final DeferredHolder<ParticleType<?>, SimpleParticleType> LOCOMOTIVE_SMOKE =
+      deferredRegister.register("locomotive_smoke", () -> new SimpleParticleType(true));
+
   public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SPARK =
       deferredRegister.register("spark", () -> new SimpleParticleType(false));
 

@@ -20,7 +20,7 @@ public class SparkParticle extends DimmableParticle {
 
   @Override
   protected Layer getLayer() {
-    return Layer.TRANSLUCENT;
+    return Layer.OPAQUE;
   }
 
   public static class Provider implements ParticleProvider<SimpleParticleType> {
