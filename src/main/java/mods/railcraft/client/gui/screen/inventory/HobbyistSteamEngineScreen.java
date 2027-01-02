@@ -1,8 +1,8 @@
 package mods.railcraft.client.gui.screen.inventory;
 
-import mods.railcraft.client.gui.screen.IngameWindowScreen;
 import mods.railcraft.Translations;
 import mods.railcraft.api.core.RailcraftConstants;
+import mods.railcraft.client.gui.screen.IngameWindowScreen;
 import mods.railcraft.client.gui.screen.inventory.widget.FluidGaugeRenderer;
 import mods.railcraft.client.gui.screen.inventory.widget.GaugeRenderer;
 import mods.railcraft.world.inventory.HobbyistSteamEngineMenu;

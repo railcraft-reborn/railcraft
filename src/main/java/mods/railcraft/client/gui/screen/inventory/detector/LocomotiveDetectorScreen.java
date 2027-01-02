@@ -1,8 +1,8 @@
 package mods.railcraft.client.gui.screen.inventory.detector;
 
-import mods.railcraft.client.gui.screen.IngameWindowScreen;
 import mods.railcraft.Translations;
 import mods.railcraft.api.core.RailcraftConstants;
+import mods.railcraft.client.gui.screen.IngameWindowScreen;
 import mods.railcraft.client.gui.screen.inventory.RailcraftMenuScreen;
 import mods.railcraft.world.inventory.detector.LocomotiveDetectorMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
