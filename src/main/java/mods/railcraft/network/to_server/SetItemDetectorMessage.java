@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SetItemDetectorMessage(
@@ -21,8 +20,8 @@ public record SetItemDetectorMessage(
   public static final StreamCodec<FriendlyByteBuf, SetItemDetectorMessage> STREAM_CODEC =
       StreamCodec.composite(
           BlockPos.STREAM_CODEC, SetItemDetectorMessage::blockPos,
-          NeoForgeStreamCodecs.enumCodec(ItemDetectorBlockEntity.PrimaryMode.class), SetItemDetectorMessage::primaryMode,
-          NeoForgeStreamCodecs.enumCodec(ItemDetectorBlockEntity.FilterMode.class), SetItemDetectorMessage::filterMode,
+          ItemDetectorBlockEntity.PrimaryMode.STREAM_CODEC, SetItemDetectorMessage::primaryMode,
+          ItemDetectorBlockEntity.FilterMode.STREAM_CODEC, SetItemDetectorMessage::filterMode,
           SetItemDetectorMessage::new);
 
   @Override

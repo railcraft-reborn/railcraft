@@ -2,11 +2,10 @@ package mods.railcraft.season;
 
 import mods.railcraft.Translations;
 import mods.railcraft.api.util.EnumUtil;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.util.StringRepresentable;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 public enum Season implements StringRepresentable {
 
@@ -17,8 +16,8 @@ public enum Season implements StringRepresentable {
 
   public static final StringRepresentable.EnumCodec<Season> CODEC =
       StringRepresentable.fromEnum(Season::values);
-  public static final StreamCodec<FriendlyByteBuf, Season> STREAM_CODEC =
-      NeoForgeStreamCodecs.enumCodec(Season.class);
+  public static final EnumStreamCodec<Season> STREAM_CODEC =
+      ByteBufCodecs.enumCodec(Season.class, Season::ordinal);
   private final String name;
   private final String translationKey;
 

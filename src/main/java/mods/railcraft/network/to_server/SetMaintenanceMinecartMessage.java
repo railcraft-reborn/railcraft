@@ -6,7 +6,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SetMaintenanceMinecartMessage(
@@ -18,7 +17,7 @@ public record SetMaintenanceMinecartMessage(
   public static final StreamCodec<FriendlyByteBuf, SetMaintenanceMinecartMessage> STREAM_CODEC =
       StreamCodec.composite(
           ByteBufCodecs.VAR_INT, SetMaintenanceMinecartMessage::entityId,
-          NeoForgeStreamCodecs.enumCodec(MaintenanceMinecart.Mode.class), SetMaintenanceMinecartMessage::mode,
+          MaintenanceMinecart.Mode.STREAM_CODEC, SetMaintenanceMinecartMessage::mode,
           SetMaintenanceMinecartMessage::new);
 
   @Override

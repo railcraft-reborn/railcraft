@@ -3,10 +3,11 @@ package mods.railcraft.network.to_server;
 import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.world.entity.vehicle.locomotive.Locomotive;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.vehicle.minecart.Minecart;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SetLocomotiveByKeyMessage(LocomotiveKeyBinding keyBinding) implements CustomPacketPayload {
@@ -16,7 +17,7 @@ public record SetLocomotiveByKeyMessage(LocomotiveKeyBinding keyBinding) impleme
 
   public static final StreamCodec<FriendlyByteBuf, SetLocomotiveByKeyMessage> STREAM_CODEC =
       StreamCodec.composite(
-          NeoForgeStreamCodecs.enumCodec(LocomotiveKeyBinding.class), SetLocomotiveByKeyMessage::keyBinding,
+          LocomotiveKeyBinding.STREAM_CODEC, SetLocomotiveByKeyMessage::keyBinding,
           SetLocomotiveByKeyMessage::new);
 
   public enum LocomotiveKeyBinding {
@@ -25,6 +26,9 @@ public record SetLocomotiveByKeyMessage(LocomotiveKeyBinding keyBinding) impleme
     SLOWER,
     MODE_CHANGE,
     WHISTLE;
+
+    public static final EnumStreamCodec<LocomotiveKeyBinding> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(LocomotiveKeyBinding.class, LocomotiveKeyBinding::ordinal);
   }
 
   @Override

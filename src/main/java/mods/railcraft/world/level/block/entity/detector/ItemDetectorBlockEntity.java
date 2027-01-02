@@ -11,10 +11,10 @@ import mods.railcraft.util.container.StackFilter;
 import mods.railcraft.world.inventory.detector.ItemDetectorMenu;
 import mods.railcraft.world.level.block.entity.RailcraftBlockEntityTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -25,7 +25,6 @@ import net.minecraft.world.level.redstone.Redstone;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 public class ItemDetectorBlockEntity extends FilterDetectorBlockEntity {
 
@@ -173,8 +172,8 @@ public class ItemDetectorBlockEntity extends FilterDetectorBlockEntity {
 
     private static final StringRepresentable.EnumCodec<PrimaryMode> CODEC =
         StringRepresentable.fromEnum(PrimaryMode::values);
-    public static final StreamCodec<FriendlyByteBuf, PrimaryMode> STREAM_CODEC =
-        NeoForgeStreamCodecs.enumCodec(PrimaryMode.class);
+    public static final EnumStreamCodec<PrimaryMode> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(PrimaryMode.class, PrimaryMode::ordinal);
 
     private final String name;
 
@@ -210,8 +209,8 @@ public class ItemDetectorBlockEntity extends FilterDetectorBlockEntity {
 
     private static final StringRepresentable.EnumCodec<FilterMode> CODEC =
         StringRepresentable.fromEnum(FilterMode::values);
-    public static final StreamCodec<FriendlyByteBuf, FilterMode> STREAM_CODEC =
-        NeoForgeStreamCodecs.enumCodec(FilterMode.class);
+    public static final EnumStreamCodec<FilterMode> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(FilterMode.class, FilterMode::ordinal);
 
     private final String name;
 

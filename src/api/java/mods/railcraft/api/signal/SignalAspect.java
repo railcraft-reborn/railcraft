@@ -10,14 +10,13 @@ import org.jspecify.annotations.Nullable;
 import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.api.util.EnumUtil;
 import net.minecraft.ChatFormatting;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.component.FireworkExplosion;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 /**
  * Represents a Signal state.
@@ -52,8 +51,8 @@ public enum SignalAspect implements StringRepresentable {
 
   public static final StringRepresentable.EnumCodec<SignalAspect> CODEC =
       StringRepresentable.fromEnum(SignalAspect::values);
-  public static final StreamCodec<FriendlyByteBuf, SignalAspect> STREAM_CODEC =
-      NeoForgeStreamCodecs.enumCodec(SignalAspect.class);
+  public static final EnumStreamCodec<SignalAspect> STREAM_CODEC =
+      ByteBufCodecs.enumCodec(SignalAspect.class, SignalAspect::ordinal);
 
   private final String name;
   private final int blockLight;

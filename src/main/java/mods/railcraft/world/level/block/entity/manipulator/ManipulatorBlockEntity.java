@@ -21,11 +21,11 @@ import mods.railcraft.world.level.block.manipulator.ManipulatorBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
@@ -36,7 +36,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 public abstract class ManipulatorBlockEntity extends ContainerBlockEntity implements BlockEntityMenuProvider {
 
@@ -323,8 +322,8 @@ public abstract class ManipulatorBlockEntity extends ContainerBlockEntity implem
 
     public static final StringRepresentable.EnumCodec<TransferMode> CODEC =
         StringRepresentable.fromEnum(TransferMode::values);
-    public static final StreamCodec<FriendlyByteBuf, TransferMode> STREAM_CODEC =
-        NeoForgeStreamCodecs.enumCodec(TransferMode.class);
+    public static final EnumStreamCodec<TransferMode> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(TransferMode.class, TransferMode::ordinal);
 
     private final String name;
     private final Component label;
@@ -382,8 +381,8 @@ public abstract class ManipulatorBlockEntity extends ContainerBlockEntity implem
 
     private static final StringRepresentable.EnumCodec<RedstoneMode> CODEC =
         StringRepresentable.fromEnum(RedstoneMode::values);
-    public static final StreamCodec<FriendlyByteBuf, RedstoneMode> STREAM_CODEC =
-        NeoForgeStreamCodecs.enumCodec(RedstoneMode.class);
+    public static final EnumStreamCodec<RedstoneMode> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(RedstoneMode.class, RedstoneMode::ordinal);
 
     private final String name;
     private final Component label;

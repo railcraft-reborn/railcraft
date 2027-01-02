@@ -9,11 +9,11 @@ import mods.railcraft.world.item.component.RailcraftDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -25,7 +25,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 public class GogglesItem extends Item {
 
@@ -103,8 +102,8 @@ public class GogglesItem extends Item {
 
     public static final StringRepresentable.EnumCodec<Aura> CODEC =
         StringRepresentable.fromEnum(Aura::values);
-    public static final StreamCodec<FriendlyByteBuf, GogglesItem.Aura> STREAM_CODEC =
-        NeoForgeStreamCodecs.enumCodec(GogglesItem.Aura.class);
+    public static final EnumStreamCodec<GogglesItem.Aura> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(GogglesItem.Aura.class, GogglesItem.Aura::ordinal);
     private final String name;
     private final String translationKey;
 

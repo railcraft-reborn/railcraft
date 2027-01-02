@@ -12,6 +12,8 @@ import mods.railcraft.gui.button.ButtonState;
 import mods.railcraft.network.RailcraftDataSerializers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -146,6 +148,8 @@ public abstract class MaintenanceMinecart extends RailcraftMinecart {
 
     private static final StringRepresentable.EnumCodec<Mode> CODEC =
         StringRepresentable.fromEnum(Mode::values);
+    public static final EnumStreamCodec<Mode> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(Mode.class, Mode::ordinal);
 
     private final String name;
     private final float speed;

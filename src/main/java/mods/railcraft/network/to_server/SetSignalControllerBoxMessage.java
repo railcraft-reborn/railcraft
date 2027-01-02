@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SetSignalControllerBoxMessage(
@@ -20,8 +19,8 @@ public record SetSignalControllerBoxMessage(
   public static final StreamCodec<FriendlyByteBuf, SetSignalControllerBoxMessage> STREAM_CODEC =
       StreamCodec.composite(
           BlockPos.STREAM_CODEC, SetSignalControllerBoxMessage::blockPos,
-          NeoForgeStreamCodecs.enumCodec(SignalAspect.class), SetSignalControllerBoxMessage::defaultAspect,
-          NeoForgeStreamCodecs.enumCodec(SignalAspect.class), SetSignalControllerBoxMessage::poweredAspect,
+          SignalAspect.STREAM_CODEC, SetSignalControllerBoxMessage::defaultAspect,
+          SignalAspect.STREAM_CODEC, SetSignalControllerBoxMessage::poweredAspect,
           SetSignalControllerBoxMessage::new);
 
   @Override

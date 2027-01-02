@@ -8,7 +8,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SetSignalCapacitorBoxMessage(
@@ -22,7 +21,7 @@ public record SetSignalCapacitorBoxMessage(
       StreamCodec.composite(
           BlockPos.STREAM_CODEC, SetSignalCapacitorBoxMessage::blockPos,
           ByteBufCodecs.SHORT, SetSignalCapacitorBoxMessage::ticksToPower,
-          NeoForgeStreamCodecs.enumCodec(SignalCapacitorBoxBlockEntity.Mode.class), SetSignalCapacitorBoxMessage::mode,
+          SignalCapacitorBoxBlockEntity.Mode.STREAM_CODEC, SetSignalCapacitorBoxMessage::mode,
           SetSignalCapacitorBoxMessage::new);
 
   @Override

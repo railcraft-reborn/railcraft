@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SetItemManipulatorMessage(
@@ -22,8 +21,8 @@ public record SetItemManipulatorMessage(
   public static final StreamCodec<FriendlyByteBuf, SetItemManipulatorMessage> STREAM_CODEC =
       StreamCodec.composite(
           BlockPos.STREAM_CODEC, SetItemManipulatorMessage::blockPos,
-          NeoForgeStreamCodecs.enumCodec(ManipulatorBlockEntity.RedstoneMode.class), SetItemManipulatorMessage::redstoneMode,
-          NeoForgeStreamCodecs.enumCodec(ManipulatorBlockEntity.TransferMode.class), SetItemManipulatorMessage::transferMode,
+          ManipulatorBlockEntity.RedstoneMode.STREAM_CODEC, SetItemManipulatorMessage::redstoneMode,
+          ManipulatorBlockEntity.TransferMode.STREAM_CODEC, SetItemManipulatorMessage::transferMode,
           SetItemManipulatorMessage::new);
 
   @Override

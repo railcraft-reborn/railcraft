@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SetSwitchTrackRouterMessage(
@@ -22,8 +21,8 @@ public record SetSwitchTrackRouterMessage(
   public static final StreamCodec<FriendlyByteBuf, SetSwitchTrackRouterMessage> STREAM_CODEC =
       StreamCodec.composite(
           BlockPos.STREAM_CODEC, SetSwitchTrackRouterMessage::blockPos,
-          NeoForgeStreamCodecs.enumCodec(RouterBlockEntity.Railway.class), SetSwitchTrackRouterMessage::railway,
-          NeoForgeStreamCodecs.enumCodec(SwitchTrackRouterBlockEntity.Lock.class), SetSwitchTrackRouterMessage::lock,
+          RouterBlockEntity.Railway.STREAM_CODEC, SetSwitchTrackRouterMessage::railway,
+          SwitchTrackRouterBlockEntity.Lock.STREAM_CODEC, SetSwitchTrackRouterMessage::lock,
           SetSwitchTrackRouterMessage::new);
 
   @Override

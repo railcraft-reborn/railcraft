@@ -7,17 +7,16 @@ import mods.railcraft.client.gui.widget.button.ButtonTexture;
 import mods.railcraft.client.gui.widget.button.TexturePosition;
 import mods.railcraft.gui.button.ButtonState;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.server.players.NameAndId;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 public abstract class LockableSignalBoxBlockEntity extends AbstractSignalBoxBlockEntity
     implements Lockable {
@@ -78,8 +77,8 @@ public abstract class LockableSignalBoxBlockEntity extends AbstractSignalBoxBloc
 
     private static final StringRepresentable.EnumCodec<Lock> CODEC =
         StringRepresentable.fromEnum(Lock::values);
-    public static final StreamCodec<FriendlyByteBuf, Lock> STREAM_CODEC =
-        NeoForgeStreamCodecs.enumCodec(Lock.class);
+    public static final EnumStreamCodec<Lock> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(Lock.class, Lock::ordinal);
 
     private final String name;
     private final TexturePosition texture;

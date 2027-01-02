@@ -13,7 +13,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.server.players.NameAndId;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -27,19 +26,19 @@ public class RailcraftDataSerializers {
       EntityDataSerializer.forValueType(ByteBufCodecs.optional(RailcraftCodecs.NAME_AND_ID));
 
   public static final EntityDataSerializer<Locomotive.Mode> LOCOMOTIVE_MODE =
-      EntityDataSerializer.forValueType(NeoForgeStreamCodecs.enumCodec(Locomotive.Mode.class));
+      EntityDataSerializer.forValueType(Locomotive.Mode.STREAM_CODEC);
 
   public static final EntityDataSerializer<Locomotive.Speed> LOCOMOTIVE_SPEED =
-      EntityDataSerializer.forValueType(NeoForgeStreamCodecs.enumCodec(Locomotive.Speed.class));
+      EntityDataSerializer.forValueType(Locomotive.Speed.STREAM_CODEC);
 
   public static final EntityDataSerializer<Locomotive.Lock> LOCOMOTIVE_LOCK =
-      EntityDataSerializer.forValueType(NeoForgeStreamCodecs.enumCodec(Locomotive.Lock.class));
+      EntityDataSerializer.forValueType(Locomotive.Lock.STREAM_CODEC);
 
   public static final EntityDataSerializer<MaintenanceMinecart.Mode> MAINTENANCE_MODE =
-      EntityDataSerializer.forValueType(NeoForgeStreamCodecs.enumCodec(MaintenanceMinecart.Mode.class));
+      EntityDataSerializer.forValueType(MaintenanceMinecart.Mode.STREAM_CODEC);
 
   public static final EntityDataSerializer<Season> MINECART_SEASON =
-      EntityDataSerializer.forValueType(NeoForgeStreamCodecs.enumCodec(Season.class));
+      EntityDataSerializer.forValueType(Season.STREAM_CODEC);
 
   public static final EntityDataSerializer<CompoundTag> COMPOUND_TAG = new EntityDataSerializer<>() {
     @Override

@@ -41,9 +41,9 @@ import mods.railcraft.world.item.component.RailcraftDataComponents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -69,7 +69,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 public abstract class Locomotive extends RailcraftMinecart implements
     Linkable, Directional, Lockable, Paintable, Routable, NeedsFuel {
@@ -810,6 +809,8 @@ public abstract class Locomotive extends RailcraftMinecart implements
 
     private static final StringRepresentable.EnumCodec<Mode> CODEC =
         StringRepresentable.fromEnum(Mode::values);
+    public static final EnumStreamCodec<Mode> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(Mode.class, Mode::ordinal);
 
     private final String name;
     private final String translationKey;
@@ -849,6 +850,8 @@ public abstract class Locomotive extends RailcraftMinecart implements
 
     private static final StringRepresentable.EnumCodec<Speed> CODEC =
         StringRepresentable.fromEnum(Speed::values);
+    public static final EnumStreamCodec<Speed> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(Speed.class, Speed::ordinal);
 
     private final String name;
     private final int shiftUp;
@@ -888,8 +891,8 @@ public abstract class Locomotive extends RailcraftMinecart implements
 
     public static final StringRepresentable.EnumCodec<Lock> CODEC =
         StringRepresentable.fromEnum(Lock::values);
-    public static final StreamCodec<FriendlyByteBuf, Lock> STREAM_CODEC =
-        NeoForgeStreamCodecs.enumCodec(Lock.class);
+    public static final EnumStreamCodec<Lock> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(Lock.class, Lock::ordinal);
 
     private final String name;
     private final TexturePosition texture;

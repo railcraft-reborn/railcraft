@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SetRoutingTrackMessage(
@@ -20,7 +19,7 @@ public record SetRoutingTrackMessage(
   public static final StreamCodec<FriendlyByteBuf, SetRoutingTrackMessage> STREAM_CODEC =
       StreamCodec.composite(
           BlockPos.STREAM_CODEC, SetRoutingTrackMessage::blockPos,
-          NeoForgeStreamCodecs.enumCodec(LockableSwitchTrackActuatorBlockEntity.Lock.class), SetRoutingTrackMessage::lock,
+          LockableSwitchTrackActuatorBlockEntity.Lock.STREAM_CODEC, SetRoutingTrackMessage::lock,
           SetRoutingTrackMessage::new);
 
   @Override

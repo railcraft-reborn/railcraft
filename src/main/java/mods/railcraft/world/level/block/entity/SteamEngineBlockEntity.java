@@ -12,9 +12,9 @@ import mods.railcraft.world.level.material.TankManager;
 import mods.railcraft.world.level.material.steam.SteamConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.player.Inventory;
@@ -26,7 +26,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
@@ -405,8 +404,8 @@ public class SteamEngineBlockEntity extends RailcraftBlockEntity implements Bloc
     RED("red", 0.16, 5),
     OVERHEAT("overheat", 0.0, 8);
 
-    public static final StreamCodec<FriendlyByteBuf, EnergyStage> STREAM_CODEC =
-        NeoForgeStreamCodecs.enumCodec(EnergyStage.class);
+    public static final EnumStreamCodec<EnergyStage> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(EnergyStage.class, EnergyStage::ordinal);
 
     private final String name;
     private final double pistonSpeed;

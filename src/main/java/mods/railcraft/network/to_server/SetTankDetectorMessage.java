@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SetTankDetectorMessage(
@@ -20,7 +19,7 @@ public record SetTankDetectorMessage(
   public static final StreamCodec<FriendlyByteBuf, SetTankDetectorMessage> STREAM_CODEC =
       StreamCodec.composite(
           BlockPos.STREAM_CODEC, SetTankDetectorMessage::blockPos,
-          NeoForgeStreamCodecs.enumCodec(TankDetectorBlockEntity.Mode.class), SetTankDetectorMessage::mode,
+          TankDetectorBlockEntity.Mode.STREAM_CODEC, SetTankDetectorMessage::mode,
           SetTankDetectorMessage::new);
 
   @Override

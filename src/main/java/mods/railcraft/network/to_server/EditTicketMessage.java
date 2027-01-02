@@ -8,7 +8,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.InteractionHand;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record EditTicketMessage(
@@ -19,7 +18,7 @@ public record EditTicketMessage(
 
   public static final StreamCodec<FriendlyByteBuf, EditTicketMessage> STREAM_CODEC =
       StreamCodec.composite(
-          NeoForgeStreamCodecs.enumCodec(InteractionHand.class), EditTicketMessage::hand,
+          InteractionHand.STREAM_CODEC, EditTicketMessage::hand,
           ByteBufCodecs.STRING_UTF8, EditTicketMessage::dest,
           EditTicketMessage::new);
 

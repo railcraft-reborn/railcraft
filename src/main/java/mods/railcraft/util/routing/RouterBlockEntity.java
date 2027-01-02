@@ -14,13 +14,12 @@ import mods.railcraft.gui.button.ButtonState;
 import mods.railcraft.util.container.ForwardingContainer;
 import mods.railcraft.world.item.component.RailcraftDataComponents;
 import mods.railcraft.world.level.block.entity.BlockEntityMenuProvider;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.server.players.NameAndId;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 public interface RouterBlockEntity extends BlockEntityMenuProvider, ForwardingContainer {
 
@@ -65,8 +64,8 @@ public interface RouterBlockEntity extends BlockEntityMenuProvider, ForwardingCo
 
     public static final StringRepresentable.EnumCodec<Railway> CODEC =
         StringRepresentable.fromEnum(Railway::values);
-    public static final StreamCodec<FriendlyByteBuf, Railway> STREAM_CODEC =
-        NeoForgeStreamCodecs.enumCodec(Railway.class);
+    public static final EnumStreamCodec<Railway> STREAM_CODEC =
+        ByteBufCodecs.enumCodec(Railway.class, Railway::ordinal);
 
     private final String name;
 
