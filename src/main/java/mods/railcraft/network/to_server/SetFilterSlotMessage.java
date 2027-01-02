@@ -18,7 +18,8 @@ public record SetFilterSlotMessage(
   public static final StreamCodec<RegistryFriendlyByteBuf, SetFilterSlotMessage> STREAM_CODEC =
       StreamCodec.composite(
           ByteBufCodecs.VAR_INT, SetFilterSlotMessage::slotIndex,
-          ItemStack.STREAM_CODEC, SetFilterSlotMessage::stack,
+          ItemStack.validatedStreamCodec(ItemStack.OPTIONAL_UNTRUSTED_STREAM_CODEC),
+          SetFilterSlotMessage::stack,
           SetFilterSlotMessage::new);
 
   @Override
