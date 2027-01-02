@@ -11,15 +11,6 @@ import net.minecraft.util.Util;
 
 public class RailcraftRenderTypes {
 
-  private static final RenderSetup POSITION_COLOR_LIGHTMAP_SETUP =
-      RenderSetup.nonOitBuilder(RenderPipelines.OUTLINE_CULL)
-          .useLightmap()
-          .createRenderSetup();
-
-  public static final RenderType POSITION_COLOR_LIGHTMAP = RenderType.create(
-      RailcraftConstants.id("leash").toString(),
-      POSITION_COLOR_LIGHTMAP_SETUP);
-
   private static final Function<Identifier, RenderType> ENTITY_TRANSLUCENT_CULL = Util.memoize(
       texture -> RenderType.create(
           RailcraftConstants.id("entity_translucent_cull").toString(),
