@@ -87,7 +87,6 @@ public class ItemDetectorScreen extends RailcraftMenuScreen<ItemDetectorMenu> {
 
   @Override
   protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-    super.extractLabels(graphics, xm, ym);
     graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY,
         IngameWindowScreen.TEXT_COLOR, false);
     var primaryModeName = this.itemDetector.getPrimaryMode().getName();

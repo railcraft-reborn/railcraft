@@ -2,6 +2,7 @@ package mods.railcraft.client.gui.screen.inventory.detector;
 
 import mods.railcraft.Translations;
 import mods.railcraft.api.core.RailcraftConstants;
+import mods.railcraft.client.gui.screen.IngameWindowScreen;
 import mods.railcraft.client.gui.screen.inventory.RailcraftMenuScreen;
 import mods.railcraft.world.inventory.detector.LocomotiveDetectorMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -28,8 +29,8 @@ public class LocomotiveDetectorScreen extends RailcraftMenuScreen<LocomotiveDete
   protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
     super.extractLabels(graphics, xm, ym);
     graphics.text(this.font, Component.translatable(Translations.Screen.LOCOMOTIVE_DETECTOR_PRIMARY),
-        60, 31, 0x404040, false);
+        60, 31, IngameWindowScreen.TEXT_COLOR, false);
     graphics.text(this.font, Component.translatable(Translations.Screen.LOCOMOTIVE_DETECTOR_SECONDARY),
-        60, 57, 0x404040, false);
+        60, 57, IngameWindowScreen.TEXT_COLOR, false);
   }
 }
