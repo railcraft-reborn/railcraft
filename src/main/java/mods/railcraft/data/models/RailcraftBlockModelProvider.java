@@ -298,6 +298,9 @@ public class RailcraftBlockModelProvider extends BlockStateProvider {
     }
 
     this.fluidBlock(RailcraftBlocks.CREOSOTE.get());
+    this.simpleBlock(RailcraftBlocks.RITUAL.get(),
+        this.models().getBuilder(this.name(RailcraftBlocks.RITUAL.get()))
+            .texture("particle", this.modLoc("item/firestone")));
 
     this.createSteelAnvil(RailcraftBlocks.STEEL_ANVIL.get());
     this.createSteelAnvil(RailcraftBlocks.CHIPPED_STEEL_ANVIL.get());
