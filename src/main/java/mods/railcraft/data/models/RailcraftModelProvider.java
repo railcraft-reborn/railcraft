@@ -135,6 +135,10 @@ public class RailcraftModelProvider extends ModelProvider {
 
   @Override
   protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+    blockModels.createNonTemplateModelBlock(RailcraftBlocks.CREOSOTE.get(), Blocks.WATER);
+    blockModels.createAirLikeBlock(RailcraftBlocks.RITUAL.get(),
+        RailcraftItems.REFINED_FIRESTONE.get());
+
     itemModels.generateFlatItem(RailcraftItems.SIGNAL_LABEL.get(), ModelTemplates.FLAT_ITEM);
     itemModels.generateFlatItem(RailcraftItems.SIGNAL_LAMP.get(), ModelTemplates.FLAT_ITEM);
     itemModels.generateFlatItem(RailcraftItems.TURBINE_ROTOR.get(), ModelTemplates.FLAT_ITEM);

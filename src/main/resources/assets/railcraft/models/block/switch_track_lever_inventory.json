@@ -7,7 +7,8 @@
     "side_short": "railcraft:block/switch_track_actuator_side_short",
     "red_flag": "railcraft:block/switch_track_actuator_flag_red",
     "white_flag": "railcraft:block/switch_track_actuator_flag_white",
-    "lever": "railcraft:block/switch_track_actuator_lever"
+    "lever": "railcraft:block/switch_track_actuator_lever",
+    "particle": "#cap"
   },
   "elements": [
     {
