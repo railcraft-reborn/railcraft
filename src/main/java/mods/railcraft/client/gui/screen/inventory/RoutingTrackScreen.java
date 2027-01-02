@@ -1,6 +1,7 @@
 package mods.railcraft.client.gui.screen.inventory;
 
 import java.util.Optional;
+import mods.railcraft.client.gui.screen.IngameWindowScreen;
 import mods.railcraft.Translations;
 import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.client.gui.widget.button.ButtonTexture;
@@ -95,6 +96,6 @@ public class RoutingTrackScreen extends RailcraftMenuScreen<RoutingTrackMenu> {
   protected void extractLabels(GuiGraphicsExtractor graphics) {
     super.extractLabels(graphics);
     graphics.text(this.font, Component.translatable(Translations.Screen.GOLDEN_TICKET_TITLE), 64,
-        29, 0x404040, false);
+        29, IngameWindowScreen.TEXT_COLOR, false);
   }
 }

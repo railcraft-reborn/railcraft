@@ -114,7 +114,7 @@ public class LogBookScreen extends Screen {
     int xOffset = (this.width - IMAGE_WIDTH) / 2;
     int yOffset = (this.height - IMAGE_HEIGHT) / 2;
     int l = this.font.width(this.pageMsg);
-    graphics.text(this.font, this.pageMsg, xOffset - l + 225, yOffset + 15, 0, false);
+    graphics.text(this.font, this.pageMsg, xOffset - l + 225, yOffset + 15, -16777216, false);
     var displayCache = this.getDisplayCache();
     for (var lineinfo : displayCache.lines) {
       graphics.text(this.font, lineinfo.asComponent, lineinfo.x, lineinfo.y,

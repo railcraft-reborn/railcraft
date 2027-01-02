@@ -2,6 +2,7 @@ package mods.railcraft.client.gui.screen.inventory;
 
 import java.util.List;
 import java.util.Optional;
+import mods.railcraft.client.gui.screen.IngameWindowScreen;
 import mods.railcraft.Translations;
 import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.client.gui.widget.button.ButtonTexture;
@@ -143,6 +144,6 @@ public class SwitchTrackRouterScreen extends RailcraftMenuScreen<SwitchTrackRout
   @Override
   protected void extractLabels(GuiGraphicsExtractor graphics) {
     super.extractLabels(graphics);
-    graphics.text(this.font, ROUTING_TABLE, 64, 29, 4210752, false);
+    graphics.text(this.font, ROUTING_TABLE, 64, 29, IngameWindowScreen.TEXT_COLOR, false);
   }
 }

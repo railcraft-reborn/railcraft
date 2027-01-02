@@ -1,5 +1,6 @@
 package mods.railcraft.client.gui.screen.inventory;
 
+import mods.railcraft.client.gui.screen.IngameWindowScreen;
 import mods.railcraft.Translations;
 import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.client.gui.screen.inventory.widget.FluidGaugeRenderer;
@@ -47,6 +48,6 @@ public class HobbyistSteamEngineScreen extends RailcraftMenuScreen<HobbyistSteam
   protected void extractLabels(GuiGraphicsExtractor graphics) {
     super.extractLabels(graphics);
     graphics.text(this.font, Component.translatable(Translations.Screen.STEAM_ENGINE_OUTPUT,
-        Math.round(this.menu.getSteamEngine().getCurrentOutput())), 55, 60, 0x404040, false);
+        Math.round(this.menu.getSteamEngine().getCurrentOutput())), 55, 60, IngameWindowScreen.TEXT_COLOR, false);
   }
 }

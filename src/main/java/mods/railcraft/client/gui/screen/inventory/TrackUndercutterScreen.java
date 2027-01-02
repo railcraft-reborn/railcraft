@@ -26,9 +26,9 @@ public class TrackUndercutterScreen extends MaintenanceMinecartScreen<TrackUnder
   @Override
   protected void extractLabels(GuiGraphicsExtractor graphics) {
     graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY,
-        4210752, false);
+        IngameWindowScreen.TEXT_COLOR, false);
     graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY,
-        4210752, false);
+        IngameWindowScreen.TEXT_COLOR, false);
     graphics.text(this.font, PATTERN, 8, 23, IngameWindowScreen.TEXT_COLOR, false);
     graphics.text(this.font, STOCK, 125, 21, IngameWindowScreen.TEXT_COLOR, false);
     GuiUtil.drawCenteredString(graphics, this.font, UNDER, imageWidth, 23);

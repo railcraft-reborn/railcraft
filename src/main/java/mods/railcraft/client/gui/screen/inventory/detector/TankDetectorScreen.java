@@ -1,5 +1,6 @@
 package mods.railcraft.client.gui.screen.inventory.detector;
 
+import mods.railcraft.client.gui.screen.IngameWindowScreen;
 import mods.railcraft.Translations;
 import mods.railcraft.api.core.RailcraftConstants;
 import mods.railcraft.client.gui.screen.inventory.RailcraftMenuScreen;
@@ -69,6 +70,6 @@ public class TankDetectorScreen extends RailcraftMenuScreen<TankDetectorMenu> {
   protected void extractLabels(GuiGraphicsExtractor graphics) {
     super.extractLabels(graphics);
     graphics.text(this.font, Component.translatable(Translations.Screen.FILTER), 50,
-        29, 0x404040, false);
+        29, IngameWindowScreen.TEXT_COLOR, false);
   }
 }

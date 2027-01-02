@@ -67,8 +67,7 @@ public abstract class ManipulatorScreen<T extends ManipulatorMenu<?>>
 
   @Override
   protected void extractLabels(GuiGraphicsExtractor graphics) {
-    super.extractLabels(graphics);
-    graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x333333, false);
+    graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFF333333, false);
     if (this.getMenu().hasCartFilter()) {
       graphics.text(this.font, CART_FILTER_TEXT, 75, 16, IngameWindowScreen.TEXT_COLOR, false);
     }
