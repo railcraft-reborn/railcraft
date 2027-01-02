@@ -8,7 +8,6 @@ import mods.railcraft.world.inventory.detector.ItemDetectorMenu;
 import mods.railcraft.world.level.block.entity.detector.ItemDetectorBlockEntity;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -107,8 +106,7 @@ public class ItemDetectorScreen extends RailcraftMenuScreen<ItemDetectorMenu> {
       var slot = this.menu.slots.get(slotNum);
       int displayX = slot.x;
       int displayY = slot.y;
-      graphics.fill(RenderPipelines.GUI_TEXTURED, displayX, displayY,
-          displayX + 16, displayY + 16, color);
+      graphics.fill(displayX, displayY, displayX + 16, displayY + 16, color);
     }
   }
 }

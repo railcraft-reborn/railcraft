@@ -2,7 +2,6 @@ package mods.railcraft.client.renderer.blockentity;
 
 import org.jspecify.annotations.Nullable;
 import com.mojang.blaze3d.vertex.PoseStack;
-import mods.railcraft.client.renderer.RailcraftRenderTypes;
 import mods.railcraft.client.renderer.blockentity.state.SteamTurbineRenderState;
 import mods.railcraft.client.util.RenderUtil;
 import mods.railcraft.world.level.block.SteamTurbineBlock;
@@ -11,6 +10,7 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -85,6 +85,10 @@ public class SteamTurbineRenderer implements BlockEntityRenderer<SteamTurbineBlo
   @Override
   public void submit(SteamTurbineRenderState state, PoseStack poseStack,
       SubmitNodeCollector collector, CameraRenderState cameraState) {
+    if (state.rx == 0 && state.rz == 0) {
+      // not a gauge block
+      return;
+    }
 
     float halfWidth = 0.5F * RenderUtil.PIXEL; // half width of the needle
     float len = 0.26F; // length of the needle (along the center)
@@ -120,27 +124,24 @@ public class SteamTurbineRenderer implements BlockEntityRenderer<SteamTurbineBlo
     int blue = 0;
     int alphaOne = 255;
 
-    collector.submitCustomGeometry(poseStack, RailcraftRenderTypes.POSITION_COLOR_LIGHTMAP,
+    // triangle strip: bottom left, bottom right, top left, top right
+    collector.submitCustomGeometry(poseStack, RenderTypes.leash(),
         (pose, vertexConsumer) -> {
           vertexConsumer
               .addVertex(pose, -state.rx * baseOffset, 0, -state.rz * baseOffset)
               .setColor(red, green, blue, alphaOne)
-              .setUv(0.0F, 1.0F)
               .setLight(state.lightCoords);
           vertexConsumer
               .addVertex(pose, state.rx * baseOffset, 0, state.rz * baseOffset)
               .setColor(red, green, blue, alphaOne)
-              .setUv(1.0F, 1.0F)
-              .setLight(state.lightCoords);
-          vertexConsumer
-              .addVertex(pose, -state.rx * glx + state.rx * gwx, gly + gwy, -state.rz * glx + state.rz * gwx)
-              .setColor(red, green, blue, alphaOne)
-              .setUv(1.0F, 0.0F)
               .setLight(state.lightCoords);
           vertexConsumer
               .addVertex(pose, -state.rx * glx - state.rx * gwx, gly - gwy, -state.rz * glx - state.rz * gwx)
               .setColor(red, green, blue, alphaOne)
-              .setUv(0.0F, 0.0F)
+              .setLight(state.lightCoords);
+          vertexConsumer
+              .addVertex(pose, -state.rx * glx + state.rx * gwx, gly + gwy, -state.rz * glx + state.rz * gwx)
+              .setColor(red, green, blue, alphaOne)
               .setLight(state.lightCoords);
     });
     poseStack.popPose();
